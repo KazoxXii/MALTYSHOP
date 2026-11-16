@@ -1,0 +1,10 @@
+# Fichiers qui ne doivent JAMAIS être mis en ligne
+.vercel
+.env
+.env.*
+*.env.local
+api/.env
+api/test-smtp.js
+archive/
+*.log
+.DS_Store
