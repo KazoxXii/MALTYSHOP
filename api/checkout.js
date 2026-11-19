@@ -43,8 +43,8 @@ module.exports = async (req, res) => {
           quantity: 1
         }
       ],
-      success_url: `${req.headers.origin || 'https://maltyshop.vercel.app'}/espace-client.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${req.headers.origin || 'https://maltyshop.vercel.app'}/abonnement.html`,
+      success_url: `${req.headers.origin || 'https://maltyprod.com'}/espace-client.html?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${req.headers.origin || 'https://maltyprod.com'}/abonnement.html`,
       metadata: {
         firstName: firstName || '',
         lastName: lastName || '',

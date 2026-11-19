@@ -74,13 +74,13 @@ function welcomeEmailHtml(name, plan) {
       </div>
 
       <div style="text-align:center;margin:32px 0;">
-        <a href="https://maltyshop.vercel.app/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
+        <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
       </div>
       <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Besoin d'aide ? Contactez-nous depuis votre espace client.</p>
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
 }
@@ -104,13 +104,13 @@ function paymentConfirmationHtml(name, plan, amount) {
         </table>
       </div>
       <div style="text-align:center;margin:32px 0;">
-        <a href="https://maltyshop.vercel.app/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
+        <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
       </div>
       <p style="font-size:14px;color:#6a8cba;text-align:center;">Merci pour votre confiance !</p>
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
 }
@@ -130,13 +130,13 @@ function paymentFailedHtml(name) {
         <p style="margin:0;font-size:15px;color:#fca5a5;">⚠️ Votre abonnement pourrait être suspendu</p>
       </div>
       <div style="text-align:center;margin:32px 0;">
-        <a href="https://maltyshop.vercel.app/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mettre à jour mon paiement →</a>
+        <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mettre à jour mon paiement →</a>
       </div>
       <p style="font-size:14px;color:#6a8cba;text-align:center;">Besoin d'aide ? Contactez-nous.</p>
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
 }

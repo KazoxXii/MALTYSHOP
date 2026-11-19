@@ -84,7 +84,7 @@ async function sendVerifyEmail(to, code) {
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
   try {
@@ -328,7 +328,7 @@ module.exports = async function handler(req, res) {
       </div>
       <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
         <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-        <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+        <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
       </div>
     </div>`;
     try {

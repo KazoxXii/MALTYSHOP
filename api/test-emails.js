@@ -22,7 +22,7 @@ function baseLayout(headerGradient, headerEmoji, headerTitle, headerSubtitle, bo
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
-      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyshop.vercel.app</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
 }
@@ -55,7 +55,7 @@ const emails = [
        <div style="background:#0d2818;border:1px solid #166534;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
          <p style="margin:0;font-size:15px;color:#86efac;">⏱️ Votre demande sera prête dans les <strong>24 heures</strong></p>
        </div>
-       ${btn('https://maltyshop.vercel.app/espace-client.html', 'Mon espace client →')}
+       ${btn('https://maltyprod.com/espace-client.html', 'Mon espace client →')}
        <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Merci pour votre confiance !</p>`
     )
   },
@@ -82,7 +82,7 @@ const emails = [
            <li>Analytics avancés</li>
          </ul>
        </div>
-       ${btn('https://maltyshop.vercel.app/espace-client.html', 'Mon espace client →')}`
+       ${btn('https://maltyprod.com/espace-client.html', 'Mon espace client →')}`
     )
   },
   {
@@ -114,7 +114,7 @@ const emails = [
        <div style="background:#2a0f0f;border:1px solid #7f1d1d;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
          <p style="margin:0;font-size:15px;color:#fca5a5;">⚠️ Votre abonnement pourrait être suspendu</p>
        </div>
-       ${btn('https://maltyshop.vercel.app/espace-client.html', 'Mettre à jour mon moyen de paiement →')}
+       ${btn('https://maltyprod.com/espace-client.html', 'Mettre à jour mon moyen de paiement →')}
        <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Besoin d'aide ? Contactez-nous.</p>`
     )
   },
@@ -135,7 +135,7 @@ const emails = [
            <p style="margin:0;line-height:1.7;font-size:15px;">Bonjour Cameron, le problème a été identifié et corrigé. Votre site fonctionne normalement.</p>
          </div>
        `)}
-       ${btn('https://maltyshop.vercel.app/espace-client.html', 'Mon espace client →')}`
+       ${btn('https://maltyprod.com/espace-client.html', 'Mon espace client →')}`
     )
   },
   {
@@ -209,7 +209,7 @@ const emails = [
         </table>
         <p style="color:#b0c4de;font-size:14px;margin:0 0 24px">Le paiement sera effectué automatiquement via votre carte bancaire enregistrée chez Stripe.</p>
         <table cellpadding="0" cellspacing="0" style="margin:0 auto"><tr><td style="background:#0066ff;border-radius:8px;padding:14px 28px">
-          <a href="https://maltyshop.vercel.app/espace-client.html" style="color:#ffffff;text-decoration:none;font-weight:600;font-size:14px">Mon espace client →</a>
+          <a href="https://maltyprod.com/espace-client.html" style="color:#ffffff;text-decoration:none;font-weight:600;font-size:14px">Mon espace client →</a>
         </td></tr></table>
       </td></tr>
       <tr><td style="padding:24px 32px;border-top:1px solid #1a2a4a;text-align:center">
