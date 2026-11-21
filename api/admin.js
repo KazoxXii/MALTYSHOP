@@ -99,6 +99,8 @@ async function clearFailures(ip) {
 }
 
 function createToken(username, password) {
+  // Sans secret, on refuse de créer un token : mieux vaut bloquer que signer avec une clé vide
+  if (!JWT_SECRET) return null;
   if (!ADMIN_USERNAME || !ADMIN_PASSWORD) return null;
   if (!safeEqual(username, ADMIN_USERNAME)) return null;
   if (!safeEqual(password, ADMIN_PASSWORD)) return null;
@@ -109,12 +111,13 @@ function createToken(username, password) {
 }
 
 function verifyToken(token) {
-  if (!token) return false;
+  if (!token || !JWT_SECRET) return false;
   try {
     const [data, signature] = token.split('.');
     if (!data || !signature) return false;
     const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(data).digest('hex');
-    if (signature !== expectedSig) return false;
+    if (expectedSig.length !== signature.length) return false;
+    if (!crypto.timingSafeEqual(Buffer.from(expectedSig), Buffer.from(signature))) return false;
     const payload = JSON.parse(Buffer.from(data, 'base64').toString());
     if (!payload.authenticated || Date.now() > payload.expires) return false;
     return true;
