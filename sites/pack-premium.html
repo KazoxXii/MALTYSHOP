@@ -110,7 +110,7 @@
 </head>
 <body>
   <header>
-    <a href="malty-v2.html" class="back-link">← Retour MALTY</a>
+    <a href="https://maltyprod.com" class="back-link">← Retour MALTY</a>
   </header>
   <section class="hero">
     <div class="hero-glow"></div>
@@ -190,8 +190,8 @@
   <footer>
     <div class="container">
       <div class="footer-links">
-        <a href="malty-v2.html">← Retour au catalogue MALTY</a>
-        <a href="https://malty.fr">MALTY.fr</a>
+        <a href="https://maltyprod.com">← Retour au catalogue MALTY</a>
+        <a href="https://maltyprod.com">maltyprod.com</a>
         <a href="mailto:maltyz@outlook.fr">Contact</a>
       </div>
       <p>© 2026 MALTY — Solution Web Sur-Mesure 950€</p>
@@ -201,5 +201,22 @@
     var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting)entry.target.classList.add('visible');});},{threshold:.08});
     document.querySelectorAll('.reveal,.reveal-scale').forEach(function(el){observer.observe(el);});
   </script>
+<!-- ===== Bouton retour MALTY (flottant, toujours visible) ===== -->
+<a href="https://maltyprod.com" id="malty-back" title="Retour au site MALTY">&#8592; Retour au site MALTY</a>
+<style>
+  #malty-back{position:fixed;left:18px;bottom:18px;z-index:99999;display:inline-flex;align-items:center;gap:8px;
+    background:#0066ff;color:#fff;text-decoration:none;font-family:'Inter',system-ui,-apple-system,sans-serif;
+    font-size:14px;font-weight:700;padding:13px 22px;border-radius:999px;border:2px solid rgba(255,255,255,.28);
+    box-shadow:0 10px 30px rgba(0,102,255,.45);
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+    animation:maltyIn .6s ease both, maltyPulse 3s ease-out 2.5s;}
+  #malty-back:hover{background:#0052cc;transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,102,255,.55);color:#fff;text-decoration:none}
+  #malty-back:active{transform:translateY(0)}
+  @keyframes maltyIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes maltyPulse{0%{box-shadow:0 10px 30px rgba(0,102,255,.45),0 0 0 0 rgba(0,102,255,.55)}
+    70%{box-shadow:0 10px 30px rgba(0,102,255,.45),0 0 0 16px rgba(0,102,255,0)}
+    100%{box-shadow:0 10px 30px rgba(0,102,255,.45),0 0 0 0 rgba(0,102,255,0)}}
+  @media(max-width:520px){#malty-back{left:12px;bottom:12px;padding:11px 18px;font-size:13px}}
+</style>
 </body>
 </html>
