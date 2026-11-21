@@ -63,7 +63,8 @@ async function redisDel(key) {
 
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || '').trim();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-const JWT_SECRET = process.env.JWT_SECRET || 'malty-admin-secret-2026-secure';
+// Secret d'obligé (jamais de valeur de repli en dur : un repli devinable = faille)
+const JWT_SECRET = process.env.JWT_SECRET || '';
 const TOKEN_EXPIRY = 24 * 60 * 60 * 1000;
 
 function safeEqual(a, b) {
