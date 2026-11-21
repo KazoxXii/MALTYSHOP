@@ -171,6 +171,14 @@ function briefConfirmationToClient(data) {
       <p style="margin:0;font-size:14px;">📅 <strong>Délai de livraison :</strong> 3 à 5 jours ouvrés</p>
     </div>
 
+    <div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px;">
+      <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Étape suivante — Paiement en 2 fois</strong></p>
+      <p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">
+        1️⃣ <strong style="color:#ffffff;">Acompte de 50 % (75 €)</strong> à la commande pour lancer la création — lien de paiement sécurisé Stripe ou PayPal.<br>
+        2️⃣ <strong style="color:#ffffff;">Solde de 75 €</strong> réglé <strong>avant la mise en ligne</strong>. Facture fournie.
+      </p>
+    </div>
+
     <p style="color:#6a8cba;font-size:13px;text-align:center;">Je commence la création de votre page. Vous recevrez un email une fois terminé.</p>
     <p style="color:#6a8cba;font-size:11px;text-align:center;margin-top:24px;">— MALTY</p>
   </div>`;
