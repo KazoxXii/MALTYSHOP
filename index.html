@@ -338,6 +338,12 @@
     .pay-step .pay-amount { font-size:5rem; font-weight:900; color:var(--accent); line-height:1; margin:24px 0; letter-spacing:-0.04em; }
     .pay-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; margin:32px 0; }
     .pay-note { color:var(--muted); font-size:.85rem; }
+    .pay-split { background:rgba(0,102,255,.06); border:1px solid rgba(0,102,255,.25); border-radius:14px; padding:18px; margin:0 0 8px; text-align:center; }
+    .pay-split .split-label { font-size:.78rem; font-weight:800; color:var(--accent); text-transform:uppercase; letter-spacing:.06em; margin-bottom:12px; }
+    .pay-split .pay-actions { margin:0; gap:10px; }
+    .pay-split .split-note { font-size:.82rem; color:var(--muted); margin-top:12px; line-height:1.6; }
+    .pay-split .split-note a { color:var(--accent); font-weight:700; }
+    .split-once { font-size:.75rem; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; margin:16px 0 -20px; }
     .mobile-cta { display:none; position:fixed; bottom:0; left:0; right:0; z-index:999; padding:12px 16px calc(12px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--border); }
     .mobile-cta .btn { width:100%; padding:16px; font-size:.95rem; }
     .chat-fab {
@@ -688,6 +694,7 @@
                   <h3>Règlement Sécurisé</h3>
                   <p style="color:var(--muted);margin-bottom:8px">Vous savez exactement ce que vous voulez ? Commandez directement.</p>
                   <div class="pay-amount" id="payAmount"></div>
+                  <div id="paySplit"></div>
                   <div class="pay-actions">
                     <a href="#" class="btn btn-primary" id="btnStripe">Payer par Carte</a>
                     <a href="#" class="btn btn-outline" id="btnPaypal">Payer par PayPal</a>
@@ -819,9 +826,11 @@
           '<h3>' + f.nom + '</h3>' +
           '<p class="desc">' + f.desc + '</p>' +
           '<div class="price">' + f.prix + '€</div>' +
+          '<p style="font-size:.73rem;color:var(--accent);font-weight:800;text-align:center;margin:-14px 0 14px;letter-spacing:.01em">💰 50 % à la commande · solde avant mise en ligne</p>' +
           '<div class="sales">✓ ' + f.ventes + '+ vendus</div>' +
           '<ul>' + f.features.map(function(ft) { return '<li>' + ft + '</li>'; }).join('') + '</ul>' +
            '<button class="btn btn-primary" style="width:100%" data-plan="' + f.nom + '">Commander ce pack</button>' +
+           '<button class="btn btn-outline" style="width:100%;margin-top:10px" data-plan="' + f.nom + '" title="Paiement en 2 fois : acompte puis solde avant mise en ligne">💰 Payer l\'acompte — ' + Math.round(f.prix / 2) + '€</button>' +
           '<p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:10px">Livré sous ' + f.delai + '</p>' +
         '</div>';
       }).join('');
@@ -916,13 +925,39 @@
       var mid = { "Landing Page": "landing", "Portfolio": "portfolio", "Vitrine": "vitrine", "Premium": "premium", "Application Mobile": "mobile-app" };
       var f = cfg.formules ? cfg.formules.find(function(x) { return x.id === mid[nom]; }) : null;
       if (!f) { alert('Pack non trouvé'); return; }
-      if (!f.stripe && !f.paypal) { window.location.href = 'brief.html?pack=' + f.id; return; }
+      if (!f.stripe && !f.paypal && !f.stripe_acompte && !f.paypal_acompte) { window.location.href = 'brief.html?pack=' + f.id; return; }
       var amt = document.getElementById('payAmount');
       var sBtn = document.getElementById('btnStripe');
       var pBtn = document.getElementById('btnPaypal');
       if (amt) amt.textContent = f.prix + '€';
       if (sBtn) sBtn.href = f.stripe || '#';
       if (pBtn) pBtn.href = f.paypal || '#';
+
+      // --- Bloc paiement en 2 fois (acompte 50 % puis solde) ---
+      var split = document.getElementById('paySplit');
+      var moitie = Math.round(f.prix / 2);
+      if (split) {
+        if (f.stripe_acompte || f.paypal_acompte) {
+          split.innerHTML = '<div class="pay-split">' +
+            '<div class="split-label">💰 Paiement en 2 fois — Étape 1 : l\'acompte</div>' +
+            '<div class="pay-actions">' +
+              (f.stripe_acompte ? '<a href="' + f.stripe_acompte + '" class="btn btn-primary">Acompte ' + moitie + '€ — Carte</a>' : '') +
+              (f.paypal_acompte ? '<a href="' + f.paypal_acompte + '" class="btn ' + (f.stripe_acompte ? 'btn-outline' : 'btn-primary') + '">Acompte ' + moitie + '€ — PayPal</a>' : '') +
+            '</div>' +
+            '<div class="split-note">Étape 2 : solde de <strong>' + moitie + '€</strong> réglé avant la mise en ligne.' +
+              ((f.stripe_solde || f.paypal_solde) ? ' <a href="' + (f.stripe_solde || f.paypal_solde) + '">Régler le solde →</a>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="split-once">Ou payez en une seule fois</div>';
+        } else {
+          split.innerHTML = '<div class="pay-split">' +
+            '<div class="split-label">💰 Paiement en 2 fois</div>' +
+            '<div class="split-note" style="margin:0 0 14px">50 % d\'acompte (<strong>' + moitie + '€</strong>) à la commande pour démarrer, puis solde de <strong>' + moitie + '€</strong> avant la mise en ligne. Carte ou PayPal sécurisé, facture fournie.</div>' +
+            '<a class="btn btn-primary" style="width:100%" href="mailto:maltyz@outlook.fr?subject=' + encodeURIComponent('Acompte 50% — ' + f.nom) + '&body=' + encodeURIComponent('Bonjour,\n\nJe souhaite régler l\'acompte de ' + moitie + '€ (50 %) pour le ' + f.nom + '.\n\nMerci de m\'envoyer le lien de paiement sécurisé (Stripe ou PayPal).\n\nMerci !') + '">📩 Demander le lien d\'acompte — ' + moitie + '€</a>' +
+          '</div>' +
+          '<div class="split-once">Ou payez en une seule fois</div>';
+        }
+      }
       document.getElementById('formStep1').classList.remove('active');
       document.getElementById('formStep2').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
