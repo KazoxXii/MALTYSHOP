@@ -572,9 +572,9 @@ function responseEmailHtml(clientName, responseType, requestType, message) {
   const label = typeLabels[responseType] || responseType;
   const emoji = typeEmoji[responseType] || '📩';
   const color = statusColor[responseType] || '#0066ff';
-  // Rappel paiement uniquement quand il a du sens (acceptation = acompte dû, livraison = solde dû)
+  // Rappel paiement uniquement quand il a du sens
   const payBox = (responseType === 'accepted' || responseType === 'completed')
-    ? `<div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:16px 20px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">💰 <strong style="color:#f59e0b;">Paiement :</strong> ${responseType === 'accepted' ? 'acompte de <strong style="color:#ffffff;">50 %</strong> à la commande pour démarrer, solde avant la mise en ligne' : 'le solde restant (50 %) est à régler <strong style="color:#ffffff;">avant la mise en ligne</strong>'} — Stripe ou PayPal sécurisé, facture fournie.</p></div>`
+    ? `<div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:16px 20px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">💰 <strong style="color:#f59e0b;">Paiement :</strong> règlement par Stripe ou PayPal sécurisé, facture fournie.</p></div>`
     : '';
 
   return `
@@ -631,10 +631,9 @@ function acceptEmailHtml(clientName, requestType, originalMessage) {
         <p style="margin:8px 0 0;font-size:13px;color:#4ade80;">Sauf urgence — contactez-nous si besoin</p>
       </div>
       <div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px;">
-        <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Conditions de paiement — en 2 fois</strong></p>
+        <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Conditions de paiement</strong></p>
         <p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">
-          1️⃣ <strong style="color:#ffffff;">Acompte de 50 %</strong> à la commande pour démarrer (lien Stripe ou PayPal sécurisé).<br>
-          2️⃣ <strong style="color:#ffffff;">Solde de 50 %</strong> avant la mise en ligne. Facture fournie.
+          Paiement sécurisé <strong style="color:#ffffff;">Stripe</strong> ou <strong style="color:#ffffff;">PayPal</strong>. Facture fournie.
         </p>
       </div>
       <div style="text-align:center;margin:32px 0;">

@@ -21,8 +21,6 @@ window.MALTY_CONFIG = {
             features: ['Structure de Vente Psychologique', 'Vitesse Éclair (Score 100)', 'Design Mobile-First', 'Optimisé pour tout Hébergeur', 'Livraison Code Source sous 5j'],
             stripe: 'https://buy.stripe.com/14A8wJ6Jtgd17I48RS0oM05',
             paypal: 'https://paypal.me/Maltyzz/150',
-            // Liens acompte/solde 50% (75€) — à remplir dès que les Payment Links sont créés
-            stripe_acompte: '', paypal_acompte: '', stripe_solde: '', paypal_solde: '',
             ventes: 203
         },
         { 
@@ -35,8 +33,6 @@ window.MALTY_CONFIG = {
             features: ['Design Cinématique Premium', 'Galeries Immersives', 'SEO Orienté Image', 'Code Ultra-Léger ES6+', 'Fichiers Prêts à Déployer'],
             stripe: 'https://buy.stripe.com/aFa00d4Bl1i78M8c440oM06',
             paypal: 'https://paypal.me/Maltyzz/350',
-            // Liens acompte/solde 50% (175€)
-            stripe_acompte: '', paypal_acompte: '', stripe_solde: '', paypal_solde: '',
             ventes: 89
         },
         { 
@@ -49,8 +45,6 @@ window.MALTY_CONFIG = {
             features: ['Multi-pages Stratégiques', 'Architecture SEO Puissante', 'Blog / Actualités intégrés', 'Intégration CRM & Socials', 'Code Source Complet & Pro'],
             stripe: 'https://buy.stripe.com/dRm8wJaZJ8KzgeA4BC0oM07',
             paypal: 'https://paypal.me/Maltyzz/600',
-            // Liens acompte/solde 50% (300€)
-            stripe_acompte: '', paypal_acompte: '', stripe_solde: '', paypal_solde: '',
             recommended: true,
             ventes: 127
         },
@@ -64,8 +58,6 @@ window.MALTY_CONFIG = {
             features: ['Design Exclusif & Signature', 'SEO Puissance Maximale', 'Fonctionnalités Métier Pro', 'Documentation Déploiement', 'Performance Élite Native'],
             stripe: 'https://buy.stripe.com/7sY9AN8RB8Kz0fC4BC0oM08',
             paypal: 'https://paypal.me/Maltyzz/950',
-            // Liens acompte/solde 50% (475€)
-            stripe_acompte: '', paypal_acompte: '', stripe_solde: '', paypal_solde: '',
             ventes: 42
         },
         { 
@@ -78,8 +70,6 @@ window.MALTY_CONFIG = {
             features: ['Design UI/UX Sur-Mesure', 'Déploiement iOS & Android', 'Notifications Push', 'Mode Hors-Ligne', 'Mises à Jour Incluses'],
             stripe: '',
             paypal: '',
-            // Liens acompte/solde 50% (600€)
-            stripe_acompte: '', paypal_acompte: '', stripe_solde: '', paypal_solde: '',
             ventes: 0
         }
     ],
@@ -123,7 +113,7 @@ window.MALTY_CONFIG = {
         },
         { 
             q: "Comment se déroule le paiement ?", 
-            a: "Le paiement se fait en deux fois : 50 % d'acompte à la commande pour démarrer le projet, puis le solde de 50 % avant la mise en ligne. Carte bancaire via Stripe ou PayPal, paiement 100 % sécurisé et facture fournie. Vous pouvez aussi régler en une seule fois si vous préférez.",
+            a: "Le paiement se fait par carte bancaire via Stripe ou PayPal, de façon 100 % sécurisée, avec facture fournie.",
             keywords: ['paiement', 'payer', 'stripe', 'paypal', 'carte', 'cb', 'securise']
         },
         { 

@@ -76,9 +76,6 @@ function devisEmailToMalty(data) {
         <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Pack</td><td style="padding:8px 0;font-weight:600;color:#0066ff;">${data.formule || 'Conseil / Pas encore décidé'}</td></tr>
       </table>
     </div>
-    <div style="background:#0d1a2e;border-left:4px solid #f59e0b;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-      <p style="margin:0;font-size:14px;color:#b0c4de;">💰 <strong style="color:#f59e0b;">Rappel :</strong> proposer un <strong style="color:#ffffff;">acompte de 50 %</strong> (Payment Link Stripe ou PayPal) — solde avant mise en ligne.</p>
-    </div>
     <div style="text-align:center;">
       <a href="mailto:${data.email}?subject=Re: Votre demande de devis — MALTY" style="display:inline-block;background:#0066ff;color:#fff;padding:12px 28px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;">Répondre au client</a>
     </div>
@@ -141,8 +138,7 @@ module.exports = async function handler(req, res) {
         `📧 Email: ${data.email}\n` +
         `📞 Tel: ${data.telephone || '—'}\n` +
         `📍 Ville: ${data.ville || '—'}\n` +
-        `🛍️ Pack: ${data.formule || 'Conseil / Pas encore décidé'}\n` +
-        `💰 Rappel: acompte 50 % à proposer (Stripe/PayPal) — solde avant mise en ligne`
+        `🛍️ Pack: ${data.formule || 'Conseil / Pas encore décidé'}`
       );
     } catch (e) {
       console.error('Telegram error:', e.message);

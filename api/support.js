@@ -172,10 +172,9 @@ function briefConfirmationToClient(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px;">
-      <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Étape suivante — Paiement en 2 fois</strong></p>
+      <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Étape suivante — Paiement</strong></p>
       <p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">
-        1️⃣ <strong style="color:#ffffff;">Acompte de 50 % (75 €)</strong> à la commande pour lancer la création — lien de paiement sécurisé Stripe ou PayPal.<br>
-        2️⃣ <strong style="color:#ffffff;">Solde de 75 €</strong> réglé <strong>avant la mise en ligne</strong>. Facture fournie.
+        Un lien de paiement sécurisé <strong style="color:#ffffff;">Stripe</strong> ou <strong style="color:#ffffff;">PayPal</strong> vous est envoyé. Facture fournie.
       </p>
     </div>
 
