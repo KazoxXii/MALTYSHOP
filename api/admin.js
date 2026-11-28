@@ -540,6 +540,226 @@ module.exports = async (req, res) => {
       return res.status(200).json({ visits: visits, total: visits.length });
     }
 
+    // ==================== MAINTENANCE — gestion complète ====================
+
+    // LISTE UNIFIÉE : abonnés Stripe + clients manuels (Redis) + KPI (MRR, échéances, impayés)
+    if (req.method === 'GET' && action === 'maintenance') {
+      let stripeSubs = [];
+      try {
+        const subs = await stripe.subscriptions.list({ limit: 100 });
+        const customers = await stripe.customers.list({ limit: 100 });
+        stripeSubs = subs.data.map(sub => {
+          const item = sub.items.data[0];
+          const cust = customers.data.find(c => c.id === item.customer);
+          const amount = item.plan.amount / 100;
+          return {
+            id: sub.id,
+            source: 'stripe',
+            status: sub.status,
+            plan: amount >= 3000 ? 'Premium' : 'Essentiel',
+            amount: amount,
+            name: (cust && cust.name) || sub.metadata?.firstName || 'Client',
+            email: (cust && cust.email) || 'N/A',
+            nextDue: new Date(sub.current_period_end * 1000).toISOString().slice(0, 10),
+            cancelAtPeriodEnd: !!sub.cancel_at_period_end
+          };
+        });
+      } catch (e) {
+        console.error('Stripe maintenance list error:', e.message);
+      }
+
+      const idsRaw = await redisGet('maint:ids');
+      const ids = Array.isArray(idsRaw) ? idsRaw : [];
+      const manual = [];
+      for (const id of ids) {
+        const m = await redisGet('maint:' + id);
+        if (m) manual.push(m);
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const in7 = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+      const kpi = { mrr: 0, active: 0, dueSoon: 0, overdue: 0 };
+      stripeSubs.forEach(s => {
+        if (s.status === 'active' || s.status === 'trialing') { kpi.mrr += s.amount; kpi.active++; }
+        if (s.status === 'active' && s.nextDue && s.nextDue <= in7) kpi.dueSoon++;
+      });
+      manual.forEach(m => {
+        if (m.status === 'cancelled') return;
+        kpi.active++;
+        kpi.mrr += Number(m.amount) || 0;
+        if (m.nextDue && m.nextDue < today) kpi.overdue++;
+        else if (m.nextDue && m.nextDue <= in7) kpi.dueSoon++;
+      });
+
+      return res.status(200).json({ stripe: stripeSubs, manual: manual, kpi: kpi });
+    }
+
+    // AJOUTER un client maintenance manuel (hors Stripe : virement, espèces…)
+    if (req.method === 'POST' && action === 'maintAdd') {
+      const { name, email, plan, amount, nextDue, notes } = req.body || {};
+      if (!name || !String(name).trim()) return res.status(400).json({ error: 'Nom requis' });
+      const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      const rec = {
+        id: id,
+        name: String(name).trim(),
+        email: (email || '').trim(),
+        plan: (plan || 'Essentiel').trim(),
+        amount: Number(amount) || 0,
+        nextDue: nextDue || '',
+        notes: (notes || '').trim(),
+        status: 'active',
+        payments: [],
+        createdAt: new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })
+      };
+      const idsRaw = await redisGet('maint:ids');
+      const ids = Array.isArray(idsRaw) ? idsRaw : [];
+      ids.push(id);
+      await redisSet('maint:' + id, rec);
+      await redisSet('maint:ids', ids);
+      await sendTelegram('🔧 NOUVEAU CLIENT MAINTENANCE\n\nNom: ' + rec.name + '\nEmail: ' + (rec.email || '—') + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—'));
+      return res.status(200).json({ ok: true, id: id });
+    }
+
+    // MODIFIER un client maintenance manuel
+    if (req.method === 'POST' && action === 'maintUpdate') {
+      const { id, name, email, plan, amount, nextDue, notes } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'id requis' });
+      const rec = await redisGet('maint:' + id);
+      if (!rec) return res.status(404).json({ error: 'Client introuvable' });
+      if (name !== undefined && name !== null && String(name).trim()) rec.name = String(name).trim();
+      if (email !== undefined && email !== null) rec.email = String(email).trim();
+      if (plan !== undefined && plan !== null && String(plan).trim()) rec.plan = String(plan).trim();
+      if (amount !== undefined && amount !== null && amount !== '') rec.amount = Number(amount) || 0;
+      if (nextDue !== undefined && nextDue !== null) rec.nextDue = String(nextDue);
+      if (notes !== undefined && notes !== null) rec.notes = String(notes);
+      await redisSet('maint:' + id, rec);
+      return res.status(200).json({ ok: true, record: rec });
+    }
+
+    // SUPPRIMER un client maintenance manuel
+    if (req.method === 'POST' && action === 'maintDelete') {
+      const { id } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'id requis' });
+      await redisDel('maint:' + id);
+      const idsRaw = await redisGet('maint:ids');
+      const ids = (Array.isArray(idsRaw) ? idsRaw : []).filter(x => x !== id);
+      await redisSet('maint:ids', ids);
+      return res.status(200).json({ ok: true });
+    }
+
+    // MARQUER PAYÉ : enregistre le paiement, avance l'échéance d'un mois, notifie Telegram
+    if (req.method === 'POST' && action === 'maintMarkPaid') {
+      const { id } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'id requis' });
+      const rec = await redisGet('maint:' + id);
+      if (!rec) return res.status(404).json({ error: 'Client introuvable' });
+      const today = new Date().toISOString().slice(0, 10);
+      rec.payments = Array.isArray(rec.payments) ? rec.payments : [];
+      rec.payments.unshift({ date: today, amount: Number(rec.amount) || 0 });
+      rec.lastPaid = today;
+      let d = rec.nextDue ? new Date(rec.nextDue + 'T12:00:00') : new Date();
+      if (isNaN(d.getTime())) d = new Date();
+      d.setMonth(d.getMonth() + 1);
+      while (d.toISOString().slice(0, 10) <= today) d.setMonth(d.getMonth() + 1);
+      rec.nextDue = d.toISOString().slice(0, 10);
+      await redisSet('maint:' + id, rec);
+      await sendTelegram('✅ PAIEMENT MAINTENANCE REÇU\n\nClient: ' + rec.name + '\nMontant: ' + rec.amount + '€\nProchaine échéance: ' + rec.nextDue);
+      return res.status(200).json({ ok: true, record: rec });
+    }
+
+    // RELANCER un client (email type rappel et/ou notification Telegram admin)
+    if (req.method === 'POST' && action === 'maintRemind') {
+      const { id, channel } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'id requis' });
+      const chan = channel === 'email' || channel === 'telegram' ? channel : 'both';
+      let rec = null;
+      if (id.indexOf('sub_') === 0) {
+        try {
+          const sub = await stripe.subscriptions.retrieve(id);
+          const cust = sub.customer ? await stripe.customers.retrieve(sub.customer) : null;
+          rec = {
+            name: (cust && cust.name) || 'Client',
+            email: (cust && cust.email) || '',
+            plan: (sub.items.data[0].plan.amount / 100) >= 3000 ? 'Premium' : 'Essentiel',
+            amount: sub.items.data[0].plan.amount / 100,
+            nextDue: new Date(sub.current_period_end * 1000).toLocaleDateString('fr-FR')
+          };
+        } catch (e) {
+          return res.status(404).json({ error: 'Abonnement introuvable' });
+        }
+      } else {
+        rec = await redisGet('maint:' + id);
+        if (!rec) return res.status(404).json({ error: 'Client introuvable' });
+      }
+
+      let emailSent = false;
+      if ((chan === 'email' || chan === 'both') && rec.email) {
+        await sendEmail(rec.email, '[MALTY] Rappel — votre forfait maintenance', maintReminderHtml(rec));
+        emailSent = true;
+      }
+      const canal = chan === 'email' ? 'Email' : chan === 'telegram' ? 'Telegram' : 'Email + Telegram';
+      await sendTelegram('🔔 RELANCE MAINTENANCE\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—') + '\nCanal: ' + canal + (chan !== 'telegram' && !rec.email ? '\n⚠️ Pas d\'email pour ce client' : '') + (emailSent ? '\n📧 Email envoyé au client' : ''));
+      return res.status(200).json({ ok: true, emailSent: emailSent });
+    }
+
+    // CHANGER DE FORMULE (Stripe : met à jour le prix ; manuel : formule + montant)
+    if (req.method === 'POST' && action === 'maintChangePlan') {
+      const { id, plan } = req.body || {};
+      if (!id || (plan !== 'essentiel' && plan !== 'premium')) {
+        return res.status(400).json({ error: 'id et plan (essentiel|premium) requis' });
+      }
+      const label = plan === 'premium' ? 'Premium 39€' : 'Essentiel 19€';
+      if (id.indexOf('sub_') === 0) {
+        try {
+          const sub = await stripe.subscriptions.retrieve(id);
+          const cust = sub.customer ? await stripe.customers.retrieve(sub.customer) : null;
+          const priceId = plan === 'premium'
+            ? (process.env.STRIPE_PRICE_PREMIUM || 'price_premium_monthly')
+            : (process.env.STRIPE_PRICE_ESSENTIEL || 'price_essentiel_monthly');
+          await stripe.subscriptions.update(id, {
+            items: [{ id: sub.items.data[0].id, price: priceId }],
+            metadata: { plan: plan }
+          });
+          await sendTelegram('🔄 FORMULE MAINTENANCE CHANGÉE (Stripe)\n\nClient: ' + ((cust && cust.name) || 'Client') + '\nNouvelle formule: ' + label);
+          return res.status(200).json({ ok: true });
+        } catch (e) {
+          return res.status(500).json({ error: 'Stripe : ' + e.message });
+        }
+      }
+      const rec = await redisGet('maint:' + id);
+      if (!rec) return res.status(404).json({ error: 'Client introuvable' });
+      rec.plan = plan === 'premium' ? 'Premium' : 'Essentiel';
+      rec.amount = plan === 'premium' ? 39 : 19;
+      await redisSet('maint:' + id, rec);
+      await sendTelegram('🔄 FORMULE MAINTENANCE CHANGÉE\n\nClient: ' + rec.name + '\nNouvelle formule: ' + label);
+      return res.status(200).json({ ok: true, record: rec });
+    }
+
+    // RÉSILIER (Stripe : fin de période en cours ; manuel : statut cancelled)
+    if (req.method === 'POST' && action === 'maintCancel') {
+      const { id } = req.body || {};
+      if (!id) return res.status(400).json({ error: 'id requis' });
+      if (id.indexOf('sub_') === 0) {
+        try {
+          const sub = await stripe.subscriptions.retrieve(id);
+          if (!sub.cancel_at_period_end) {
+            await stripe.subscriptions.update(id, { cancel_at_period_end: true });
+          }
+          await sendTelegram('❌ RÉSILIATION MAINTENANCE PLANIFIÉE (Stripe)\n\nAbonnement: ' + id + '\nEffet: fin de la période en cours');
+          return res.status(200).json({ ok: true });
+        } catch (e) {
+          return res.status(500).json({ error: 'Stripe : ' + e.message });
+        }
+      }
+      const rec = await redisGet('maint:' + id);
+      if (!rec) return res.status(404).json({ error: 'Client introuvable' });
+      rec.status = 'cancelled';
+      rec.cancelledAt = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
+      await redisSet('maint:' + id, rec);
+      await sendTelegram('❌ ABONNEMENT MAINTENANCE RÉSILIÉ\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan);
+      return res.status(200).json({ ok: true, record: rec });
+    }
+
     // ACCEPT REQUEST from Telegram URL button (no auth needed)
     return res.status(400).json({ error: 'Action invalide' });
 
@@ -640,6 +860,36 @@ function acceptEmailHtml(clientName, requestType, originalMessage) {
         <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
       </div>
       <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Merci pour votre confiance. Nous reviendrons vers vous très vite !</p>
+    </div>
+    <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
+      <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
+    </div>
+  </div>`;
+}
+
+function maintReminderHtml(rec) {
+  const due = rec.nextDue ? String(rec.nextDue).split('-').reverse().join('/') : 'à définir';
+  return `
+  <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
+    <div style="background:linear-gradient(135deg,#0066ff,#0047b3);padding:32px 40px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:8px;">🔧</div>
+      <h1 style="color:#ffffff;font-size:24px;margin:0;font-weight:700;">Rappel maintenance</h1>
+    </div>
+    <div style="padding:32px 40px;">
+      <p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">${rec.name || 'Client'}</strong>,</p>
+      <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Votre forfait maintenance <strong style="color:#0066ff;">${rec.plan || 'Essentiel'}</strong> arrive à échéance — un petit rappel pour que tout reste fluide de votre côté.</p>
+      <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:20px;margin-bottom:24px;">
+        <table style="width:100%;border-collapse:collapse;font-size:14px;">
+          <tr><td style="padding:6px 0;color:#6a8cba;">Formule</td><td style="padding:6px 0;text-align:right;font-weight:600;">${rec.plan || 'Essentiel'} — ${rec.amount || 0}€/mois</td></tr>
+          <tr><td style="padding:6px 0;color:#6a8cba;">Prochaine échéance</td><td style="padding:6px 0;text-align:right;font-weight:600;">${due}</td></tr>
+        </table>
+      </div>
+      <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Votre site reste surveillé, sécurisé et à jour — aucune action n'est nécessaire de votre si le prélèvement est déjà en place. Sinon, vous pouvez régler simplement depuis votre espace client.</p>
+      <div style="text-align:center;margin:32px 0;">
+        <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mon espace client →</a>
+      </div>
+      <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Une question ? Répondez simplement à cet email.</p>
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
