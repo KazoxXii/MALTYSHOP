@@ -6,4 +6,4 @@ Allow: /assets/google-ads-square.png
 Disallow: /pikbowl/
 Disallow: /admin.html
 
-Sitemap: https://maltyshop.vercel.app/sitemap.xml
+Sitemap: https://www.maltyprod.com/sitemap.xml

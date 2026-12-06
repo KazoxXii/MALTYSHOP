@@ -1,45 +1,60 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
   <url>
-    <loc>https://maltyshop.vercel.app/</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+       <loc>https://www.maltyprod.com/</loc>
+       <lastmod>2026-12-06T14:27:10+00:00</lastmod>
+       <priority>1.0000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/sites/pack-premium.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+       <loc>https://www.maltyprod.com/ou-acheter.html</loc>
+       <lastmod>2026-12-06T14:29:52+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/blog/combien-coute-site-web-2026.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+       <loc>https://www.maltyprod.com/maintenance.html</loc>
+       <lastmod>2026-12-05T18:03:15+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/blog/site-web-optimise-google.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+       <loc>https://www.maltyprod.com/support.html</loc>
+       <lastmod>2026-12-06T14:29:52+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/support.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+       <loc>https://www.maltyprod.com/sites/digitalflow.html</loc>
+       <lastmod>2026-12-05T18:03:16+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/maintenance.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+       <loc>https://www.maltyprod.com/sites/marioconsulting.html</loc>
+       <lastmod>2026-12-05T18:03:16+00:00</lastmod>
+       <priority>0.8000</priority>
   </url>
   <url>
-    <loc>https://maltyshop.vercel.app/ou-acheter.html</loc>
-    <lastmod>2026-11-11</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+       <loc>https://www.maltyprod.com/sites/shopeco.html</loc>
+       <lastmod>2026-12-05T18:03:17+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://www.maltyprod.com/sites/pack-premium.html</loc>
+       <lastmod>2026-12-05T18:03:17+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://www.maltyprod.com/index.html</loc>
+       <lastmod>2026-12-05T18:03:17+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://www.maltyprod.com/blog/combien-coute-site-web-2026.html</loc>
+       <lastmod>2026-12-06T14:27:10+00:00</lastmod>
+       <priority>0.7000</priority>
+  </url>
+  <url>
+       <loc>https://www.maltyprod.com/blog/site-web-optimise-google.html</loc>
+       <lastmod>2026-12-06T14:27:10+00:00</lastmod>
+       <priority>0.7000</priority>
   </url>
 </urlset>
