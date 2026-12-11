@@ -471,7 +471,7 @@
         <section id="portfolio" class="reveal" style="padding-bottom:0">
           <div class="container">
             <div class="section-header"><span class="section-eyebrow">Portfolio</span><h2>Réalisations Récentes</h2><p>Des sites livrés clés en main à des professionnels ambitieux.</p></div>
-            <div class="portfolio-grid stagger-grid">
+            <div class="portfolio-grid stagger-grid" id="portfolioGrid">
               <a href="sites/digitalflow.html" class="portfolio-card reveal-scale">
                 <div class="preview-frame">
                   <div class="preview-chrome"><div class="preview-dots"><span></span><span></span><span></span></div><div class="preview-url">digitalflow.fr</div></div>
@@ -851,6 +851,76 @@
       list.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
     }
 
+    /* ---------- Portfolio dynamique (ajouté depuis le dashboard) ---------- */
+    function escH(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    // Couleur déterministe par client : même client = toujours la même charte
+    var PF_THEMES = [
+      ['#0f0c29', '#1a1040', '#ff6b35'], ['#04263a', '#0a3d52', '#28b485'],
+      ['#2b1055', '#4a1a6b', '#c86dd7'], ['#102027', '#1c3a45', '#f5a623'],
+      ['#1a1a2e', '#2d2d50', '#e94560'], ['#0b2135', '#123c52', '#4fc3f7'],
+      ['#232526', '#3a3f47', '#f9a825'], ['#13202b', '#1f3344', '#66bb6a']
+    ];
+    function pfTheme(name) {
+      var h = 0, s = String(name || '');
+      for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      return PF_THEMES[h % PF_THEMES.length];
+    }
+    function pfInitials(name) {
+      var parts = String(name || '?').trim().split(/\s+/);
+      return ((parts[0] || '?')[0] + (parts[1] ? parts[1][0] : '')).toUpperCase();
+    }
+    function renderPortfolio() {
+      var grid = document.getElementById('portfolioGrid');
+      if (!grid) return;
+      fetch('/api/portfolio')
+        .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+        .then(function (data) {
+          var items = (data && data.items) || [];
+          if (!items.length) return;
+          items.sort(function (a, b) { return String(b.date || '').localeCompare(String(a.date || '')); });
+          grid.insertAdjacentHTML('beforeend', items.map(function (it) {
+            var t = pfTheme(it.name);
+            var host = '';
+            try { host = it.url ? new URL(it.url).hostname.replace(/^www\./, '') : ''; } catch (e) { host = ''; }
+            var inner =
+              '<div class="preview-frame" style="background:' + t[0] + '">' +
+                '<div class="preview-chrome"><div class="preview-dots"><span></span><span></span><span></span></div>' +
+                '<div class="preview-url">' + escH(host || (String(it.name || '').toLowerCase() + '.fr')) + '</div></div>' +
+                '<div class="preview-screen" style="background:linear-gradient(135deg,' + t[0] + ',' + t[1] + ')">' +
+                  '<div class="preview-logo-badge" style="background:rgba(255,255,255,.92)">' +
+                    '<span style="font-weight:800;color:' + t[2] + ';letter-spacing:.5px">' + escH(pfInitials(it.name)) + '</span>' +
+                    '<span>' + escH(it.name) + '</span>' +
+                  '</div>' +
+                  '<svg viewBox="0 0 380 200" preserveAspectRatio="xMidYMid slice">' +
+                    '<rect x="24" y="16" width="70" height="8" rx="2" fill="' + t[2] + '" opacity=".9"/>' +
+                    '<rect x="250" y="14" width="46" height="12" rx="6" fill="' + t[2] + '"/>' +
+                    '<rect x="40" y="58" width="210" height="14" rx="3" fill="rgba(255,255,255,.9)"/>' +
+                    '<rect x="40" y="82" width="160" height="14" rx="3" fill="rgba(255,255,255,.55)"/>' +
+                    '<rect x="40" y="112" width="130" height="8" rx="2" fill="rgba(255,255,255,.28)"/>' +
+                    '<rect x="40" y="144" width="92" height="22" rx="8" fill="' + t[2] + '"/>' +
+                    '<circle cx="310" cy="130" r="70" fill="' + t[2] + '" opacity=".12"/>' +
+                    '<circle cx="70" cy="170" r="50" fill="#ffffff" opacity=".05"/>' +
+                  '</svg>' +
+                '</div>' +
+              '</div>' +
+              '<div class="portfolio-body"><h3>' + escH(it.name) + '</h3>' +
+              '<p>' + escH(it.note || 'Site livré clés en main') + '</p>' +
+              '<span class="portfolio-cta">' + (it.url ? 'Voir le site →' : 'Nouvelle réalisation →') + '</span></div>';
+            var href = it.url || '#portfolio';
+            return '<a href="' + escH(href) + '" class="portfolio-card reveal-scale">' + inner + '</a>';
+          }).join(''));
+          grid.querySelectorAll('.reveal-scale:not(.visible)').forEach(function (el, i) {
+            el.style.transitionDelay = (Math.min(i, 5) * 0.08) + 's';
+            observer.observe(el);
+          });
+        })
+        .catch(function () { /* API indisponible : le portfolio statique reste affiché */ });
+    }
+
     function toggleFAQ(btn) {
       var item = btn.parentElement;
       var panel = item.querySelector('.faq-panel');
@@ -964,7 +1034,7 @@
       });
     }
 
-    window.addEventListener('load', function() { renderPricing(); renderFAQ(); });
+    window.addEventListener('load', function() { renderPricing(); renderFAQ(); renderPortfolio(); });
     document.getElementById('pricingGrid').addEventListener('click', function(e) {
       var btn = e.target.closest('[data-plan]');
       if (btn) selectPlan(btn.getAttribute('data-plan'));
