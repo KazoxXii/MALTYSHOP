@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Blog MALTY : guides pratiques pour créer, améliorer et référencer votre site web. Prix, SEO, choix d'hébergement, conseils d'un créateur de sites.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="MALTY">
+  <title>Blog — Guides pour votre site web | MALTY</title>
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="canonical" href="https://www.maltyprod.com/blog.html">
+  <meta property="og:title" content="Blog MALTY — Guides pour votre site web">
+  <meta property="og:description" content="Prix d'un site web, SEO, hébergement : des guides clairs pour prendre les bonnes décisions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.maltyprod.com/blog.html">
+  <meta property="og:site_name" content="MALTY">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="https://www.maltyprod.com/assets/google-ads-square.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog MALTY — Guides pour votre site web">
+  <meta name="twitter:description" content="Prix d'un site web, SEO, hébergement : des guides clairs pour prendre les bonnes décisions.">
+  <meta name="twitter:image" content="https://www.maltyprod.com/assets/google-ads-square.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #06070a;
+      --surface: #0e1016;
+      --surface-2: #14161e;
+      --fg: #e8eaf0;
+      --muted: #8b93a3;
+      --border: #1e2230;
+      --accent: #2563eb;
+      --accent2: #1d4ed8;
+      --accent-light: #7ea2ff;
+      --accent-10: rgba(37, 99, 235, 0.1);
+      --accent-20: rgba(37, 99, 235, 0.2);
+      --accent-50: rgba(37, 99, 235, 0.5);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      --nav-h: 72px;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+    body { background: var(--bg); color: var(--fg); font: 400 16px/1.6 var(--font); letter-spacing: -0.01em; overflow-x: hidden; }
+    .container { width:100%; max-width:1200px; margin:0 auto; padding:0 32px; }
+    section { padding:110px 0; }
+    .section-header { text-align:center; margin-bottom:56px; }
+    .section-header h1 { font-size:clamp(2.2rem,5vw,3.5rem); font-weight:800; letter-spacing:-0.04em; line-height:1.08; margin-bottom:20px; }
+    .section-header p { color:var(--muted); font-size:1.1rem; max-width:620px; margin:0 auto; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:15px 30px; border-radius:var(--radius-sm); font-weight:600; font-size:.9rem; cursor:pointer; border:none; text-decoration:none; transition:all .3s var(--ease); position:relative; }
+    .btn-primary { background:var(--accent); color:#fff; }
+    .btn-primary:hover { background:var(--accent2); transform:translateY(-1px); }
+    .btn-outline { background:transparent; border:1px solid var(--border); color:var(--fg); }
+    .btn-outline:hover { border-color:var(--accent-50); background:var(--accent-10); }
+    .btn-lg { padding:18px 36px; font-size:1rem; }
+    header { position:fixed; top:16px; left:50%; transform:translateX(-50%); width:calc(100% - 32px); max-width:1200px; height:var(--nav-h); background:var(--surface); border:1px solid var(--border); border-radius:100px; z-index:1000; transition:all .4s var(--ease); }
+    header.scrolled { top:12px; background:var(--bg); border-color:var(--border); box-shadow:0 8px 32px rgba(0,0,0,.4); height:60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; height:100%; padding:0 24px; }
+    .logo { font-weight:800; font-size:1.5rem; text-decoration:none; color:var(--fg); letter-spacing:-0.5px; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .logo img { height:48px; width:auto; }
+    .nav-links { display:flex; align-items:center; gap:22px; list-style:none; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:.85rem; font-weight:500; transition:color .2s; }
+    .nav-links a:hover { color:var(--fg); }
+    .nav-cta { padding:8px 18px !important; font-size:.78rem !important; }
+    .nav-links .btn-primary { color:#fff !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px; }
+    .hamburger span { display:block; width:24px; height:2px; background:var(--fg); border-radius:2px; transition:all .3s var(--ease); }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+    .hero { padding:210px 0 40px; text-align:center; }
+    .hero-badge { display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:var(--surface); color:var(--accent-light); border-radius:100px; font-size:.78rem; font-weight:600; margin-bottom:24px; letter-spacing:.04em; border:1px solid var(--border); }
+    .articles { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+    .article-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; transition:all .4s var(--ease); }
+    .article-card:hover { border-color:var(--accent-20); box-shadow:0 8px 40px var(--accent-10); transform:translateY(-4px); }
+    .article-visual { height:170px; display:flex; align-items:center; justify-content:center; font-size:3rem; background:linear-gradient(135deg,var(--surface-2),var(--surface)); border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+    .article-visual::after { content:''; position:absolute; width:220px; height:220px; border-radius:50%; background:var(--accent-10); top:-90px; right:-70px; }
+    .article-body { padding:26px 28px 30px; display:flex; flex-direction:column; flex:1; }
+    .article-meta { font-size:.72rem; color:var(--accent-light); font-weight:600; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+    .article-body h2 { font-size:1.2rem; font-weight:700; line-height:1.3; margin-bottom:10px; letter-spacing:-0.02em; }
+    .article-body p { color:var(--muted); font-size:.9rem; line-height:1.65; flex:1; }
+    .article-cta { color:var(--accent); font-weight:600; font-size:.85rem; margin-top:18px; }
+    .cta-section { text-align:center; background:linear-gradient(180deg,transparent,var(--accent-10)); }
+    .cta-section h2 { font-size:clamp(2rem,4vw,3rem); font-weight:800; letter-spacing:-0.04em; margin-bottom:16px; }
+    .cta-section p { color:var(--muted); font-size:1.05rem; margin-bottom:32px; }
+    .cta-actions { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    footer { border-top:1px solid var(--border); padding:64px 0 32px; }
+    .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:40px; margin-bottom:48px; }
+    .footer-brand p { color:var(--muted); font-size:.87rem; margin-top:16px; max-width:300px; }
+    .footer-col h4 { font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--fg); margin-bottom:18px; }
+    .footer-links { list-style:none; }
+    .footer-links li { margin-bottom:10px; }
+    .footer-links a { color:var(--muted); text-decoration:none; font-size:.87rem; transition:color .2s; }
+    .footer-links a:hover { color:var(--fg); }
+    .footer-bottom { border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .footer-bottom p { color:var(--muted); font-size:.8rem; }
+    .footer-socials { display:flex; gap:16px; align-items:center; }
+    .footer-socials a { color:var(--muted); text-decoration:none; transition:color .2s; }
+    .footer-socials a:hover { color:var(--fg); }
+    .footer-socials a.social-handle { font-size:.85rem; font-weight:600; color:var(--accent); }
+    @media (max-width:900px) {
+      .footer-grid { grid-template-columns:1fr 1fr; }
+      .nav-links { position:fixed; top:calc(var(--nav-h) + 24px); left:16px; right:16px; background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); flex-direction:column; align-items:stretch; padding:20px; gap:6px; display:none; }
+      .nav-links.open { display:flex; }
+      .nav-links a { padding:12px 14px; border-radius:8px; font-size:.95rem; }
+      .nav-links a:hover { background:var(--accent-10); }
+      .hamburger { display:flex; }
+      section { padding:70px 0; }
+      .hero { padding:150px 0 20px; }
+      .container { padding:0 20px; }
+    }
+    @media (max-width:560px) { .footer-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Blog MALTY",
+    "url": "https://www.maltyprod.com/blog.html",
+    "description": "Guides pratiques pour créer, améliorer et référencer votre site web.",
+    "publisher": { "@type": "Organization", "name": "MALTY", "url": "https://www.maltyprod.com" },
+    "blogPost": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Combien coûte un site web en 2026 ?",
+        "url": "https://www.maltyprod.com/blog/combien-coute-site-web-2026.html",
+        "datePublished": "2026-01-15",
+        "author": { "@type": "Person", "name": "MALTY" }
+      },
+      {
+        "@type": "BlogPosting",
+        "headline": "Comment avoir un site web optimisé pour Google ?",
+        "url": "https://www.maltyprod.com/blog/site-web-optimise-google.html",
+        "datePublished": "2026-02-10",
+        "author": { "@type": "Person", "name": "MALTY" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="header">
+    <nav>
+      <a href="index.html" class="logo"><img src="img/logo-malty-mark.png" alt="MALTY — accueil"></a>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html#portfolio">Réalisations</a></li>
+        <li><a href="index.html#tarifs">Tarifs</a></li>
+        <li><a href="blog.html" aria-current="page">Blog</a></li>
+        <li><a href="ou-acheter.html">Guide</a></li>
+        <li><a href="maintenance.html">Maintenance</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="login.html" class="btn btn-outline nav-cta">Mon compte</a></li>
+        <li><a href="index.html#devis" class="btn btn-primary nav-cta">Commander</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="hero-badge">📚 Ressources gratuites</span>
+        <div class="section-header" style="margin-bottom:0">
+          <h1>Le blog MALTY</h1>
+          <p>Des guides clairs et concrets pour créer, améliorer et faire référencer votre site web — sans jargon, sans vente forcée.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top:20px">
+      <div class="container">
+        <div class="articles">
+          <a class="article-card" href="blog/combien-coute-site-web-2026.html">
+            <div class="article-visual">💶</div>
+            <div class="article-body">
+              <div class="article-meta">Prix & budget · 8 min de lecture</div>
+              <h2>Combien coûte un site web en 2026 ?</h2>
+              <p>Guide complet des prix : site vitrine, e-commerce, landing page. De 99€ à 5000€ — ce qui explique les écarts, et ce que vous payez réellement.</p>
+              <span class="article-cta">Lire le guide →</span>
+            </div>
+          </a>
+          <a class="article-card" href="blog/site-web-optimise-google.html">
+            <div class="article-visual">🎯</div>
+            <div class="article-body">
+              <div class="article-meta">SEO · 10 min de lecture</div>
+              <h2>Comment avoir un site optimisé pour Google ?</h2>
+              <p>10 conseils SEO concrets pour être visible dans les résultats de recherche et attirer des clients qui cherchent votre activité.</p>
+              <span class="article-cta">Lire le guide →</span>
+            </div>
+          </a>
+          <a class="article-card" href="ou-acheter.html">
+            <div class="article-visual">🌐</div>
+            <div class="article-body">
+              <div class="article-meta">Débuter · 6 min de lecture</div>
+              <h2>Où acheter votre domaine & hébergement ?</h2>
+              <p>Les meilleurs services pour démarrer : nom de domaine, hébergement et email professionnel, avec les tarifs réels et mes recommandations.</p>
+              <span class="article-cta">Lire le guide →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container">
+        <h2>Besoin d'un site qui travaille pour vous ?</h2>
+        <p>Vous avez lu le guide, passons à la pratique : je crée votre site en 5 jours, optimisé Google dès le premier jour.</p>
+        <div class="cta-actions">
+          <a href="index.html#tarifs" class="btn btn-primary btn-lg">Voir les packs</a>
+          <a href="support.html" class="btn btn-outline btn-lg">Poser une question</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><img src="img/logo-malty-mark.png" alt="MALTY"></a>
+          <p>Créateur de sites web professionnels. Sites vitrine, e-commerce et landing pages à partir de 150€, sans abonnement mensuel.</p>
+        </div>
+        <div class="footer-col"><h4>Navigation</h4><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="index.html#portfolio">Réalisations</a></li><li><a href="index.html#tarifs">Tarifs</a></li><li><a href="blog.html">Blog</a></li><li><a href="ou-acheter.html">Guide</a></li><li><a href="maintenance.html">Maintenance</a></li><li><a href="support.html">Support</a></li></ul></div>
+        <div class="footer-col"><h4>Infos</h4><ul class="footer-links"><li><a href="index.html#faq">FAQ</a></li><li><a href="brief.html">Brief projet</a></li><li><a href="mailto:maltyz@outlook.fr">Email</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><p style="color:var(--muted);font-size:.85rem;margin-bottom:8px">Freelance — Monde entier</p><a href="mailto:maltyz@outlook.fr" style="color:var(--accent);text-decoration:none;font-weight:600;font-size:.85rem">maltyz@outlook.fr</a><p style="color:var(--muted);font-size:.75rem;margin-top:8px">Développeur web freelance</p></div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 MALTY PRODUCTIONS. Tous droits réservés.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/malty_web/" target="_blank" rel="noopener me" aria-label="Instagram MALTY (@malty_web)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.instagram.com/malty_web/" target="_blank" rel="noopener me" class="social-handle">@malty_web</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var header = document.getElementById('header');
+    var hamburger = document.getElementById('hamburger');
+    var navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', function() { hamburger.classList.toggle('open'); navLinks.classList.toggle('open'); });
+    navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { hamburger.classList.remove('open'); navLinks.classList.remove('open'); }); });
+    window.addEventListener('scroll', function() { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+  </script>
+  <script src="js/tracker.js"></script>
+</body>
+</html>
