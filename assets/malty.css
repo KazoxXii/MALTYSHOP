@@ -66,7 +66,7 @@ body {
 
 img { display: block; max-width: 100%; }
 a { color: inherit; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent-solid); color: #fff; }
 
 h1, h2, h3, h4, h5, h6 { font-family: var(--font); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
 h4, h5, h6 { font-size: 0.95rem; }
@@ -141,7 +141,7 @@ main { counter-reset: malty-sec; }
 }
 .btn:active { transform: translateY(1px); }
 
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
 .btn-primary:hover { background: var(--brand-ink); border-color: var(--brand-ink); color: var(--bg); }
 
 .btn-outline { border-color: var(--ink); color: var(--ink); }
@@ -225,7 +225,7 @@ header.scrolled .logo img { height: 34px; }
 .nav-avatar {
   width: 30px; height: 30px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #fff;
   display: inline-flex; align-items: center; justify-content: center;
   font: 700 0.72rem/1 var(--font);
@@ -328,7 +328,7 @@ header.scrolled .logo img { height: 34px; }
   flex-shrink: 0;
   transition: transform 0.3s var(--ease), background 0.3s, color 0.3s, border-color 0.3s;
 }
-.faq-item.open .faq-trigger .icon { transform: rotate(45deg); background: var(--accent); border-color: var(--accent); color: #fff; }
+.faq-item.open .faq-trigger .icon { transform: rotate(45deg); background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
 .faq-panel { max-height: 0; overflow: hidden; transition: max-height 0.5s var(--ease); }
 .faq-panel p { padding: 0 46px 26px 0; color: var(--muted); font-size: 0.94rem; line-height: 1.75; }
 

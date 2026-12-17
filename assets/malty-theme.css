@@ -1,0 +1,169 @@
+/* ==========================================================================
+   MALTY — Thème clair / sombre
+   Chargé en DERNIER dans <head> : gagne à égalité de spécificité sur les
+   styles de page. Mêmes noms de variables que la charte — seule la valeur
+   change selon html[data-theme].
+   - :root                  → jetons utilitaires (mode clair, défaut)
+   - html[data-theme="dark"]→ surcharge complète de la charte
+   - bouton de bascule injecté par assets/malty-theme.js
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  /* Fonds pleins portant du texte blanc : identique au bleu de la charte
+     en clair, bleu lisible en sombre (#2f5fe0 + blanc = 4,7:1) */
+  --accent-solid: #0036b4;
+  --accent-solid2: #00247a;
+  --preview-ink: #5b5548;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Papier & encre inversés (la teinte chaude du papier est conservée) */
+  --bg: #141310;
+  --surface: #1d1c18;
+  --surface-2: #242320;
+  --surface2: #242320;
+  --fg: #f4f1ea;
+  --ink: #f4f1ea;
+  --muted: #a9a192;
+  --border: #37342c;
+  --border-strong: #f4f1ea;
+
+  /* Accents : bleu du logo éclairci pour rester lisible sur fond sombre */
+  --accent: #5b8cff;            /* texte, liens, contours (6,3:1) */
+  --accent2: #8fb0ff;
+  --accent-light: #4fc3f7;
+  --accent-10: rgba(91, 140, 255, 0.14);
+  --accent-20: rgba(91, 140, 255, 0.26);
+  --accent-50: rgba(91, 140, 255, 0.5);
+  --accent-solid: #2f5fe0;      /* fonds pleins + texte blanc (4,7:1) */
+  --accent-solid2: #3f6fe6;
+  --blue: #7aa2ff;
+  --cyan: #38cdf2;
+  --cyan-ink: #4fd2f5;
+
+  /* Blocs encrés : le bleu profond du logo reste le bleu du logo */
+  --brand-ink: #062e8f;
+  --brand-ink-2: #04226e;
+  --on-ink: #fbf8f2;
+  --on-ink-muted: #aeb9d6;
+  --ink-border: rgba(251, 248, 242, 0.22);
+
+  --success: #4ec98a;
+  --warning: #4cc3f0;
+  --danger: #ff7b72;
+
+  --preview-ink: #a9a192;
+}
+
+/* --------------------------------------------------------------------------
+   En-tête des pages publiques (fond codé en dur dans malty.css)
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] header { background: rgba(20, 19, 16, 0.92); }
+html[data-theme="dark"] header.scrolled { background: rgba(20, 19, 16, 0.97); }
+
+/* --------------------------------------------------------------------------
+   Boutons : les fonds pleins gardent du texte blanc en toutes saisons
+   -------------------------------------------------------------------------- */
+html[data-theme="dark"] .btn-primary {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #fff;
+}
+html[data-theme="dark"] .btn-primary:hover {
+  background: var(--accent-solid2);
+  border-color: var(--accent-solid2);
+  color: #fff;
+}
+html[data-theme="dark"] .btn-outline:hover {
+  background: var(--accent-solid);
+  border-color: var(--accent-solid);
+  color: #fff;
+}
+html[data-theme="dark"] .btn-ghost:hover { border-color: var(--accent); }
+html[data-theme="dark"] .btn-success { background: #1c7a4b; border-color: #1c7a4b; color: #fff; }
+html[data-theme="dark"] .btn-danger { background: #b91c1c; border-color: #b91c1c; color: #fff; }
+
+/* Anneau de focus lisible sur fond sombre */
+html[data-theme="dark"] .form-group input:focus,
+html[data-theme="dark"] .form-group select:focus,
+html[data-theme="dark"] .form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.18);
+}
+
+/* Ombres de cartes : sur papier sombre, l'ombre noire remplace l'ombre bleue */
+html[data-theme="dark"] .card:hover,
+html[data-theme="dark"] .feature-card:hover,
+html[data-theme="dark"] .step-item:hover,
+html[data-theme="dark"] .offer-card:hover,
+html[data-theme="dark"] .pricing-card:hover,
+html[data-theme="dark"] .compare-card:hover,
+html[data-theme="dark"] .article-card:hover,
+html[data-theme="dark"] .plan-card:hover,
+html[data-theme="dark"] .guide-banner:hover,
+html[data-theme="dark"] .example-card:hover,
+html[data-theme="dark"] .step-card:hover,
+html[data-theme="dark"] .result-card:hover,
+html[data-theme="dark"] .local-card:hover,
+html[data-theme="dark"] .portfolio-card:hover {
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+}
+
+/* En-têtes de tableau des articles, numéros d'astuce et compteurs d'onglet :
+   --accent seul tombe à 4,4:1 sur le fond teinté accent-10, --accent2
+   (6,5:1) passe partout. Les icônes (graphiques, seuil 3:1) restent telles quelles */
+html[data-theme="dark"] .post th,
+html[data-theme="dark"] .tip-num,
+html[data-theme="dark"] .tab .tab-count { color: var(--accent2); }
+
+/* URL affichée dans la maquette navigateur : fond clair en jour, fond sombre
+   la nuit — deux encres distinctes, aucune des deux ne passe dans les deux */
+
+/* --------------------------------------------------------------------------
+   Bouton de bascule clair / sombre (injecté par malty-theme.js)
+   -------------------------------------------------------------------------- */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-toggle svg { width: 17px; height: 17px; display: block; }
+.theme-toggle .tt-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .tt-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .tt-moon { display: block; }
+
+/* Dans la barre de navigation : poussé à droite, collé au menu */
+nav > .theme-toggle { margin-left: auto; }
+
+/* Variante flottante (pages sans barre d'outils : login, brief…) */
+.theme-toggle.is-floating {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 1600;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.18);
+}
+html[data-theme="dark"] .theme-toggle.is-floating { box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5); }
+
+@media (max-width: 520px) {
+  .theme-toggle.is-floating { left: 14px; bottom: 14px; }
+}

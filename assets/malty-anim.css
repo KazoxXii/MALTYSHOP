@@ -112,7 +112,7 @@
 .step-item:hover .step-num,
 .step-card:hover .step-num,
 .offer-card:hover .step-num {
-  background: var(--accent);
+  background: var(--accent-solid);
   color: #fff;
   transform: translateY(-3px);
 }

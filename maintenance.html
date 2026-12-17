@@ -49,7 +49,7 @@
       color: var(--accent);
       transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
     }
-    .feature-card:hover .feature-icon { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .feature-card:hover .feature-icon { background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
     .feature-icon svg { width: 21px; height: 21px; }
     .feature-card h3 { font-size: .98rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
     .feature-card p { color: var(--muted); font-size: .87rem; line-height: 1.7; }
@@ -83,7 +83,7 @@
     .compare-card ul li.unavailable::before { background: var(--muted); }
     .badge-pop {
       position: absolute; top: -1px; right: 26px;
-      background: var(--accent); color: #fff;
+      background: var(--accent-solid); color: #fff;
       padding: 7px 15px; font-size: .6rem; font-weight: 700;
       text-transform: uppercase; letter-spacing: .12em;
       border-radius: 0 0 var(--radius) var(--radius);
@@ -173,6 +173,8 @@
     }
   </style>
   <link rel="stylesheet" href="assets/malty-anim.css">
+<link rel="stylesheet" href="assets/malty-theme.css">
+<script src="assets/malty-theme.js"></script>
 </head>
 <body>
   <div id="root">

@@ -24,7 +24,7 @@
   .plan-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 30px;cursor:pointer;transition:border-color .3s var(--ease),transform .3s var(--ease)}
   .plan-card:hover{border-color:var(--ink);transform:translateY(-4px)}
   .plan-card.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-  .badge{position:absolute;top:-1px;right:26px;background:var(--accent);color:#fff;padding:7px 15px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border-radius:0 0 var(--radius) var(--radius)}
+  .badge{position:absolute;top:-1px;right:26px;background:var(--accent-solid);color:#fff;padding:7px 15px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border-radius:0 0 var(--radius) var(--radius)}
   .plan-name{font-family:var(--display);font-weight: 600;font-size:1.75rem;letter-spacing:-.02em;margin-bottom:6px;padding-right:90px}
   .plan-price{font-family:var(--display);font-weight: 600;font-size:3.2rem;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
   .plan-price span{font-family:var(--font);font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-left:6px}
@@ -64,9 +64,9 @@
   .form-group input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,19,16,.07)}
   .form-group input::placeholder{color:var(--muted);opacity:.5}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border:1px solid transparent;border-radius:var(--radius);font:600 .95rem/1 var(--font);cursor:pointer;text-decoration:none;transition:all .25s var(--ease);width:100%}
-  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary{background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
   .btn-primary:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--bg)}
-  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;background:var(--accent-solid);border-color:var(--accent-solid);color:#fff}
   .btn-outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
   .btn-outline:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--bg)}
   .btn svg{width:18px;height:18px;flex-shrink:0}
@@ -85,7 +85,7 @@
   .status-text{color:var(--muted);margin-bottom:24px;line-height:1.7}
   .status-steps{margin:26px auto;max-width:420px;text-align:left;border-top:1px solid var(--border)}
   .status-step{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
-  .status-step .n{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .75rem/1 var(--font);flex-shrink:0}
+  .status-step .n{background:var(--accent-solid);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .75rem/1 var(--font);flex-shrink:0}
   .status-step strong{font-size:.9rem;display:block}
   .status-step p{color:var(--muted);font-size:.82rem;margin:3px 0 0;line-height:1.6}
   .status-actions{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
@@ -125,6 +125,8 @@
   }
   </style>
   <link rel="stylesheet" href="assets/malty-anim.css">
+<link rel="stylesheet" href="assets/malty-theme.css">
+<script src="assets/malty-theme.js"></script>
 </head>
 <body>
 

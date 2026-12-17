@@ -46,7 +46,7 @@ a{color:inherit}
 .sidebar-nav{display:flex;flex-direction:column;gap:4px;flex:1}
 .nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:var(--radius-sm);font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s;border:1px solid transparent;text-decoration:none}
 .nav-item:hover{color:var(--fg);background:var(--surface2)}
-.nav-item.active{color:#fff;background:var(--accent);border-color:var(--accent)}
+.nav-item.active{color:#fff;background:var(--accent-solid);border-color:var(--accent-solid)}
 .sidebar-footer{padding-top:16px;border-top:1px solid var(--border)}
 .sidebar-time{font-size:.72rem;color:var(--muted);text-align:center;margin-bottom:12px;line-height:1.5}
 
@@ -90,7 +90,7 @@ tr:hover{background:var(--accent-10)}
 
 /* ---------- BUTTONS ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 20px;border-radius:var(--radius-sm);font-weight:600;font-size:.85rem;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-family:inherit}
-.btn-primary{background:var(--accent);color:#fff}
+.btn-primary{background:var(--accent-solid);color:#fff}
 .btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
 .btn-success{background:var(--success);color:#fff}
 .btn-danger{background:var(--danger);color:#fff}
@@ -146,6 +146,8 @@ tr:hover{background:var(--accent-10)}
   .grid{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="assets/malty-theme.css">
+<script src="assets/malty-theme.js"></script>
 </head>
 <body>
 
