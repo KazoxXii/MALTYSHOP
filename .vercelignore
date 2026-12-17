@@ -6,5 +6,6 @@
 api/.env
 api/test-smtp.js
 archive/
+tests/
 *.log
 .DS_Store

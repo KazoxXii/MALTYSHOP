@@ -1,5 +1,6 @@
 const nodemailer = require('nodemailer');
 const { sendTelegram } = require('./telegram');
+const { setCors } = require('./lib');
 
 const transporter = nodemailer.createTransport({
   host: 'smtp-relay.brevo.com',
@@ -287,9 +288,7 @@ function notifySupportTelegram(data, requestId) {
 // ==================== HANDLER ====================
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  setCors(req, res);
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();

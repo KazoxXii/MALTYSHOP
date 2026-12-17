@@ -1,78 +1,9 @@
-const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+// Socle partagé de l'API — voir api/lib/ (Redis, HTTP, session, notifications)
+const { getRedis, rGet: redisGet, rSet: redisSet, rDel: redisDel, setCors, readCookies, setSessionCookie, createAdminToken, verifyAdminToken, verifyAction, sendEmail } = require('./lib');
 const { sendTelegram } = require('./telegram');
-
-const transporter = nodemailer.createTransport({
-  host: 'smtp-relay.brevo.com',
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.BREVO_SMTP_LOGIN,
-    pass: process.env.BREVO_SMTP_KEY
-  }
-});
-
-function getRedis() {
-  let url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url) url = url.replace(/\/+$/, '');
-  return { url, token };
-}
-
-async function redisGet(key) {
-  const { url, token } = getRedis();
-  if (!url || !token) return null;
-  try {
-    const res = await fetch(url + '/get/' + encodeURIComponent(key), {
-      headers: { Authorization: 'Bearer ' + token }
-    });
-    const data = await res.json();
-    if (data.result === null || data.result === undefined) return null;
-    if (typeof data.result === 'string') {
-      try { return JSON.parse(data.result); } catch(e) { return data.result; }
-    }
-    return data.result;
-  } catch(e) { return null; }
-}
-
-async function redisSet(key, value) {
-  const { url, token } = getRedis();
-  if (!url || !token) return null;
-  const serialized = typeof value === 'string' ? value : JSON.stringify(value);
-  try {
-    const res = await fetch(url + '/set/' + encodeURIComponent(key), {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'text/plain' },
-      body: serialized
-    });
-    return await res.json();
-  } catch(e) { return null; }
-}
-
-async function redisDel(key) {
-  const { url, token } = getRedis();
-  if (!url || !token) return null;
-  try {
-    await fetch(url + '/del/' + encodeURIComponent(key), {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: '{}'
-    });
-  } catch(e) {}
-}
 
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || '').trim();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
-// Secret d'obligé (jamais de valeur de repli en dur : un repli devinable = faille)
-const JWT_SECRET = process.env.JWT_SECRET || '';
-const TOKEN_EXPIRY = 24 * 60 * 60 * 1000;
-
-function safeEqual(a, b) {
-  const bufA = Buffer.from(String(a));
-  const bufB = Buffer.from(String(b));
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
-}
 
 async function isRateLimited(ip) {
   const key = 'admin:fail:' + ip;
@@ -98,39 +29,8 @@ async function clearFailures(ip) {
   await redisDel('admin:fail:' + ip);
 }
 
-function createToken(username, password) {
-  // Sans secret, on refuse de créer un token : mieux vaut bloquer que signer avec une clé vide
-  if (!JWT_SECRET) return null;
-  if (!ADMIN_USERNAME || !ADMIN_PASSWORD) return null;
-  if (!safeEqual(username, ADMIN_USERNAME)) return null;
-  if (!safeEqual(password, ADMIN_PASSWORD)) return null;
-  const payload = { authenticated: true, created: Date.now(), expires: Date.now() + TOKEN_EXPIRY };
-  const data = Buffer.from(JSON.stringify(payload)).toString('base64');
-  const signature = crypto.createHmac('sha256', JWT_SECRET).update(data).digest('hex');
-  return `${data}.${signature}`;
-}
-
-function verifyToken(token) {
-  if (!token || !JWT_SECRET) return false;
-  try {
-    const [data, signature] = token.split('.');
-    if (!data || !signature) return false;
-    const expectedSig = crypto.createHmac('sha256', JWT_SECRET).update(data).digest('hex');
-    if (expectedSig.length !== signature.length) return false;
-    if (!crypto.timingSafeEqual(Buffer.from(expectedSig), Buffer.from(signature))) return false;
-    const payload = JSON.parse(Buffer.from(data, 'base64').toString());
-    if (!payload.authenticated || Date.now() > payload.expires) return false;
-    return true;
-  } catch (err) {
-    return false;
-  }
-}
-
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', 'https://maltyshop.vercel.app');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  setCors(req, res, { credentials: true });
 
   if (req.method === 'OPTIONS') return res.status(200).end();
 
@@ -154,7 +54,7 @@ module.exports = async (req, res) => {
       return res.status(401).json({ error: 'Connexion refusée' });
     }
 
-    const token = createToken(username, password);
+    const token = createAdminToken(username, password, ADMIN_USERNAME, ADMIN_PASSWORD);
     if (!token) {
       await recordFailure(ip);
       await sendTelegram(`TENTATIVE CONNEXION ECHEC\n\nIdentifiant: "${username}"\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
@@ -162,69 +62,33 @@ module.exports = async (req, res) => {
     }
 
     await clearFailures(ip);
-    res.setHeader('Set-Cookie', `admin_token=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=86400`);
+    setSessionCookie(res, 'admin_token', token, 86400);
     await sendTelegram(`CONNEXION ADMIN\n\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
     return res.status(200).json({ ok: true });
   }
 
   // AUTH: Check session
   if (req.method === 'GET' && action === 'check') {
-    const cookies = req.headers.cookie || '';
-    const tokenMatch = cookies.match(/admin_token=([^;]+)/);
-    const token = tokenMatch ? tokenMatch[1] : null;
-    if (verifyToken(token)) return res.status(200).json({ authenticated: true });
+    const token = readCookies(req).admin_token || null;
+    if (verifyAdminToken(token)) return res.status(200).json({ authenticated: true });
     return res.status(401).json({ authenticated: false });
   }
 
   // AUTH: Logout
   if (req.method === 'POST' && action === 'logout') {
-    res.setHeader('Set-Cookie', `admin_token=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0`);
+    setSessionCookie(res, 'admin_token', '', 0);
     return res.status(200).json({ ok: true });
   }
 
-  // TEST REDIS
-  if (req.method === 'GET' && action === 'testRedis') {
-    try {
-      const r = getRedis();
-      const baseUrl = r.url || 'MISSING';
-      const hasToken = !!r.token;
-      
-      const setRes = await fetch(baseUrl + '/set/_test123', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + r.token, 'Content-Type': 'text/plain' },
-        body: 'bonjour'
-      });
-      const setData = await setRes.json();
-      
-      const getRes = await fetch(baseUrl + '/get/_test123', {
-        headers: { Authorization: 'Bearer ' + r.token }
-      });
-      const getData = await getRes.json();
-      
-      const delRes = await fetch(baseUrl + '/del/_test123', {
-        method: 'POST',
-        headers: { Authorization: 'Bearer ' + r.token, 'Content-Type': 'application/json' },
-        body: '{}'
-      });
-      const delData = await delRes.json();
-
-      return res.status(200).json({
-        baseUrl: baseUrl.substring(0, 50),
-        hasToken: hasToken,
-        setResponse: setData,
-        getResponse: getData,
-        delResponse: delData,
-        match: getData.result === 'bonjour'
-      });
-    } catch (e) {
-      return res.status(200).json({ error: e.message, stack: e.stack });
-    }
-  }
-
-  // PUBLIC ACTIONS (no auth needed)
+  // ACTION SCELLÉE — ouverte depuis le bouton Telegram (pas de cookie admin),
+  // mais uniquement si la signature `k` générée par le serveur correspond.
   if (req.method === 'GET' && action === 'accept') {
     const requestId = url.searchParams.get('id');
+    const sig = url.searchParams.get('k');
     if (!requestId) return res.status(400).json({ error: 'Missing id' });
+    if (!verifyAction('accept', requestId, sig)) {
+      return res.status(401).json({ error: 'Lien non valide ou expiré' });
+    }
 
     const r = await redisGet('request:' + requestId);
     if (!r) return res.status(404).json({ error: 'Demande introuvable' });
@@ -243,45 +107,6 @@ module.exports = async (req, res) => {
     await sendTelegram(`✓ DEMANDE ACCEPTÉE\n\nClient: ${r.nom}\nEmail: ${r.email}\nType: ${r.type}\nDate: ${r.respondedAt}\nEmail: ${emailOk ? 'Envoyé' : 'Échoué'}`);
 
     return res.status(200).json({ ok: true, emailSent: emailOk });
-  }
-
-  if (req.method === 'POST' && action === 'ai-reply') {
-    const { clientName, requestType, clientMessage } = req.body || {};
-    if (!clientMessage) return res.status(400).json({ error: 'Message requis' });
-    const name = clientName || 'Client';
-    const type = requestType || 'Support technique';
-    const msg = clientMessage.toLowerCase();
-    let response = '';
-    if (type.includes('Maintenance')) {
-      if (msg.includes('bug') || msg.includes('erreur') || msg.includes('ne fonctionne')) {
-        response = `Bonjour ${name},\n\nMerci pour votre signalement. Notre équipe technique va analyser le problème. En général, ce type de problème est résolu sous 24 à 48h.\n\nNous reviendrons vers vous dès que le correctif sera en place.\n\nCordialement,\nL'équipe MALTY`;
-      } else if (msg.includes('lent') || msg.includes('performance')) {
-        response = `Bonjour ${name},\n\nMerci de nous avoir signalé ce souci de performance. Nous allons examiner les temps de chargement et optimiser le site.\n\nCordialement,\nL'équipe MALTY`;
-      } else {
-        response = `Bonjour ${name},\n\nBien reçu votre demande de maintenance. Notre équipe l'examine et reviendrons vers vous rapidement.\n\nCordialement,\nL'équipe MALTY`;
-      }
-    } else if (type.includes('Abonnement')) {
-      response = `Bonjour ${name},\n\nMerci pour votre message concernant votre abonnement.\n\nNous sommes là pour vous accompagner. N'hésitez pas à nous décrire votre besoin en détail.\n\nCordialement,\nL'équipe MALTY`;
-    } else if (type.includes('devis')) {
-      response = `Bonjour ${name},\n\nMerci pour votre demande de devis ! Pourriez-vous nous décrire votre projet ?\n\n• Type de site souhaité\n• Nombre de pages\n• Fonctionnalités spécifiques\n\nNous préparons votre devis personnalisé.\n\nCordialement,\nL'équipe MALTY`;
-    } else {
-      response = `Bonjour ${name},\n\nMerci pour votre message. Nous l'avons bien reçu et nous reviendrons vers vous très rapidement.\n\nCordialement,\nL'équipe MALTY`;
-    }
-    return res.status(200).json({ response });
-  }
-
-  if (req.method === 'GET' && action === 'setupWebhook') {
-    const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-    if (!BOT_TOKEN) return res.status(500).json({ error: 'BOT_TOKEN missing' });
-    const webhookUrl = 'https://maltyshop.vercel.app/api/admin?action=setupWebhook';
-    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/deleteWebhook`);
-    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/setWebhook`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: webhookUrl })
-    });
-    const data = await r.json();
-    return res.status(200).json({ ok: true, webhook: data, url: webhookUrl });
   }
 
   // TRACK VISITOR (public, no auth)
@@ -355,13 +180,91 @@ module.exports = async (req, res) => {
     }
   }
 
-  // PROTECTED ZONE — verify token for all other actions
-  const cookies = req.headers.cookie || '';
-  const tokenMatch = cookies.match(/admin_token=([^;]+)/);
-  const token = tokenMatch ? tokenMatch[1] : null;
+  // ZONE PROTÉGÉE — toutes les actions ci-dessous exigent une session admin valide
+  const token = readCookies(req).admin_token || null;
 
-  if (!verifyToken(token)) {
+  if (!verifyAdminToken(token)) {
     return res.status(401).json({ error: 'Non autorisé' });
+  }
+
+  // ---- Actions d'administration (protégées) ----
+
+  // TEST REDIS
+  if (req.method === 'GET' && action === 'testRedis') {
+    try {
+      const r = getRedis();
+      const baseUrl = r.url || 'MISSING';
+      const hasToken = !!r.token;
+      
+      const setRes = await fetch(baseUrl + '/set/_test123', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + r.token, 'Content-Type': 'text/plain' },
+        body: 'bonjour'
+      });
+      const setData = await setRes.json();
+      
+      const getRes = await fetch(baseUrl + '/get/_test123', {
+        headers: { Authorization: 'Bearer ' + r.token }
+      });
+      const getData = await getRes.json();
+      
+      const delRes = await fetch(baseUrl + '/del/_test123', {
+        method: 'POST',
+        headers: { Authorization: 'Bearer ' + r.token, 'Content-Type': 'application/json' },
+        body: '{}'
+      });
+      const delData = await delRes.json();
+
+      return res.status(200).json({
+        baseUrl: baseUrl.substring(0, 50),
+        hasToken: hasToken,
+        setResponse: setData,
+        getResponse: getData,
+        delResponse: delData,
+        match: getData.result === 'bonjour'
+      });
+    } catch (e) {
+      return res.status(200).json({ error: e.message, stack: e.stack });
+    }
+  }
+
+  if (req.method === 'POST' && action === 'ai-reply') {
+    const { clientName, requestType, clientMessage } = req.body || {};
+    if (!clientMessage) return res.status(400).json({ error: 'Message requis' });
+    const name = clientName || 'Client';
+    const type = requestType || 'Support technique';
+    const msg = clientMessage.toLowerCase();
+    let response = '';
+    if (type.includes('Maintenance')) {
+      if (msg.includes('bug') || msg.includes('erreur') || msg.includes('ne fonctionne')) {
+        response = `Bonjour ${name},\n\nMerci pour votre signalement. Notre équipe technique va analyser le problème. En général, ce type de problème est résolu sous 24 à 48h.\n\nNous reviendrons vers vous dès que le correctif sera en place.\n\nCordialement,\nL'équipe MALTY`;
+      } else if (msg.includes('lent') || msg.includes('performance')) {
+        response = `Bonjour ${name},\n\nMerci de nous avoir signalé ce souci de performance. Nous allons examiner les temps de chargement et optimiser le site.\n\nCordialement,\nL'équipe MALTY`;
+      } else {
+        response = `Bonjour ${name},\n\nBien reçu votre demande de maintenance. Notre équipe l'examine et reviendrons vers vous rapidement.\n\nCordialement,\nL'équipe MALTY`;
+      }
+    } else if (type.includes('Abonnement')) {
+      response = `Bonjour ${name},\n\nMerci pour votre message concernant votre abonnement.\n\nNous sommes là pour vous accompagner. N'hésitez pas à nous décrire votre besoin en détail.\n\nCordialement,\nL'équipe MALTY`;
+    } else if (type.includes('devis')) {
+      response = `Bonjour ${name},\n\nMerci pour votre demande de devis ! Pourriez-vous nous décrire votre projet ?\n\n• Type de site souhaité\n• Nombre de pages\n• Fonctionnalités spécifiques\n\nNous préparons votre devis personnalisé.\n\nCordialement,\nL'équipe MALTY`;
+    } else {
+      response = `Bonjour ${name},\n\nMerci pour votre message. Nous l'avons bien reçu et nous reviendrons vers vous très rapidement.\n\nCordialement,\nL'équipe MALTY`;
+    }
+    return res.status(200).json({ response });
+  }
+
+  if (req.method === 'GET' && action === 'setupWebhook') {
+    const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+    if (!BOT_TOKEN) return res.status(500).json({ error: 'BOT_TOKEN missing' });
+    const webhookUrl = 'https://www.maltyprod.com/api/admin?action=setupWebhook';
+    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/deleteWebhook`);
+    const r = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/setWebhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url: webhookUrl })
+    });
+    const data = await r.json();
+    return res.status(200).json({ ok: true, webhook: data, url: webhookUrl });
   }
 
   try {
@@ -770,20 +673,6 @@ module.exports = async (req, res) => {
 };
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-
-async function sendEmail(to, subject, html) {
-  try {
-    const info = await transporter.sendMail({
-      from: '"MALTY" <maltyz@outlook.fr>',
-      to: to,
-      subject: subject,
-      html: html
-    });
-    return { id: info.messageId };
-  } catch (err) {
-    console.error('Email error:', err.message);
-  }
-}
 
 function responseEmailHtml(clientName, responseType, requestType, message) {
   const typeLabels = { accepted: 'Acceptée', rejected: 'Refusée', in_progress: 'En cours', completed: 'Terminée' };

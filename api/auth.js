@@ -1,70 +1,8 @@
+// Socle partagé de l'API — voir api/lib/
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
+const { assertConfigured, rGet, rSet, rDel, rSetEx, setCors, sendEmail, hashPassword, verifyPassword, needsMigration } = require('./lib');
 
-const transporter = nodemailer.createTransport({
-  host: 'smtp-relay.brevo.com',
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.BREVO_SMTP_LOGIN,
-    pass: process.env.BREVO_SMTP_KEY
-  }
-});
-
-function getRedis() {
-  let url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (url) url = url.replace(/\/+$/, '');
-  return { url, token };
-}
-
-async function rGet(key) {
-  const { url, token } = getRedis();
-  if (!url || !token) throw new Error('Redis not configured');
-  const res = await fetch(url + '/get/' + encodeURIComponent(key), {
-    headers: { Authorization: 'Bearer ' + token }
-  });
-  const data = await res.json();
-  if (data.result === null || data.result === undefined) return null;
-  if (typeof data.result === 'string') {
-    try { return JSON.parse(data.result); } catch(e) { return data.result; }
-  }
-  return data.result;
-}
-
-async function rSet(key, value) {
-  const { url, token } = getRedis();
-  if (!url || !token) throw new Error('Redis not configured');
-  const serialized = typeof value === 'string' ? value : JSON.stringify(value);
-  const res = await fetch(url + '/set/' + encodeURIComponent(key), {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'text/plain' },
-    body: serialized
-  });
-  return await res.json();
-}
-
-async function rDel(key) {
-  const { url, token } = getRedis();
-  if (!url || !token) return;
-  await fetch(url + '/del/' + encodeURIComponent(key), {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
-    body: '{}'
-  });
-}
-
-async function rSetEx(key, value, seconds) {
-  const { url, token } = getRedis();
-  if (!url || !token) throw new Error('Redis not configured');
-  const serialized = typeof value === 'string' ? value : JSON.stringify(value);
-  const res = await fetch(url + '/setex/' + encodeURIComponent(key) + '/' + seconds, {
-    method: 'POST',
-    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'text/plain' },
-    body: serialized
-  });
-  return await res.json();
-}
+// Mots de passe : scrypt avec sel, migration automatique des anciens hashes.
 
 async function sendVerifyEmail(to, code) {
   const html = `
@@ -87,21 +25,38 @@ async function sendVerifyEmail(to, code) {
       <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
     </div>
   </div>`;
-  try {
-    const info = await transporter.sendMail({
-      from: '"MALTY" <maltyz@outlook.fr>',
-      to: to,
-      subject: '[MALTY] Code de vérification — ' + code,
-      html: html
-    });
-    return { ok: true, id: info.messageId };
-  } catch (err) {
-    console.error('Email error:', err.message);
-    return { ok: false, error: err.message };
-  }
+  return await sendEmail(to, '[MALTY] Code de vérification — ' + code, html);
 }
 
 function genCode() { return Math.floor(100000 + Math.random() * 900000).toString(); }
+
+// Codes a 6 chiffres : 5 essais maximum, fenetre de 10 minutes non prolongee.
+const VERIFY_TTL = 600;
+const MAX_CODE_ATTEMPTS = 5;
+
+function expiresAt() { return Math.floor(Date.now() / 1000) + VERIFY_TTL; }
+
+function remainingTtl(payload) {
+  var left = (payload && payload.expiresAt) ? payload.expiresAt - Math.floor(Date.now() / 1000) : VERIFY_TTL;
+  return left < 30 ? 30 : left;
+}
+
+// Compteur d'essais partage par verify-email et reset-password.
+// Retourne { ok:true } si le code est bon, sinon { ok:false, status, error }.
+async function checkCode(key, payload, code) {
+  if (!payload) return { ok: false, status: 400, error: 'Code expiré. Recommencez.' };
+  if (payload.code !== code) {
+    var attempts = (payload.attempts || 0) + 1;
+    if (attempts >= MAX_CODE_ATTEMPTS) {
+      await rDel(key);
+      return { ok: false, status: 429, error: 'Trop d\'essais. Recommencez depuis le début.' };
+    }
+    payload.attempts = attempts;
+    await rSetEx(key, payload, remainingTtl(payload));
+    return { ok: false, status: 400, error: 'Code incorrect' };
+  }
+  return { ok: true };
+}
 
 async function notify(msg) {
   const BOT = process.env.TELEGRAM_BOT_TOKEN;
@@ -116,15 +71,13 @@ async function notify(msg) {
   } catch(e) {}
 }
 
-function hash(pw) { return crypto.createHash('sha256').update(pw).digest('hex'); }
 function genToken() { return crypto.randomBytes(32).toString('hex'); }
 
 module.exports = async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  setCors(req, res);
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+  assertConfigured();
 
   const b = req.body || {};
   const action = b.action;
@@ -146,8 +99,8 @@ module.exports = async function handler(req, res) {
       return res.status(409).json({ error: 'Un compte existe deja avec cet email' });
     }
     var code = genCode();
-    var pendingUser = { nom: nom, email: em, phone: phone || '', password: hash(password), createdAt: new Date().toISOString() };
-    await rSetEx('verify:' + em, { code: code, user: pendingUser }, 600);
+    var pendingUser = { nom: nom, email: em, phone: phone || '', password: hashPassword(password), createdAt: new Date().toISOString() };
+    await rSetEx('verify:' + em, { code: code, user: pendingUser, attempts: 0, expiresAt: expiresAt() }, VERIFY_TTL);
 
     var emailResult = await sendVerifyEmail(em, code);
 
@@ -163,12 +116,8 @@ module.exports = async function handler(req, res) {
     }
     var em = email.toLowerCase();
     var pending = await rGet('verify:' + em);
-    if (!pending) {
-      return res.status(400).json({ error: 'Code expiré. Recommencez l\'inscription.' });
-    }
-    if (pending.code !== b.code) {
-      return res.status(400).json({ error: 'Code incorrect' });
-    }
+    var verdict = await checkCode('verify:' + em, pending, b.code);
+    if (!verdict.ok) return res.status(verdict.status).json({ error: verdict.error });
 
     var u = pending.user;
     var tk = genToken();
@@ -197,7 +146,9 @@ module.exports = async function handler(req, res) {
     }
     var code = genCode();
     pending.code = code;
-    await rSetEx('verify:' + em, pending, 600);
+    pending.attempts = 0;
+    pending.expiresAt = expiresAt();
+    await rSetEx('verify:' + em, pending, VERIFY_TTL);
 
     await sendVerifyEmail(em, code);
 
@@ -211,11 +162,13 @@ module.exports = async function handler(req, res) {
     }
     var em = email.toLowerCase();
     var u = await rGet('user:' + em);
-    if (!u || u.password !== hash(password)) {
+    if (!u || !verifyPassword(password, u.password)) {
       return res.status(401).json({ error: 'Email ou mot de passe incorrect' });
     }
     var tk = genToken();
     u.token = tk;
+    // Migration silencieuse des anciens hashes SHA-256 vers scrypt
+    if (needsMigration(u.password)) u.password = hashPassword(password);
     await rSet('user:' + em, u);
 
     notify('CONNEXION\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
@@ -290,9 +243,9 @@ module.exports = async function handler(req, res) {
     var em = email.toLowerCase();
     var u = await rGet('user:' + em);
     if (!u || u.token !== token) return res.status(401).json({ error: 'Non autorise' });
-    if (u.password !== hash(b.oldPassword)) return res.status(401).json({ error: 'Mot de passe actuel incorrect' });
+    if (!verifyPassword(b.oldPassword, u.password)) return res.status(401).json({ error: 'Mot de passe actuel incorrect' });
     if (b.newPassword.length < 6) return res.status(400).json({ error: 'Minimum 6 caracteres' });
-    u.password = hash(b.newPassword);
+    u.password = hashPassword(b.newPassword);
     await rSet('user:' + em, u);
     notify('MOT DE PASSE CHANGÉ\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now);
     return res.status(200).json({ ok: true });
@@ -309,7 +262,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({ ok: true, message: 'Si cet email existe, un code de réinitialisation a été envoyé.' });
     }
     var code = genCode();
-    await rSetEx('reset:' + em, { code: code, email: em }, 600);
+    await rSetEx('reset:' + em, { code: code, email: em, attempts: 0, expiresAt: expiresAt() }, VERIFY_TTL);
 
     var html = `
     <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
@@ -331,17 +284,8 @@ module.exports = async function handler(req, res) {
         <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
       </div>
     </div>`;
-    try {
-      await transporter.sendMail({
-        from: '"MALTY" <maltyz@outlook.fr>',
-        to: em,
-        subject: '[MALTY] Code de réinitialisation — ' + code,
-        html: html
-      });
-      notify('RÉINITIALISATION MOT DE PASSE\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
-    } catch (err) {
-      console.error('Reset email error:', err.message);
-    }
+    await sendEmail(em, '[MALTY] Code de réinitialisation — ' + code, html);
+    notify('RÉINITIALISATION MOT DE PASSE\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
     return res.status(200).json({ ok: true, message: 'Si cet email existe, un code de réinitialisation a été envoyé.' });
   }
 
@@ -355,17 +299,13 @@ module.exports = async function handler(req, res) {
     }
     var em = email.toLowerCase();
     var reset = await rGet('reset:' + em);
-    if (!reset) {
-      return res.status(400).json({ error: 'Code expiré. Recommencez la réinitialisation.' });
-    }
-    if (reset.code !== b.code) {
-      return res.status(400).json({ error: 'Code incorrect' });
-    }
+    var verdict = await checkCode('reset:' + em, reset, b.code);
+    if (!verdict.ok) return res.status(verdict.status).json({ error: verdict.error });
     var u = await rGet('user:' + em);
     if (!u) {
       return res.status(400).json({ error: 'Compte introuvable' });
     }
-    u.password = hash(b.newPassword);
+    u.password = hashPassword(b.newPassword);
     await rSet('user:' + em, u);
     await rDel('reset:' + em);
     notify('✓ MOT DE PASSE RÉINITIALISÉ\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);

@@ -3,6 +3,7 @@
 // POST /api/portfolio          → ajoute une réalisation (admin seulement, cookie admin_token)
 // DELETE /api/portfolio?id=…   → supprime une réalisation (admin seulement)
 const { sendTelegram } = require('./telegram');
+const { setCors } = require('./lib');
 
 function getRedis() {
   let url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -82,10 +83,7 @@ const KEY = 'portfolio:items';
 const MAX_ITEMS = 30;
 
 module.exports = async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', 'https://maltyshop.vercel.app');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, DELETE, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-  res.setHeader('Access-Control-Allow-Credentials', 'true');
+  setCors(req, res, { methods: 'GET, POST, DELETE, OPTIONS', credentials: true });
   if (req.method === 'OPTIONS') return res.status(200).end();
 
   const items = (await redisGet(KEY)) || [];

@@ -1,5 +1,9 @@
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+const { signAction } = require('./lib');
+
+// Domaine public du site (liens envoyés dans les messages Telegram)
+const SITE_URL = (process.env.SITE_URL || 'https://www.maltyprod.com').replace(/\/+$/, '');
 
 async function sendTelegram(message, replyMarkup) {
   if (!BOT_TOKEN || !CHAT_ID) {
@@ -49,8 +53,11 @@ async function editMessage(chatId, messageId, newText, replyMarkup) {
   } catch (err) {}
 }
 
+// Bouton « Accepter » : lien signé, ouvrable depuis Telegram sans session admin.
 function acceptButton(requestId) {
-  const url = 'https://maltyshop.vercel.app/api/admin?action=accept&id=' + requestId;
+  const key = signAction('accept', requestId);
+  if (!key) return undefined; // pas de secret configuré : on n'expose pas de lien mort
+  const url = SITE_URL + '/api/admin?action=accept&id=' + encodeURIComponent(requestId) + '&k=' + key;
   return JSON.stringify({
     inline_keyboard: [[{ text: '✓ Accepter la demande', url: url }]]
   });
