@@ -38,9 +38,9 @@ function card(content) {
 const emails = [
   {
     name: '1-acceptation',
-    subject: '[MALTY] Votre demande a été acceptée ✅',
+    subject: '[MALTY] Votre demande a été acceptée ✓',
     html: baseLayout(
-      'linear-gradient(135deg,#22c55e,#16a34a)', '✅', 'Demande acceptée !',
+      'linear-gradient(135deg,#22c55e,#16a34a)', '✓', 'Demande acceptée !',
       'Votre demande a été prise en compte',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Bonne nouvelle ! Votre demande a été <strong style="color:#22c55e;">acceptée</strong> par notre équipe.</p>
@@ -53,7 +53,7 @@ const emails = [
          <p style="color:#b0c4de;font-size:14px;margin:0;line-height:1.5;">Je voudrais modifier mon abonnement</p>
        `)}
        <div style="background:#0d2818;border:1px solid #166534;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
-         <p style="margin:0;font-size:15px;color:#86efac;">⏱️ Votre demande sera prête dans les <strong>24 heures</strong></p>
+         <p style="margin:0;font-size:15px;color:#86efac;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Votre demande sera prête dans les <strong>24 heures</strong></p>
        </div>
        ${btn('https://maltyprod.com/espace-client.html', 'Mon espace client →')}
        <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Merci pour votre confiance !</p>`
@@ -61,9 +61,9 @@ const emails = [
   },
   {
     name: '2-bienvenue',
-    subject: '[MALTY] Bienvenue — Abonnement activé 🚀',
+    subject: '[MALTY] Bienvenue — Abonnement activé',
     html: baseLayout(
-      'linear-gradient(135deg,#0066ff,#0044cc)', '🚀', 'Bienvenue chez MALTY !',
+      'linear-gradient(135deg,#0066ff,#0044cc)', '★', 'Bienvenue chez MALTY !',
       'Votre abonnement est maintenant actif',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Merci pour votre confiance ! Votre forfait <strong style="color:#0066ff;">Premium</strong> est activé.</p>
@@ -74,7 +74,7 @@ const emails = [
          </table>
        `)}
        <div style="background:#0d1a2e;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-         <p style="margin:0 0 12px;font-size:14px;color:#0066ff;font-weight:600;">🚀 Ce qui est inclus :</p>
+         <p style="margin:0 0 12px;font-size:14px;color:#0066ff;font-weight:600;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Ce qui est inclus :</p>
          <ul style="margin:0;padding-left:20px;">
            <li>Modifications illimitées</li>
            <li>Support prioritaire 24h</li>
@@ -87,9 +87,9 @@ const emails = [
   },
   {
     name: '3-paiement',
-    subject: '[MALTY] Paiement confirmé ✅',
+    subject: '[MALTY] Paiement confirmé ✓',
     html: baseLayout(
-      'linear-gradient(135deg,#22c55e,#16a34a)', '💳', 'Paiement confirmé',
+      'linear-gradient(135deg,#22c55e,#16a34a)', '★', 'Paiement confirmé',
       'Votre paiement a bien été reçu',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Votre paiement a bien été reçu.</p>
@@ -105,14 +105,14 @@ const emails = [
   },
   {
     name: '4-paiement-echoue',
-    subject: '[MALTY] ⚠️ Paiement échoué',
+    subject: '[MALTY] Paiement échoué',
     html: baseLayout(
-      'linear-gradient(135deg,#ef4444,#dc2626)', '⚠️', 'Paiement échoué',
+      'linear-gradient(135deg,#ef4444,#dc2626)', '✕', 'Paiement échoué',
       'Une action est requise',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Nous n'avons pas pu renouveler votre abonnement. Veuillez mettre à jour votre moyen de paiement.</p>
        <div style="background:#2a0f0f;border:1px solid #7f1d1d;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
-         <p style="margin:0;font-size:15px;color:#fca5a5;">⚠️ Votre abonnement pourrait être suspendu</p>
+         <p style="margin:0;font-size:15px;color:#fca5a5;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="none" stroke="#a92c22" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg> Votre abonnement pourrait être suspendu</p>
        </div>
        ${btn('https://maltyprod.com/espace-client.html', 'Mettre à jour mon moyen de paiement →')}
        <p style="font-size:14px;color:#6a8cba;text-align:center;line-height:1.5;">Besoin d'aide ? Contactez-nous.</p>`
@@ -122,7 +122,7 @@ const emails = [
     name: '5-reponse-support',
     subject: '[MALTY] Réponse à votre demande de support',
     html: baseLayout(
-      'linear-gradient(135deg,#0066ff,#0044cc)', '📩', 'Réponse MALTY',
+      'linear-gradient(135deg,#0066ff,#0044cc)', '★', 'Réponse MALTY',
       'Concernant votre demande de support',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Nous avons traité votre demande. Voici notre réponse :</p>
@@ -140,9 +140,9 @@ const emails = [
   },
   {
     name: '6-confirmation-support',
-    subject: '[MALTY] Message bien reçu ✅',
+    subject: '[MALTY] Message bien reçu ✓',
     html: baseLayout(
-      'linear-gradient(135deg,#22c55e,#16a34a)', '✅', 'Message envoyé',
+      'linear-gradient(135deg,#22c55e,#16a34a)', '✓', 'Message envoyé',
       'Nous avons bien reçu votre message',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">J'ai bien reçu votre message.</p>
@@ -153,40 +153,40 @@ const emails = [
          </table>
        `)}
        <div style="background:#0d1a2e;border-left:4px solid #0066ff;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-         <p style="margin:0;font-size:14px;">📅 <strong>Délai de réponse :</strong> Sous 24 heures</p>
+         <p style="margin:0;font-size:14px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Délai de réponse :</strong> Sous 24 heures</p>
        </div>
        <p style="font-size:14px;color:#6a8cba;text-align:center;">— L'équipe MALTY</p>`
     )
   },
   {
     name: '7-confirmation-maintenance',
-    subject: '[MALTY] Demande de maintenance reçue 🔧',
+    subject: '[MALTY] Demande de maintenance reçue',
     html: baseLayout(
-      'linear-gradient(135deg,#f59e0b,#d97706)', '🔧', 'Demande reçue',
+      'linear-gradient(135deg,#0066ff,#0036b4)', '★', 'Demande reçue',
       'Votre demande de maintenance est en cours',
       `<p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">Cameron</strong>,</p>
        <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Nous avons bien reçu votre demande de maintenance.</p>
        ${card(`
          <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
            <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;width:120px;">Type</td><td style="padding:8px 0;font-weight:600;">Modification de contenu</td></tr>
-           <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Priorité</td><td style="padding:8px 0;font-weight:600;color:#00cc66;">🟢 Normale</td></tr>
+           <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Priorité</td><td style="padding:8px 0;font-weight:600;color:#00cc66;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Normale</td></tr>
            <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;vertical-align:top;">Description</td><td style="padding:8px 0;line-height:1.6;">Modifier le numéro de téléphone sur la page d'accueil</td></tr>
          </table>
        `)}
-       <div style="background:#0d1a2e;border-left:4px solid #f59e0b;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-         <p style="margin:0;font-size:14px;">📅 <strong>Délai de traitement :</strong> 24 à 48 heures ouvrées</p>
+       <div style="background:#0d1a2e;border-left:4px solid #0066ff;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
+         <p style="margin:0;font-size:14px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Délai de traitement :</strong> 24 à 48 heures ouvrées</p>
        </div>
        <p style="font-size:14px;color:#6a8cba;text-align:center;">— L'équipe MALTY</p>`
     )
   },
   {
     name: '8-rappel-abonnement',
-    subject: '[MALTY] Rappel — Renouvellement dans 2 jours ⏰',
+    subject: '[MALTY] Rappel — Renouvellement dans 2 jours',
     html: `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"></head><body style="margin:0;padding:0;background:#0a0f1a;font-family:'Segoe UI',Arial,sans-serif">
     <table width="100%" cellpadding="0" cellspacing="0" style="background:#0a0f1a;padding:40px 20px"><tr><td align="center">
     <table width="600" cellpadding="0" cellspacing="0" style="background:#0d1a2e;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a">
       <tr><td style="padding:32px;text-align:center;border-bottom:1px solid #1a2a4a">
-        <h1 style="margin:0;font-size:24px;color:#e0e8f0">🛡️ MALTY Maintenance</h1>
+        <h1 style="margin:0;font-size:24px;color:#e0e8f0"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> MALTY Maintenance</h1>
         <p style="margin:8px 0 0;font-size:14px;color:#6a8cba">Rappel de renouvellement</p>
       </td></tr>
       <tr><td style="padding:32px">
@@ -224,10 +224,10 @@ async function sendAll() {
   for (const e of emails) {
     try {
       await t.sendMail({ from: '"MALTY" <maltyz@outlook.fr>', to: TO, subject: e.subject, html: e.html });
-      console.log(`✅ ${e.name} envoyé`);
+      console.log(`✓ ${e.name} envoyé`);
       ok++;
     } catch (err) {
-      console.error(`❌ ${e.name}: ${err.message}`);
+      console.error(`✕ ${e.name}: ${err.message}`);
       fail++;
     }
   }

@@ -127,7 +127,7 @@ module.exports = async (req, res) => {
     await redisSet(KEY, list);
     try {
       await sendTelegram(
-        '🌐 RÉALISATION AJOUTÉE AU SITE\n\n' +
+        'RÉALISATION AJOUTÉE AU SITE\n\n' +
         cleanName + (cleanUrl ? '\n' + cleanUrl : '') +
         (cleanNote ? '\n' + cleanNote : '') +
         '\n' + new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })

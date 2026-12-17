@@ -71,7 +71,7 @@ async function sendEmail(to, subject, html) {
 
 function emailToMalty(clientName, clientEmail, type, description, priority) {
   const typeLabels = {modification:'Modification de contenu',bug:'Signaler un bug',design:'Changement de design',seo:'Optimisation SEO',ajout:'Ajout de fonctionnalité',autre:'Autre'};
-  const priorityLabels = {low:'🟢 Normale',medium:'🟡 Moyenne',high:'🔴 Urgente'};
+  const priorityLabels = {low:'Normale',medium:'Moyenne',high:'Urgente'};
   const priorityColors = {low:'#00cc66',medium:'#ff9900',high:'#ff3333'};
 
   return `
@@ -79,7 +79,7 @@ function emailToMalty(clientName, clientEmail, type, description, priority) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;">📝 Nouvelle demande de maintenance</h1>
+    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Nouvelle demande de maintenance</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Un client a soumis une demande depuis l'espace client.</p>
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -120,7 +120,7 @@ function confirmationToClient(clientName, type, description) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;">✅ Demande reçue</h1>
+    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="none" stroke="#0036b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-6.5"/></svg> Demande reçue</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Bonjour ${clientName}, nous avons bien reçu votre demande.</p>
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -135,7 +135,7 @@ function confirmationToClient(clientName, type, description) {
       </table>
     </div>
     <div style="background:#0d1a2e;border-left:4px solid #0066ff;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-      <p style="margin:0;font-size:14px;">📅 <strong>Délai de traitement :</strong> 24 à 48 heures ouvrées</p>
+      <p style="margin:0;font-size:14px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Délai de traitement :</strong> 24 à 48 heures ouvrées</p>
     </div>
     <p style="color:#6a8cba;font-size:13px;text-align:center;">Vous recevrez un email une fois la demande traitée.</p>
     <p style="color:#6a8cba;font-size:11px;text-align:center;margin-top:32px;">— L'équipe MALTY</p>
@@ -163,7 +163,7 @@ module.exports = async (req, res) => {
     }
 
     const typeLabels = {modification:'Modification',bug:'Bug',design:'Design',seo:'SEO',ajout:'Ajout',autre:'Autre'};
-    const priorityEmoji = {low:'🟢',medium:'🟡',high:'🔴'};
+    const priorityEmoji = {low:'',medium:'',high:''};
     const now = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
     // Save to Redis FIRST
@@ -187,7 +187,7 @@ module.exports = async (req, res) => {
     try {
       await sendEmail(
         clientEmail,
-        `✅ [MALTY] Demande de maintenance reçue`,
+        `✓ [MALTY] Demande de maintenance reçue`,
         confirmationToClient(clientName, type, description)
       );
     } catch (e) {

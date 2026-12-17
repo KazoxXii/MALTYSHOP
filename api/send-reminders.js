@@ -85,7 +85,7 @@ module.exports = async (req, res) => {
         
         await sendEmail(
           'maltyz@outlook.fr',
-          `🛡️ [Copie] Rappel : renouvellement ${planName} dans 2 jours — ${name}`,
+          `[Copie] Rappel : renouvellement ${planName} dans 2 jours — ${name}`,
           html
         );
         

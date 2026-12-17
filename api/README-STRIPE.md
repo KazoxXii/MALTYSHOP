@@ -86,12 +86,12 @@ api/
 
 ## Fonctionnalités
 
-- ✅ Checkout sécurisé Stripe
-- ✅ Abonnement mensuel récurrent
-- ✅ Webhooks pour suivi des paiements
-- ✅ Changement de formule
-- ✅ Résiliation
-- ✅ Support cartes bancaires mondiales
+- ✓ Checkout sécurisé Stripe
+- ✓ Abonnement mensuel récurrent
+- ✓ Webhooks pour suivi des paiements
+- ✓ Changement de formule
+- ✓ Résiliation
+- ✓ Support cartes bancaires mondiales
 
 ## Sécurité
 

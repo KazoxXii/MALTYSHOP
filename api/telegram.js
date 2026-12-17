@@ -52,97 +52,97 @@ async function editMessage(chatId, messageId, newText, replyMarkup) {
 function acceptButton(requestId) {
   const url = 'https://maltyshop.vercel.app/api/admin?action=accept&id=' + requestId;
   return JSON.stringify({
-    inline_keyboard: [[{ text: '✅ Accepter la demande', url: url }]]
+    inline_keyboard: [[{ text: '✓ Accepter la demande', url: url }]]
   });
 }
 
 function notifyNewSubscription(data) {
   return sendTelegram(
-    `⭐ NOUVEL ABONNEMENT\n\n` +
-    `👤 Client: ${data.name}\n` +
-    `📧 Email: ${data.email}\n` +
-    `🌐 Domaine: ${data.domain}\n` +
-    `🔷 Formule: ${data.plan}\n` +
-    `💰 Montant: ${data.amount}/mois\n` +
-    `🆔 Session: ${data.sessionId}\n` +
-    `📅 Date: ${data.date}\n` +
-    `Statut: ✅ Actif`
+    `NOUVEL ABONNEMENT\n\n` +
+    `Client: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Domaine: ${data.domain}\n` +
+    `Formule: ${data.plan}\n` +
+    `Montant: ${data.amount}/mois\n` +
+    `Session: ${data.sessionId}\n` +
+    `Date: ${data.date}\n` +
+    `Statut: ✓ Actif`
   );
 }
 
 function notifyPayment(data) {
   return sendTelegram(
-    `💰 PAIEMENT RECU\n\n` +
-    `👤 Client: ${data.name}\n` +
-    `📧 Email: ${data.email}\n` +
-    `🔷 Formule: ${data.plan}\n` +
-    `💰 Montant: ${data.amount}€\n` +
-    `🆔 Facture: ${data.invoiceId}\n` +
-    `🔗 Lien: ${data.invoiceUrl}\n` +
-    `📅 Date: ${data.date}\n` +
-    `Statut: ✅ Confirme`
+    `PAIEMENT RECU\n\n` +
+    `Client: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Formule: ${data.plan}\n` +
+    `Montant: ${data.amount}€\n` +
+    `Facture: ${data.invoiceId}\n` +
+    `Lien: ${data.invoiceUrl}\n` +
+    `Date: ${data.date}\n` +
+    `Statut: ✓ Confirme`
   );
 }
 
 function notifyPaymentFailed(data) {
   return sendTelegram(
-    `❌ PAIEMENT ECHEC\n\n` +
-    `👤 Client: ${data.name}\n` +
-    `📧 Email: ${data.email}\n` +
-    `🆔 Facture: ${data.invoiceId}\n` +
-    `🔗 Lien: ${data.invoiceUrl}\n` +
-    `📅 Date: ${data.date}\n` +
-    `Statut: ⚠️ A relancer\n` +
+    `✕ PAIEMENT ECHEC\n\n` +
+    `Client: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Facture: ${data.invoiceId}\n` +
+    `Lien: ${data.invoiceUrl}\n` +
+    `Date: ${data.date}\n` +
+    `Statut: A relancer\n` +
     `Action: Client doit mettre a jour sa carte`
   );
 }
 
 function notifyMaintenanceRequest(data, requestId) {
-  const priorityEmoji = {low:'🟢 Normale',medium:'🟡 Moyenne',high:'🔴 Urgente'};
+  const priorityEmoji = {low:'Normale',medium:'Moyenne',high:'Urgente'};
   const typeLabels = {modification:'Modification de contenu',bug:'Signaler un bug',design:'Changement de design',seo:'Optimisation SEO',ajout:'Ajout de fonctionnalite',autre:'Autre'};
   return sendTelegram(
-    `📝 DEMANDE MAINTENANCE\n\n` +
-    `👤 Client: ${data.clientName}\n` +
-    `📧 Email: ${data.clientEmail}\n` +
-    `📂 Type: ${typeLabels[data.type] || data.type}\n` +
-    `🚦 Priorite: ${priorityEmoji[data.priority] || '🟡 Moyenne'}\n` +
-    `💬 Description:\n${data.description.substring(0, 300)}\n\n` +
-    `📅 Date: ${data.date}\n` +
-    `⚡ Action requise`,
+    `DEMANDE MAINTENANCE\n\n` +
+    `Client: ${data.clientName}\n` +
+    `Email: ${data.clientEmail}\n` +
+    `Type: ${typeLabels[data.type] || data.type}\n` +
+    `Priorite: ${priorityEmoji[data.priority] || 'Moyenne'}\n` +
+    `Description:\n${data.description.substring(0, 300)}\n\n` +
+    `Date: ${data.date}\n` +
+    `Action requise`,
     requestId ? acceptButton(requestId) : undefined
   );
 }
 
 function notifyReminder(data) {
   return sendTelegram(
-    `🛡️ RAPPEL RENOUVELLEMENT\n\n` +
-    `👤 Client: ${data.name}\n` +
-    `📧 Email: ${data.email}\n` +
-    `🔷 Formule: ${data.plan}\n` +
-    `💰 Montant: ${data.amount}\n` +
-    `📅 Renouvellement: ${data.renewalDate}\n\n` +
+    `RAPPEL RENOUVELLEMENT\n\n` +
+    `Client: ${data.name}\n` +
+    `Email: ${data.email}\n` +
+    `Formule: ${data.plan}\n` +
+    `Montant: ${data.amount}\n` +
+    `Renouvellement: ${data.renewalDate}\n\n` +
     `Email de rappel envoye au client.`
   );
 }
 
 function notifySupportRequest(data, requestId) {
   const typeEmoji = {
-    'Bug / Problème technique': '🐛',
-    'Modification de contenu': '✏️',
-    'Demande de devis': '📦',
-    'Facturation / Abonnement': '💳',
-    'Déploiement / Mise en ligne': '🚀',
-    'Autre': '💡'
+    'Bug / Problème technique': '✕',
+    'Modification de contenu': '★',
+    'Demande de devis': '☆',
+    'Facturation / Abonnement': '€',
+    'Déploiement / Mise en ligne': '✦',
+    'Autre': '•'
   };
   return sendTelegram(
-    `${typeEmoji[data.type] || '📩'} DEMANDE SUPPORT\n\n` +
-    `👤 Nom: ${data.nom}\n` +
-    `📧 Email: ${data.email}\n` +
-    `📂 Type: ${data.type}\n` +
-    `🌐 Site: ${data.site || 'Non précisé'}\n` +
-    `💬 Message:\n${data.message.substring(0, 400)}\n\n` +
-    `📅 Date: ${data.date}\n` +
-    `⚡ Action requise`,
+    `${typeEmoji[data.type] || '★'} DEMANDE SUPPORT\n\n` +
+    `Nom: ${data.nom}\n` +
+    `Email: ${data.email}\n` +
+    `Type: ${data.type}\n` +
+    `Site: ${data.site || 'Non précisé'}\n` +
+    `Message:\n${data.message.substring(0, 400)}\n\n` +
+    `Date: ${data.date}\n` +
+    `Action requise`,
     requestId ? acceptButton(requestId) : undefined
   );
 }

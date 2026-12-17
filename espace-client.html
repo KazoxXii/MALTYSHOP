@@ -3,419 +3,626 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mon Compte — MALTY</title>
+<title>Mon espace — MALTY</title>
+<meta name="description" content="Votre espace client MALTY : suivi des demandes, liens utiles et maintenance.">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0036b4">
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================================
+   Espace client MALTY — console de suivi
+   Même charte que le site public : papier chaud, encre, bleu MALTY, Sora.
+   ========================================================================== */
+:root{
+  --bg:#fbf8f2; --surface:#ffffff; --surface-2:#f2ece1;
+  --fg:#141310; --ink:#141310; --muted:#6e675a;
+  --accent:#0036b4; --accent2:#00247a; --cyan:#00b8ea;
+  --accent-10:rgba(0,54,180,.08); --accent-20:rgba(0,54,180,.16);
+  --brand-ink:#062e8f; --brand-ink-2:#04226e;
+  --on-ink:#fbf8f2; --on-ink-muted:#aeb9d6; --ink-border:rgba(251,248,242,.22);
+  --success:#1c7a4b; --warning:#0076a8; --danger:#a92c22;
+  --border:#e6e0d3; --radius:3px; --radius-sm:3px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --display:'Sora','Inter',system-ui,sans-serif;
+  --head-h:66px;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06070a;--surface:#0e1016;--surface2:#14161e;--fg:#e8eaf0;--muted:#8b93a3;--accent:#2563eb;--accent2:#1d4ed8;--accent-light:#7ea2ff;--accent-10:rgba(37,99,235,.12);--accent-20:rgba(37,99,235,.2);--accent-50:rgba(37,99,235,.5);--success:#16a34a;--warning:#f59e0b;--danger:#ef4444;--border:#1e2230;--radius:16px;--radius-sm:10px;--ease:cubic-bezier(0.16,1,0.3,1)}
 html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-body{background:var(--bg);color:var(--fg);font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100vh;padding-bottom:80px}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--font);letter-spacing:-.006em;min-height:100vh;padding-bottom:48px}
+a{color:var(--accent);text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+svg{display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
 
-/* HEADER */
-.header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
-.logo{display:flex;align-items:center;text-decoration:none}
-.logo img{height:40px}
-.header-actions{display:flex;align-items:center;gap:10px}
-.user-pill{display:flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);border-radius:40px;padding:5px 14px 5px 5px}
-.user-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.8rem;flex-shrink:0}
-.user-pill-info{display:flex;flex-direction:column;line-height:1.2}
-.user-pill-name{font-weight:700;font-size:.82rem;color:var(--fg)}
-.user-pill-email{font-size:.68rem;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--radius-sm);font-weight:600;font-size:.82rem;cursor:pointer;border:none;text-decoration:none;transition:all .2s;font-family:inherit;white-space:nowrap}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--fg)}
-.btn-outline:hover{border-color:var(--accent-50);background:var(--accent-10)}
-.btn-danger{background:var(--danger);color:#fff}
-.btn-danger:hover{opacity:.85}
-.btn-success{background:var(--success);color:#fff}
-.btn-sm{padding:7px 12px;font-size:.75rem}
+/* ---------- EN-TÊTE ---------- */
+.site-head{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border)}
+.site-head .inner{max-width:1240px;margin:0 auto;padding:0 20px;height:var(--head-h);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--fg)}
+.brand img{height:32px;width:auto}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:var(--display);font-weight:600;font-size:.9rem;letter-spacing:-.01em}
+.brand-sub{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+.head-actions{display:flex;align-items:center;gap:8px}
+.user-pill{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--border);border-radius:40px;padding:4px 14px 4px 4px;cursor:pointer;transition:border-color .25s var(--ease),transform .25s var(--ease)}
+.user-pill:hover{border-color:var(--accent);transform:translateY(-1px)}
+.user-avatar{width:30px;height:30px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.76rem;flex-shrink:0;overflow:hidden}
+.user-avatar img{width:100%;height:100%;object-fit:cover}
+.user-pill-name{font-weight:600;font-size:.78rem;white-space:nowrap}
+
+/* ---------- BOUTONS ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 18px;border-radius:var(--radius-sm);font-weight:600;font-size:.82rem;line-height:1;cursor:pointer;border:1px solid transparent;text-decoration:none;font-family:inherit;white-space:nowrap;transition:transform .25s var(--ease),background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:#fff}
+.btn-outline{background:transparent;border-color:var(--border);color:var(--fg)}
+.btn-outline:hover{border-color:var(--brand-ink);background:var(--brand-ink);color:var(--bg)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--surface-2);color:var(--fg);transform:none}
+.btn-danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.btn-sm{padding:7px 12px;font-size:.74rem}
 .btn-full{width:100%}
+.btn svg{width:15px;height:15px;flex-shrink:0}
 
-/* LAYOUT */
-.container{max-width:960px;margin:0 auto;padding:24px 16px}
-.page-header{margin-bottom:24px}
-.page-title{font-size:1.4rem;font-weight:800;margin-bottom:2px}
-.page-sub{color:var(--muted);font-size:.85rem}
+/* ---------- BANDEAU ---------- */
+.welcome{position:relative;overflow:hidden;background:var(--brand-ink);color:var(--on-ink);margin-bottom:30px}
+.welcome::after{content:'';position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(0,184,234,.30),transparent 68%);pointer-events:none}
+.welcome .inner{max-width:1240px;margin:0 auto;padding:34px 20px 0;position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:9px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.19em;color:var(--cyan);margin-bottom:13px}
+.eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--cyan);animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
+.welcome h1{font-family:var(--display);font-weight:600;font-size:clamp(1.6rem,4.4vw,2.3rem);letter-spacing:-.03em;line-height:1.1}
+.welcome h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),#8fe4ff,var(--cyan));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 8s linear infinite}
+@keyframes flow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.welcome .lede{color:var(--on-ink-muted);font-size:.92rem;max-width:56ch;margin-top:7px}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-bottom:none;margin-top:24px}
+.quick-item{background:var(--brand-ink);padding:13px 16px}
+.quick-num{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1;letter-spacing:-.03em}
+.quick-lab{font-size:.62rem;text-transform:uppercase;letter-spacing:.13em;color:var(--on-ink-muted);margin-top:6px}
+@media(min-width:700px){.quick{grid-template-columns:repeat(4,1fr)}}
 
-/* TABS */
-.tabs{display:flex;gap:3px;margin-bottom:24px;background:var(--surface);border-radius:var(--radius);padding:3px;border:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.tab{padding:11px 14px;border-radius:10px;font-weight:600;font-size:.78rem;cursor:pointer;transition:all .2s;color:var(--muted);text-align:center;flex-shrink:0;min-width:0;user-select:none}
+/* ---------- DISPOSITION ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:26px;align-items:start}
+
+/* ---------- NAVIGATION LATÉRALE ---------- */
+.tabs{position:sticky;top:calc(var(--head-h) + 20px);display:flex;flex-direction:column;gap:3px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:7px}
+.tab{display:flex;align-items:center;gap:10px;padding:11px 13px;border-radius:2px;font-weight:600;font-size:.83rem;color:var(--muted);cursor:pointer;user-select:none;position:relative;transition:background .25s var(--ease),color .25s var(--ease)}
+.tab svg{width:16px;height:16px;flex-shrink:0}
+.tab:hover{background:var(--surface-2);color:var(--fg)}
 .tab.active{background:var(--accent);color:#fff}
-.tab:hover:not(.active){background:var(--surface2);color:var(--fg)}
-.tab-icon{display:block;font-size:1.1rem;margin-bottom:2px}
-.tab-content{display:none}
-.tab-content.active{display:block}
+.tab .tab-count{margin-left:auto;font-size:.68rem;font-weight:700;background:var(--accent-10);color:var(--accent);border-radius:40px;padding:2px 7px;min-width:22px;text-align:center}
+.tab.active .tab-count{background:rgba(255,255,255,.2);color:#fff}
+.side-help{margin-top:14px;background:var(--brand-ink);border-radius:var(--radius);padding:17px 16px;color:var(--on-ink)}
+.side-help h4{font-family:var(--display);font-weight:600;font-size:.9rem;margin-bottom:5px}
+.side-help p{font-size:.76rem;line-height:1.6;color:var(--on-ink-muted);margin-bottom:12px}
+.side-help a{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--cyan)}
+.side-help a:hover{color:#fff}
 
-/* CARDS */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
-.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}
-.card-title{font-size:.95rem;font-weight:700}
-.card-title-sm{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:12px}
+/* ---------- PANNEAUX ---------- */
+.panel{display:none}
+.panel.active{display:block;animation:rise .45s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.panel-head{margin-bottom:18px}
+.panel-head h2{font-family:var(--display);font-weight:600;font-size:1.32rem;letter-spacing:-.02em}
+.panel-head p{font-size:.87rem;color:var(--muted);margin-top:4px;max-width:64ch}
 
-/* STAT CARDS */
-.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
-.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 12px;text-align:center}
-.stat-icon{font-size:1.2rem;margin-bottom:6px}
-.stat-value{font-size:1.3rem;font-weight:800;color:var(--accent);margin-bottom:1px;word-break:break-word}
-.stat-label{font-size:.7rem;color:var(--muted)}
+/* ---------- CARTES ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px;margin-bottom:16px;transition:border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease)}
+.card:hover{border-color:var(--accent);box-shadow:0 14px 32px rgba(6,46,143,.07)}
+.card-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.card-title{font-family:var(--display);font-weight:600;font-size:1.02rem;letter-spacing:-.02em}
+.card-kicker{font-size:.63rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;color:var(--accent);margin-bottom:12px}
+.card-desc{font-size:.85rem;color:var(--muted);margin:-8px 0 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols .card{margin-bottom:0}
+.cols + .cols{margin-top:16px}
 
-/* FORM */
-.form-group{margin-bottom:14px}
-.form-label{display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px;color:var(--muted)}
-.form-input{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--fg);font:400 .88rem 'Inter',system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+/* ---------- STATISTIQUES ---------- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:15px 16px;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.stat:hover{transform:translateY(-3px);border-color:var(--accent)}
+.stat-top{display:flex;align-items:center;gap:7px;color:var(--accent);margin-bottom:9px}
+.stat-top svg{width:15px;height:15px}
+.stat-lab{font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.11em;color:var(--muted)}
+.stat-val{font-family:var(--display);font-weight:600;font-size:.92rem;letter-spacing:-.03em;line-height:1.35;overflow-wrap:anywhere}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- FORMULAIRES ---------- */
+.form-group{margin-bottom:15px}
+.form-label{display:block;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:7px;color:var(--muted)}
+.form-input{width:100%;padding:11px 14px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--fg);font:400 .9rem/1.5 var(--font);outline:none;transition:border-color .2s,box-shadow .2s}
 .form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-10)}
-.form-input::placeholder{color:var(--muted);opacity:.5}
-select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236a8cba'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
-textarea.form-input{min-height:90px;resize:vertical}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.form-note{font-size:.72rem;color:var(--muted);margin-top:4px}
+.form-input::placeholder{color:var(--muted);opacity:.55}
+select.form-input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%236e675a'%3E%3Cpath d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:32px;cursor:pointer}
+textarea.form-input{min-height:104px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:600px){.form-row{grid-template-columns:1fr 1fr}}
+.form-note{font-size:.73rem;color:var(--muted);margin-top:6px}
 
-/* BADGE */
-.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:600;white-space:nowrap}
-.badge-success{background:rgba(0,204,102,.12);color:var(--success)}
-.badge-warning{background:rgba(255,153,0,.12);color:var(--warning)}
-.badge-info{background:var(--accent-10);color:var(--accent)}
-.badge-danger{background:rgba(255,51,51,.12);color:var(--danger)}
+/* ---------- BADGES ---------- */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:40px;font-size:.67rem;font-weight:600;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-warning{background:rgba(0,118,168,.12);color:var(--warning)}
+.badge-success{background:rgba(28,122,75,.12);color:var(--success)}
+.prio{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle;flex-shrink:0}
+.prio-low{background:var(--success)}
+.prio-medium{background:var(--warning)}
+.prio-high{background:var(--danger)}
 
-/* REQUESTS */
-.req-list{display:flex;flex-direction:column;gap:8px}
-.req-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
-.req-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
-.req-title{font-size:.85rem;font-weight:600}
-.req-desc{font-size:.78rem;color:var(--muted);margin-top:2px}
-.req-meta{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
-.req-date{font-size:.68rem;color:var(--muted)}
+/* ---------- DEMANDES ---------- */
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.filter-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.req-list{display:flex;flex-direction:column;gap:9px}
+.req-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;transition:border-color .3s var(--ease),transform .3s var(--ease);animation:rise .4s var(--ease) both}
+.req-item:hover{border-color:var(--accent);transform:translateX(3px)}
+.req-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:5px}
+.req-title{display:flex;align-items:center;font-size:.88rem;font-weight:600}
+.req-desc{font-size:.81rem;color:var(--muted);line-height:1.65}
+.req-meta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;padding-top:9px;border-top:1px dashed var(--border)}
+.req-date{font-size:.71rem;color:var(--muted);letter-spacing:.02em}
+.empty{color:var(--muted);text-align:center;padding:30px 16px;font-size:.87rem;border:1px dashed var(--border);border-radius:var(--radius);background:var(--bg)}
 
-/* MEDIA */
-.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.media-item{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:14px 10px;text-align:center}
-.media-icon{font-size:1.6rem;margin-bottom:5px}
-.media-name{font-size:.75rem;color:var(--fg);font-weight:600;margin-bottom:2px}
-.media-link{font-size:.65rem;color:var(--accent);word-break:break-all;text-decoration:none}
-.media-note{font-size:.65rem;color:var(--muted);margin-top:3px}
-.media-del{margin-top:6px}
+/* ---------- LIENS ---------- */
+.media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:11px}
+.media-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:16px 14px;text-align:center;transition:transform .3s var(--ease),border-color .3s var(--ease);animation:rise .4s var(--ease) both}
+.media-item:hover{transform:translateY(-4px);border-color:var(--accent)}
+.media-icon{width:40px;height:40px;margin:0 auto 9px;border-radius:50%;background:var(--accent-10);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:600;font-size:.66rem;letter-spacing:.02em}
+.media-name{font-size:.82rem;font-weight:600;margin-bottom:4px;word-break:break-word}
+.media-link{display:block;font-size:.67rem;color:var(--accent);overflow-wrap:anywhere;line-height:1.5}
+.media-link:hover{text-decoration:underline}
+.media-note{font-size:.68rem;color:var(--muted);margin-top:5px}
+.media-del{margin-top:10px}
 
-/* SUB */
-.sub-card{background:var(--surface2);border:1px solid var(--accent);border-radius:var(--radius);padding:24px 16px;text-align:center;margin-bottom:16px}
-.sub-price{font-size:2.2rem;font-weight:900;color:var(--accent);margin:8px 0 2px}
-.sub-period{font-size:.85rem;color:var(--muted);font-weight:400}
-.sub-features{list-style:none;text-align:left;margin:16px 0}
-.sub-features li{padding:5px 0;font-size:.82rem;display:flex;align-items:center;gap:8px}
-.sub-features li::before{content:'✓';color:var(--success);font-weight:700;flex-shrink:0}
+/* ---------- ABONNEMENT ---------- */
+.sub-card{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:32px 26px;text-align:center}
+.sub-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,54,180,.05),transparent 55%);pointer-events:none}
+.sub-mark{width:56px;height:56px;margin:0 auto 15px;border-radius:50%;background:var(--accent-10);color:var(--accent);display:flex;align-items:center;justify-content:center;position:relative}
+.sub-mark svg{width:26px;height:26px}
+.sub-card h3{font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.02em;position:relative}
+.sub-card > p{color:var(--muted);font-size:.88rem;margin-top:6px;position:relative}
+.sub-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;position:relative}
+.sub-when{font-size:.73rem;color:var(--muted)}
+.sub-price{font-family:var(--display);font-weight:600;font-size:2.5rem;letter-spacing:-.04em;color:var(--accent);margin:14px 0 4px;position:relative;line-height:1}
+.sub-period{font-family:var(--font);font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:0;margin-left:4px}
+.sub-features{list-style:none;text-align:left;margin:20px auto;max-width:360px;position:relative;border-top:1px solid var(--border)}
+.sub-features li{padding:10px 0 10px 22px;font-size:.85rem;color:var(--muted);position:relative;border-bottom:1px solid var(--border)}
+.sub-features li:last-child{border-bottom:none}
+.sub-features li::before{content:'';position:absolute;left:0;top:16px;width:6px;height:6px;background:var(--accent)}
+.sub-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;position:relative}
+@media(min-width:560px){.sub-actions .btn{width:auto}}
 
-/* SECTION DIVIDER */
-.section-title{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:20px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--border)}
+/* ---------- RACCOURCIS ---------- */
+.qlinks{display:flex;flex-direction:column;gap:9px}
+.qlink{display:flex;align-items:center;gap:12px;padding:13px 15px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font-size:.87rem;font-weight:600;transition:all .3s var(--ease)}
+.qlink:hover{border-color:var(--accent);background:var(--accent-10);transform:translateX(4px)}
+.qlink > svg:first-child{width:17px;height:17px;color:var(--accent);flex-shrink:0}
+.qlink .sub{display:block;font-size:.73rem;font-weight:400;color:var(--muted);margin-top:2px}
+.qlink .arrow{margin-left:auto;color:var(--muted);font-weight:500}
+.qlink:hover .arrow{color:var(--accent)}
 
-/* TOAST */
-.toast{position:fixed;top:16px;right:16px;left:16px;padding:14px 18px;border-radius:10px;font-weight:600;font-size:.85rem;z-index:500;animation:toastIn .3s ease;text-align:center}
+/* ---------- LIGNES D'INFO ---------- */
+.info-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.info-row:last-child{border-bottom:none}
+.info-k{font-size:.83rem;color:var(--muted)}
+.info-v{font-size:.88rem;font-weight:600;text-align:right;word-break:break-word}
+.sub-k{font-size:.88rem;font-weight:600}
+.sub-note{font-size:.75rem;color:var(--muted);margin-top:2px}
+.block-title{font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);margin:6px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* ---------- AVATAR ---------- */
+.avatar-zone{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.avatar-big{width:82px;height:82px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-family:var(--display);font-size:1.7rem;flex-shrink:0;overflow:hidden;border:3px solid var(--accent-20);cursor:pointer;transition:transform .3s var(--ease),border-color .3s var(--ease)}
+.avatar-big:hover{transform:scale(1.04);border-color:var(--accent)}
+.avatar-big img{width:100%;height:100%;object-fit:cover}
+.avatar-copy{flex:1;min-width:190px}
+.avatar-copy p{font-size:.83rem;color:var(--muted);margin-bottom:11px}
+
+/* ---------- FIL D'ACTUALITÉ (état vide) ---------- */
+.state{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 20px 26px}
+.state-icon{width:52px;height:52px;border-radius:50%;background:var(--accent-10);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.state-icon svg{width:24px;height:24px}
+.state h4{font-family:var(--display);font-weight:600;font-size:1rem;margin-bottom:5px}
+.state p{font-size:.84rem;color:var(--muted);max-width:44ch;margin-bottom:16px}
+
+/* ---------- MESSAGES ---------- */
+.toast{position:fixed;top:calc(var(--head-h) + 14px);right:16px;left:16px;max-width:420px;margin:0 auto;padding:13px 18px;border-radius:var(--radius);font-weight:600;font-size:.85rem;z-index:600;text-align:center;box-shadow:0 14px 34px rgba(6,46,143,.22);animation:toastIn .35s var(--ease)}
 .toast-success{background:var(--success);color:#fff}
 .toast-error{background:var(--danger);color:#fff}
-@keyframes toastIn{from{transform:translateY(-20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes toastIn{from{transform:translateY(-18px);opacity:0}to{transform:none;opacity:1}}
 
-/* MODAL */
-.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:flex-end;justify-content:center}
+/* ---------- FENÊTRES ---------- */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(6,46,143,.42);backdrop-filter:blur(3px);z-index:300;align-items:flex-end;justify-content:center}
 .modal-bg.active{display:flex}
-.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;padding:24px 16px;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;animation:modalUp .3s ease}
-.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.modal-title{font-size:1rem;font-weight:700}
-.modal-close{background:none;border:none;color:var(--muted);font-size:1.4rem;cursor:pointer;padding:4px}
-@keyframes modalUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-
-/* DESKTOP */
-@media(min-width:768px){
-  .header{padding:14px 32px}
-  .container{padding:32px 24px}
-  .page-title{font-size:1.6rem}
-  .stats-grid{grid-template-columns:repeat(4,1fr)}
-  .tab{padding:11px 20px;font-size:.82rem}
-  .tab-icon{display:inline;margin-right:4px}
-  .form-row{grid-template-columns:1fr 1fr}
-  .media-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius) var(--radius) 0 0;padding:24px 22px;width:100%;max-width:470px;max-height:88vh;overflow-y:auto;animation:sheetUp .32s var(--ease)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.modal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.modal-title{font-family:var(--display);font-weight:600;font-size:1.05rem;letter-spacing:-.02em}
+.modal-close{background:none;border:none;color:var(--muted);font-size:1.6rem;cursor:pointer;padding:0 4px;line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--fg)}
+@media(min-width:640px){
   .modal-bg{align-items:center}
-  .modal-box{border-radius:var(--radius);border-bottom:none}
+  .modal-box{border-radius:var(--radius)}
+}
+
+/* ---------- PIED ---------- */
+.foot{text-align:center;padding:34px 20px 8px;font-size:.76rem;color:var(--muted)}
+.foot a{color:var(--muted)}
+.foot a:hover{color:var(--accent)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:900px){
+  .layout{grid-template-columns:1fr;gap:18px}
+  .tabs{position:static;flex-direction:row;overflow-x:auto;gap:5px;-webkit-overflow-scrolling:touch}
+  .tab{white-space:nowrap;flex-shrink:0}
+  .tab .tab-count{margin-left:4px}
+  .side-help{display:none}
+  .cols{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .brand-txt{display:none}
+  .user-pill-name{display:none}
+  .user-pill{padding:4px}
+  .site-head .inner{padding:0 14px}
+  .wrap{padding:0 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
 }
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
-<header class="header">
-  <a href="index.html" class="logo">
-    <img src="img/logo-malty-mark.png" alt="MALTY">
-  </a>
-  <div class="header-actions">
-    <span id="headerAvatar" style="width:32px;height:32px;border-radius:50%;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:.8rem;flex-shrink:0;overflow:hidden;border:2px solid var(--accent-50);cursor:pointer" onclick="document.getElementById('avatarInput').click()"></span>
-    <a href="index.html" class="btn btn-outline btn-sm">Accueil</a>
-    <button class="btn btn-outline btn-sm" onclick="maltyLogout()">Déconnexion</button>
+<!-- EN-TÊTE -->
+<header class="site-head">
+  <div class="inner">
+    <a href="index.html" class="brand">
+      <img src="img/logo-malty-mark.png" alt="MALTY">
+      <span class="brand-txt">
+        <span class="brand-name">MALTY</span>
+        <span class="brand-sub">Espace client</span>
+      </span>
+    </a>
+    <div class="head-actions">
+      <a href="index.html" class="btn btn-outline btn-sm">Accueil</a>
+      <a href="support.html" class="btn btn-outline btn-sm">Support</a>
+      <span class="user-pill" id="headerAvatar" title="Changer la photo" onclick="document.getElementById('avatarInput').click()"></span>
+      <button class="btn btn-ghost btn-sm" onclick="maltyLogout()">Déconnexion</button>
+    </div>
   </div>
 </header>
 
-<!-- CONTENT -->
-<div class="container">
-  <div class="page-header">
-    <h1 class="page-title" id="pageTitle">Mon Compte</h1>
-    <p class="page-sub">Gérez votre profil, demandes et abonnement.</p>
-  </div>
-
-  <!-- TABS -->
-  <div class="tabs" id="tabsBar">
-    <div class="tab active" data-tab="profil"><span class="tab-icon">👤</span>Profil</div>
-    <div class="tab" data-tab="demandes"><span class="tab-icon">📝</span>Demandes</div>
-    <div class="tab" data-tab="liens"><span class="tab-icon">🔗</span>Liens</div>
-    <div class="tab" data-tab="abonnement"><span class="tab-icon">💳</span>Abonnement</div>
-  </div>
-
-  <!-- ==================== PROFIL ==================== -->
-  <div class="tab-content active" id="profil">
-
-    <!-- Stats -->
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon">👤</div>
-        <div class="stat-value" id="sName">—</div>
-        <div class="stat-label">Nom</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">📧</div>
-        <div class="stat-value" id="sEmail">—</div>
-        <div class="stat-label">Email</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">📱</div>
-        <div class="stat-value" id="sPhone">—</div>
-        <div class="stat-label">Téléphone</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon">📅</div>
-        <div class="stat-value" id="sDate">—</div>
-        <div class="stat-label">Inscrit le</div>
-      </div>
-    </div>
-
-    <!-- Avatar -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Photo de profil</span>
-      </div>
-      <div style="display:flex;align-items:center;gap:24px;padding:8px 0">
-        <div id="avatarPreview" style="width:80px;height:80px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:1.8rem;flex-shrink:0;overflow:hidden;border:3px solid var(--accent-50);cursor:pointer" onclick="document.getElementById('avatarInput').click()">
-        </div>
-        <div style="flex:1">
-          <p style="font-size:.82rem;color:var(--muted);margin:0 0 12px">Cliquez sur la photo pour changer</p>
-          <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
-          <button class="btn btn-outline btn-sm" onclick="document.getElementById('avatarInput').click()">📷 Changer la photo</button>
-          <button class="btn btn-outline btn-sm" onclick="removeAvatar()" style="margin-left:8px" id="removeAvatarBtn" hidden>🗑️ Supprimer</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Modifier le profil -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Modifier mon profil</span>
-        <button class="btn btn-outline btn-sm" onclick="openModal('editProfile')">✏️ Modifier</button>
-      </div>
-      <div id="profileDisplay">
-        <div class="section-title">Informations personnelles</div>
-        <div style="display:grid;gap:8px">
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
-            <span style="font-size:.82rem;color:var(--muted)">Nom</span>
-            <span style="font-size:.88rem;font-weight:600" id="dName">—</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
-            <span style="font-size:.82rem;color:var(--muted)">Email</span>
-            <span style="font-size:.88rem;font-weight:600" id="dEmail">—</span>
-          </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
-            <span style="font-size:.82rem;color:var(--muted)">Téléphone</span>
-            <span style="font-size:.88rem;font-weight:600" id="dPhone">—</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sécurité -->
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title">Sécurité</span>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border)">
-        <div>
-          <div style="font-size:.88rem;font-weight:600">Mot de passe</div>
-          <div style="font-size:.75rem;color:var(--muted)" id="dPwd">••••••••</div>
-        </div>
-        <button class="btn btn-outline btn-sm" onclick="openModal('editPassword')">Changer</button>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0">
-        <div>
-          <div style="font-size:.88rem;font-weight:600">Déconnexion</div>
-          <div style="font-size:.75rem;color:var(--muted)">Se déconnecter de cet appareil</div>
-        </div>
-        <button class="btn btn-danger btn-sm" onclick="maltyLogout()">Déconnexion</button>
-      </div>
-    </div>
-
-    <!-- Accès rapides -->
-    <div class="card">
-      <div class="card-title-sm">Accès rapides</div>
-      <div style="display:grid;gap:8px">
-        <a href="brief.html" class="btn btn-outline btn-full" style="justify-content:flex-start">📝 Remplir un brief client</a>
-        <a href="support.html" class="btn btn-outline btn-full" style="justify-content:flex-start">💬 Contacter le support</a>
-        <a href="maintenance.html" class="btn btn-outline btn-full" style="justify-content:flex-start">🛡️ Voir la maintenance</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== DEMANDES ==================== -->
-  <div class="tab-content" id="demandes">
-    <div class="card">
-      <div class="card-title-sm">Nouvelle demande</div>
-      <form id="requestForm">
-        <div class="form-group">
-          <label class="form-label">Type</label>
-          <select class="form-input" name="type" required>
-            <option value="">Sélectionner...</option>
-            <option value="modification">Modification de contenu</option>
-            <option value="bug">Signaler un bug</option>
-            <option value="design">Changement de design</option>
-            <option value="seo">Optimisation SEO</option>
-            <option value="ajout">Ajout de fonctionnalité</option>
-            <option value="autre">Autre</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Description</label>
-          <textarea class="form-input" name="description" placeholder="Décrivez votre demande..." required></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Priorité</label>
-          <select class="form-input" name="priority">
-            <option value="low">🟢 Normale</option>
-            <option value="medium" selected>🟡 Moyenne</option>
-            <option value="high">🔴 Urgente</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Envoyer la demande</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <div class="card-header">
-        <span class="card-title-sm" style="margin:0">Mes demandes</span>
-        <div style="display:flex;gap:4px">
-          <button class="btn btn-sm btn-outline filter-btn active" data-filter="all">Toutes</button>
-          <button class="btn btn-sm btn-outline filter-btn" data-filter="pending">En attente</button>
-          <button class="btn btn-sm btn-outline filter-btn" data-filter="completed">Terminées</button>
-        </div>
-      </div>
-      <div class="req-list" id="reqList">
-        <p style="color:var(--muted);text-align:center;padding:20px;font-size:.85rem">Aucune demande.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== LIENS ==================== -->
-  <div class="tab-content" id="liens">
-    <div class="card">
-      <div class="card-title-sm">Ajouter un lien</div>
-      <form id="mediaForm">
-        <div class="form-row">
-          <div class="form-group">
-            <label class="form-label">Plateforme</label>
-            <select class="form-input" name="platform" required>
-              <option value="">Choisir...</option>
-              <option value="instagram">📸 Instagram</option>
-              <option value="facebook">📘 Facebook</option>
-              <option value="tiktok">🎵 TikTok</option>
-              <option value="youtube">📺 YouTube</option>
-              <option value="twitter">🐦 Twitter/X</option>
-              <option value="linkedin">💼 LinkedIn</option>
-              <option value="website">🌐 Site web</option>
-              <option value="google">📍 Google Business</option>
-              <option value="other">🔗 Autre</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label">Nom / Pseudo</label>
-            <input class="form-input" type="text" name="name" placeholder="@pseudo" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">URL</label>
-          <input class="form-input" type="url" name="url" placeholder="https://..." required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Note (optionnel)</label>
-          <input class="form-input" type="text" name="note" placeholder="Ex: Page pro, compte perso...">
-        </div>
-        <button type="submit" class="btn btn-primary btn-full">Ajouter le lien</button>
-      </form>
-    </div>
-
-    <div class="card">
-      <div class="card-title-sm">Mes liens</div>
-      <div class="media-grid" id="mediaGrid">
-        <p style="color:var(--muted);text-align:center;padding:20px;font-size:.85rem;grid-column:1/-1">Aucun lien.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== ABONNEMENT ==================== -->
-  <div class="tab-content" id="abonnement">
-    <div id="noSub">
-      <div class="sub-card">
-        <div style="font-size:2.5rem">🛡️</div>
-        <h2 style="font-size:1.15rem;margin:10px 0 4px">Aucun abonnement actif</h2>
-        <p style="color:var(--muted);font-size:.85rem;margin-bottom:18px">Protégez votre site avec un forfait maintenance.</p>
-        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <a href="abonnement.html" class="btn btn-primary">Voir les offres</a>
-          <a href="mailto:maltyz@outlook.fr" class="btn btn-outline">Contacter MALTY</a>
-        </div>
-      </div>
-    </div>
-    <div id="activeSub" style="display:none">
-      <div class="sub-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <span class="badge badge-success">🟢 Actif</span>
-          <span style="font-size:.72rem;color:var(--muted)" id="subDate">—</span>
-        </div>
-        <div style="font-size:2.5rem">🛡️</div>
-        <h2 style="font-size:1.15rem;margin:10px 0 2px" id="subName">—</h2>
-        <div class="sub-price" id="subPrice">—</div>
-        <ul class="sub-features" id="subFeatures"></ul>
-        <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap">
-          <a href="abonnement.html" class="btn btn-primary">Changer de formule</a>
-          <button class="btn btn-danger btn-sm" onclick="cancelSub()">Résilier</button>
-        </div>
-      </div>
+<!-- BANDEAU -->
+<div class="welcome">
+  <div class="inner">
+    <div class="eyebrow">Espace client</div>
+    <h1 id="pageTitle">Bonjour</h1>
+    <p class="lede">Vos demandes, vos liens et votre maintenance au même endroit. Tout ce qui concerne votre site, en un coup d'œil.</p>
+    <div class="quick">
+      <div class="quick-item"><div class="quick-num" id="qReq">0</div><div class="quick-lab">Demandes</div></div>
+      <div class="quick-item"><div class="quick-num" id="qDone">0</div><div class="quick-lab">Terminées</div></div>
+      <div class="quick-item"><div class="quick-num" id="qLinks">0</div><div class="quick-lab">Liens enregistrés</div></div>
+      <div class="quick-item"><div class="quick-num" id="qSub">—</div><div class="quick-lab">Maintenance</div></div>
     </div>
   </div>
 </div>
 
-<!-- MODAL EDIT PROFILE -->
+<div class="wrap">
+  <div class="layout">
+
+    <!-- NAVIGATION -->
+    <div>
+      <nav class="tabs" id="tabsBar" aria-label="Sections de l'espace client">
+        <div class="tab active" data-tab="profil">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Profil
+        </div>
+        <div class="tab" data-tab="demandes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></svg>
+          Demandes
+          <span class="tab-count" id="tabCountReq">0</span>
+        </div>
+        <div class="tab" data-tab="liens">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          Liens
+        </div>
+        <div class="tab" data-tab="abonnement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Maintenance
+        </div>
+      </nav>
+
+      <aside class="side-help">
+        <h4>Une question ?</h4>
+        <p>Je réponds par email, généralement dans la journée.</p>
+        <a href="support.html">Contacter le support <span aria-hidden="true">→</span></a>
+      </aside>
+    </div>
+
+    <!-- PANNEAUX -->
+    <main>
+
+      <!-- ============ PROFIL ============ -->
+      <section class="panel active" id="profil">
+        <div class="panel-head">
+          <h2>Votre profil</h2>
+          <p>Vos coordonnées, votre photo et la sécurité de votre compte.</p>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="stat-lab">Nom</span></div>
+            <div class="stat-val" id="sName">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><span class="stat-lab">Email</span></div>
+            <div class="stat-val" id="sEmail">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg><span class="stat-lab">Téléphone</span></div>
+            <div class="stat-val" id="sPhone">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="stat-lab">Client depuis</span></div>
+            <div class="stat-val" id="sDate">—</div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <!-- Photo -->
+          <div class="card">
+            <div class="card-kicker">Photo de profil</div>
+            <div class="avatar-zone">
+              <div class="avatar-big" id="avatarPreview" onclick="document.getElementById('avatarInput').click()"></div>
+              <div class="avatar-copy">
+                <p>Cliquez sur la photo pour la changer.</p>
+                <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+                <button class="btn btn-outline btn-sm" onclick="document.getElementById('avatarInput').click()">Changer la photo</button>
+                <button class="btn btn-ghost btn-sm" onclick="removeAvatar()" id="removeAvatarBtn" hidden>Supprimer</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Informations -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mes informations</span>
+              <button class="btn btn-outline btn-sm" onclick="openModal('editProfile')">Modifier</button>
+            </div>
+            <div id="profileDisplay">
+              <div class="block-title">Coordonnées</div>
+              <div class="info-row"><span class="info-k">Nom</span><span class="info-v" id="dName">—</span></div>
+              <div class="info-row"><span class="info-k">Email</span><span class="info-v" id="dEmail">—</span></div>
+              <div class="info-row"><span class="info-k">Téléphone</span><span class="info-v" id="dPhone">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cols">
+          <!-- Sécurité -->
+          <div class="card">
+            <div class="card-kicker">Sécurité</div>
+            <div class="info-row">
+              <div>
+                <div class="sub-k">Mot de passe</div>
+                <div class="sub-note" id="dPwd">••••••••</div>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="openModal('editPassword')">Changer</button>
+            </div>
+            <div class="info-row">
+              <div>
+                <div class="sub-k">Session</div>
+                <div class="sub-note">Se déconnecter de cet appareil</div>
+              </div>
+              <button class="btn btn-danger btn-sm" onclick="maltyLogout()">Déconnexion</button>
+            </div>
+          </div>
+
+          <!-- Accès rapides -->
+          <div class="card">
+            <div class="card-kicker">Accès rapides</div>
+            <div class="qlinks">
+              <a href="brief.html" class="qlink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                <span>Décrire mon projet<span class="sub">Remplir le brief pour lancer votre site</span></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="maintenance.html" class="qlink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span>Voir la maintenance<span class="sub">Protection et mises à jour de votre site</span></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="support.html" class="qlink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Contacter le support<span class="sub">Une question ou un problème ?</span></span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ DEMANDES ============ -->
+      <section class="panel" id="demandes">
+        <div class="panel-head">
+          <h2>Mes demandes</h2>
+          <p>Une modification, un problème ou une question sur votre site&nbsp;: décrivez-le, je m'en occupe.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">Nouvelle demande</div>
+          <form id="requestForm">
+            <div class="form-group">
+              <label class="form-label" for="reqType">Type de demande</label>
+              <select class="form-input" id="reqType" name="type" required>
+                <option value="">Sélectionner...</option>
+                <option value="modification">Modification du contenu</option>
+                <option value="bug">Signaler un problème</option>
+                <option value="design">Changer le design</option>
+                <option value="seo">Améliorer le référencement Google</option>
+                <option value="ajout">Ajouter une fonctionnalité</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reqDesc">Votre demande</label>
+              <textarea class="form-input" id="reqDesc" name="description" placeholder="Expliquez ce que vous souhaitez modifier..." required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="reqPrio">Priorité</label>
+                <select class="form-input" id="reqPrio" name="priority">
+                  <option value="low">Normale</option>
+                  <option value="medium" selected>Moyenne</option>
+                  <option value="high">Urgente</option>
+                </select>
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end">
+                <button type="submit" class="btn btn-primary btn-full">Envoyer la demande</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">Historique</span>
+            <div class="filters">
+              <button class="btn btn-sm btn-outline filter-btn active" data-filter="all">Toutes</button>
+              <button class="btn btn-sm btn-outline filter-btn" data-filter="pending">En attente</button>
+              <button class="btn btn-sm btn-outline filter-btn" data-filter="completed">Terminées</button>
+            </div>
+          </div>
+          <div class="req-list" id="reqList">
+            <p class="empty">Aucune demande pour le moment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LIENS ============ -->
+      <section class="panel" id="liens">
+        <div class="panel-head">
+          <h2>Mes liens</h2>
+          <p>Votre site, vos réseaux et vos fiches&nbsp;: retrouvez-les tous au même endroit.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-kicker">Ajouter un lien</div>
+          <form id="mediaForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="mdPlatform">Plateforme</label>
+                <select class="form-input" id="mdPlatform" name="platform" required>
+                  <option value="">Choisir...</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="tiktok">TikTok</option>
+                  <option value="youtube">YouTube</option>
+                  <option value="twitter">Twitter / X</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="website">Site web</option>
+                  <option value="google">Fiche Google</option>
+                  <option value="other">Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mdName">Nom / Pseudo</label>
+                <input class="form-input" id="mdName" type="text" name="name" placeholder="@pseudo" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mdUrl">Adresse du lien</label>
+              <input class="form-input" id="mdUrl" type="url" name="url" placeholder="https://..." required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="mdNote">Note (facultatif)</label>
+              <input class="form-input" id="mdNote" type="text" name="note" placeholder="Ex : page pro, compte perso...">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Ajouter le lien</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><span class="card-title">Tous mes liens</span></div>
+          <div class="media-grid" id="mediaGrid">
+            <p class="empty" style="grid-column:1/-1">Aucun lien enregistré.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MAINTENANCE ============ -->
+      <section class="panel" id="abonnement">
+        <div class="panel-head">
+          <h2>Ma maintenance</h2>
+          <p>La maintenance protège votre site&nbsp;: mises à jour de sécurité, sauvegardes et corrections.</p>
+        </div>
+
+        <div id="noSub">
+          <div class="sub-card">
+            <div class="sub-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Aucune maintenance active</h3>
+            <p>Votre site n'est pour l'instant surveillé ni sauvegardé automatiquement.</p>
+            <div class="sub-actions" style="margin-top:20px">
+              <a href="maintenance.html" class="btn btn-primary">Voir les formules</a>
+              <a href="mailto:maltyz@outlook.fr" class="btn btn-outline">En parler par email</a>
+            </div>
+          </div>
+        </div>
+
+        <div id="activeSub" style="display:none">
+          <div class="sub-card">
+            <div class="sub-top">
+              <span class="badge badge-success">Actif</span>
+              <span class="sub-when" id="subDate">—</span>
+            </div>
+            <div class="sub-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3 id="subName">—</h3>
+            <div class="sub-price" id="subPrice">—</div>
+            <ul class="sub-features" id="subFeatures"></ul>
+            <div class="sub-actions">
+              <a href="maintenance.html" class="btn btn-primary">Changer de formule</a>
+              <button class="btn btn-danger" onclick="cancelSub()">Résilier</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="foot">
+  <a href="index.html">Retour au site MALTY</a> &nbsp;·&nbsp; <a href="mailto:maltyz@outlook.fr">maltyz@outlook.fr</a>
+</div>
+
+<!-- FENÊTRE : PROFIL -->
 <div class="modal-bg" id="modal-editProfile">
   <div class="modal-box">
     <div class="modal-top">
       <span class="modal-title">Modifier le profil</span>
-      <button class="modal-close" onclick="closeModal('editProfile')">&times;</button>
+      <button class="modal-close" onclick="closeModal('editProfile')" aria-label="Fermer">&times;</button>
     </div>
     <form id="editProfileForm">
       <div class="form-group">
-        <label class="form-label">Nom complet</label>
+        <label class="form-label" for="eNom">Nom complet</label>
         <input class="form-input" type="text" id="eNom" placeholder="Votre nom" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Email</label>
+        <label class="form-label" for="eEmail">Email</label>
         <input class="form-input" type="email" id="eEmail" placeholder="votre@email.com" required>
         <div class="form-note">Un email de confirmation sera envoyé à la nouvelle adresse.</div>
       </div>
       <div class="form-group">
-        <label class="form-label">Téléphone</label>
+        <label class="form-label" for="ePhone">Téléphone</label>
         <input class="form-input" type="tel" id="ePhone" placeholder="06 XX XX XX XX">
       </div>
       <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Sauvegarder</button>
@@ -423,24 +630,24 @@ textarea.form-input{min-height:90px;resize:vertical}
   </div>
 </div>
 
-<!-- MODAL EDIT PASSWORD -->
+<!-- FENÊTRE : MOT DE PASSE -->
 <div class="modal-bg" id="modal-editPassword">
   <div class="modal-box">
     <div class="modal-top">
       <span class="modal-title">Changer le mot de passe</span>
-      <button class="modal-close" onclick="closeModal('editPassword')">&times;</button>
+      <button class="modal-close" onclick="closeModal('editPassword')" aria-label="Fermer">&times;</button>
     </div>
     <form id="editPasswordForm">
       <div class="form-group">
-        <label class="form-label">Mot de passe actuel</label>
+        <label class="form-label" for="eOldPwd">Mot de passe actuel</label>
         <input class="form-input" type="password" id="eOldPwd" placeholder="••••••••" required>
       </div>
       <div class="form-group">
-        <label class="form-label">Nouveau mot de passe</label>
+        <label class="form-label" for="eNewPwd">Nouveau mot de passe</label>
         <input class="form-input" type="password" id="eNewPwd" placeholder="Minimum 6 caractères" required minlength="6">
       </div>
       <div class="form-group">
-        <label class="form-label">Confirmer</label>
+        <label class="form-label" for="eConfirmPwd">Confirmer</label>
         <input class="form-input" type="password" id="eConfirmPwd" placeholder="Retapez le mot de passe" required minlength="6">
       </div>
       <button type="submit" class="btn btn-primary btn-full" style="margin-top:8px">Mettre à jour</button>
@@ -487,6 +694,21 @@ function init() {
   loadMedia();
   loadSub();
   loadAvatar();
+  refreshQuick();
+}
+
+/* ====== COMPTEURS DU BANDEAU ====== */
+function refreshQuick() {
+  try {
+    var reqs = JSON.parse(localStorage.getItem(REQUESTS_KEY) || '[]');
+    document.getElementById('qReq').textContent = reqs.length;
+    document.getElementById('qDone').textContent = reqs.filter(function(r){return r.status==='completed'}).length;
+    document.getElementById('qLinks').textContent = JSON.parse(localStorage.getItem(MEDIA_KEY) || '[]').length;
+    var sub = JSON.parse(localStorage.getItem('malty_subscription') || 'null');
+    document.getElementById('qSub').textContent = (sub && sub.plan) ? 'Active' : 'Aucune';
+    var counter = document.getElementById('tabCountReq');
+    if (counter) counter.textContent = reqs.length;
+  } catch (err) { /* stockage indisponible */ }
 }
 
 /* ====== AVATAR ====== */
@@ -504,12 +726,12 @@ function loadAvatar() {
   var headerAv = document.getElementById('headerAvatar');
   var removeBtn = document.getElementById('removeAvatarBtn');
   if (avatar) {
-    if (preview) preview.innerHTML = '<img src="' + avatar + '" style="width:100%;height:100%;object-fit:cover">';
-    if (headerAv) headerAv.innerHTML = '<img src="' + avatar + '" style="width:100%;height:100%;object-fit:cover">';
+    if (preview) preview.innerHTML = '<img src="' + avatar + '" alt="Photo de profil">';
+    if (headerAv) headerAv.innerHTML = '<span class="user-avatar"><img src="' + avatar + '" alt=""></span>';
     if (removeBtn) removeBtn.hidden = false;
   } else {
-    if (preview) preview.innerHTML = initials;
-    if (headerAv) headerAv.innerHTML = initials;
+    if (preview) preview.textContent = initials;
+    if (headerAv) headerAv.innerHTML = '<span class="user-avatar">' + initials + '</span>';
     if (removeBtn) removeBtn.hidden = true;
   }
 }
@@ -543,24 +765,32 @@ function removeAvatar() {
   loadAvatar();
 }
 
-/* ====== TABS ====== */
+/* ====== ONGLETS ====== */
 document.querySelectorAll('.tab').forEach(function(t) {
   t.addEventListener('click', function() {
     document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
-    document.querySelectorAll('.tab-content').forEach(function(x){x.classList.remove('active')});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active')});
     t.classList.add('active');
     document.getElementById(t.dataset.tab).classList.add('active');
+    var main = document.querySelector('.layout main');
+    if (main && window.innerWidth <= 900) {
+      var top = main.getBoundingClientRect().top + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({top: top, behavior: 'smooth'});
+    }
   });
 });
 
-/* ====== MODAL ====== */
+/* ====== FENÊTRES ====== */
 function openModal(id) { document.getElementById('modal-'+id).classList.add('active'); }
 function closeModal(id) { document.getElementById('modal-'+id).classList.remove('active'); }
 document.querySelectorAll('.modal-bg').forEach(function(m) {
   m.addEventListener('click', function(ev) { if (ev.target === m) m.classList.remove('active'); });
 });
+document.addEventListener('keydown', function(ev) {
+  if (ev.key === 'Escape') document.querySelectorAll('.modal-bg.active').forEach(function(m){m.classList.remove('active')});
+});
 
-/* ====== TOAST ====== */
+/* ====== MESSAGE ====== */
 function toast(msg, ok) {
   var d = document.createElement('div');
   d.className = 'toast toast-' + (ok !== false ? 'success' : 'error');
@@ -569,7 +799,7 @@ function toast(msg, ok) {
   setTimeout(function(){d.remove()},3000);
 }
 
-/* ====== EDIT PROFILE ====== */
+/* ====== MODIFIER LE PROFIL ====== */
 document.getElementById('editProfileForm').addEventListener('submit', function(e) {
   e.preventDefault();
   var newNom = document.getElementById('eNom').value.trim();
@@ -601,7 +831,7 @@ document.getElementById('editProfileForm').addEventListener('submit', function(e
       toast(d.error || 'Erreur', false);
     }
   }).catch(function() {
-    // Offline fallback — update locally
+    // Hors ligne : on met à jour localement
     USER.nom = newNom;
     USER.email = newEmail;
     USER.phone = newPhone;
@@ -612,7 +842,7 @@ document.getElementById('editProfileForm').addEventListener('submit', function(e
   });
 });
 
-/* ====== EDIT PASSWORD ====== */
+/* ====== MODIFIER LE MOT DE PASSE ====== */
 document.getElementById('editPasswordForm').addEventListener('submit', function(e) {
   e.preventDefault();
   var oldPwd = document.getElementById('eOldPwd').value;
@@ -640,10 +870,11 @@ document.getElementById('editPasswordForm').addEventListener('submit', function(
   });
 });
 
-/* ====== REQUESTS ====== */
+/* ====== DEMANDES ====== */
 function loadRequests() {
   var reqs = JSON.parse(localStorage.getItem(REQUESTS_KEY) || '[]');
   renderReqs(reqs, 'all');
+  refreshQuick();
   document.querySelectorAll('.filter-btn').forEach(function(b) {
     b.onclick = function() {
       document.querySelectorAll('.filter-btn').forEach(function(x){x.classList.remove('active')});
@@ -656,11 +887,14 @@ function loadRequests() {
 function renderReqs(reqs, f) {
   var el = document.getElementById('reqList');
   var list = f === 'all' ? reqs : reqs.filter(function(r){return r.status===f});
-  if (!list.length) { el.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;font-size:.85rem">Aucune demande.</p>'; return; }
-  var tl = {modification:'Modification',bug:'Bug',design:'Design',seo:'SEO',ajout:'Ajout',autre:'Autre'};
-  var pl = {low:'🟢',medium:'🟡',high:'🔴'};
+  if (!list.length) {
+    el.innerHTML = '<div class="state"><div class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></div><h4>Aucune demande</h4><p>Utilisez le formulaire ci-dessus pour me demander une modification, signaler un problème ou poser une question.</p></div>';
+    return;
+  }
+  var tl = {modification:'Modification du contenu',bug:'Problème signalé',design:'Changement de design',seo:'Référencement Google',ajout:'Ajout de fonctionnalité',autre:'Autre demande'};
+  var pl = {low:'<span class="prio prio-low" title="Priorité normale"></span>',medium:'<span class="prio prio-medium" title="Priorité moyenne"></span>',high:'<span class="prio prio-high" title="Priorité élevée"></span>'};
   el.innerHTML = list.map(function(r) {
-    return '<div class="req-item"><div class="req-top"><span class="req-title">'+(pl[r.priority]||'')+' '+(tl[r.type]||r.type)+'</span><span class="badge '+(r.status==='pending'?'badge-warning':'badge-success')+'">'+(r.status==='pending'?'En attente':'Terminée')+'</span></div><div class="req-desc">'+(r.description||'').substring(0,120)+'</div><div class="req-meta"><span class="req-date">'+new Date(r.date).toLocaleDateString('fr-FR')+'</span></div></div>';
+    return '<div class="req-item"><div class="req-top"><span class="req-title">'+(pl[r.priority]||'')+(tl[r.type]||r.type)+'</span><span class="badge '+(r.status==='pending'?'badge-warning':'badge-success')+'">'+(r.status==='pending'?'En attente':'Terminée')+'</span></div><div class="req-desc">'+(r.description||'').substring(0,160)+'</div><div class="req-meta"><span class="req-date">Envoyée le '+new Date(r.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})+'</span></div></div>';
   }).join('');
 }
 
@@ -674,18 +908,33 @@ document.getElementById('requestForm').addEventListener('submit', function(e) {
   fetch('/api/maintenance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({clientName:USER.nom||USER.name,clientEmail:USER.email,type:fd.get('type'),description:fd.get('description'),priority:fd.get('priority')})}).catch(function(){});
 });
 
-/* ====== MEDIA ====== */
+/* ====== LIENS ====== */
 function loadMedia() {
   var m = JSON.parse(localStorage.getItem(MEDIA_KEY) || '[]');
   renderMedia(m);
+  refreshQuick();
+}
+
+function shortUrl(u) {
+  try {
+    var x = new URL(u);
+    var t = (x.hostname.replace(/^www\./, '') + x.pathname).replace(/\/$/, '');
+    if (t.length > 34) t = t.slice(0, 33) + '…';
+    return t;
+  } catch (e) {
+    return u.length > 34 ? u.slice(0, 33) + '…' : u;
+  }
 }
 
 function renderMedia(media) {
   var el = document.getElementById('mediaGrid');
-  var icons = {instagram:'📸',facebook:'📘',tiktok:'🎵',youtube:'📺',twitter:'🐦',linkedin:'💼',website:'🌐',google:'📍',other:'🔗'};
-  if (!media.length) { el.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;font-size:.85rem;grid-column:1/-1">Aucun lien.</p>'; return; }
+  var marks = {instagram:'IG',facebook:'FB',tiktok:'TT',youtube:'YT',twitter:'X',linkedin:'in',website:'WWW',google:'G',other:'↗'};
+  if (!media.length) {
+    el.innerHTML = '<div class="state" style="grid-column:1/-1"><div class="state-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h4>Aucun lien</h4><p>Ajoutez votre site, vos réseaux sociaux ou votre fiche Google pour les retrouver ici.</p></div>';
+    return;
+  }
   el.innerHTML = media.map(function(m,i) {
-    return '<div class="media-item"><div class="media-icon">'+(icons[m.platform]||'🔗')+'</div><div class="media-name">'+m.name+'</div><a href="'+m.url+'" class="media-link">'+m.url.substring(0,28)+'...</a>'+(m.note?'<div class="media-note">'+m.note+'</div>':'')+'<div class="media-del"><button class="btn btn-sm btn-outline" onclick="delMedia('+i+')" style="font-size:.68rem;padding:3px 8px">✕ Supprimer</button></div></div>';
+    return '<div class="media-item"><div class="media-icon">'+(marks[m.platform]||'↗')+'</div><div class="media-name">'+m.name+'</div><a href="'+m.url+'" class="media-link" target="_blank" rel="noopener" title="'+m.url+'">'+shortUrl(m.url)+'</a>'+(m.note?'<div class="media-note">'+m.note+'</div>':'')+'<div class="media-del"><button class="btn btn-sm btn-ghost" onclick="delMedia('+i+')" style="font-size:.68rem;padding:3px 8px">Supprimer</button></div></div>';
   }).join('');
 }
 
@@ -705,14 +954,14 @@ document.getElementById('mediaForm').addEventListener('submit', function(e) {
   loadMedia(); this.reset(); toast('Lien ajouté !');
 });
 
-/* ====== SUBSCRIPTION ====== */
+/* ====== MAINTENANCE ====== */
 function loadSub() {
   var sub = JSON.parse(localStorage.getItem('malty_subscription') || 'null');
   var plans = {
-    essentiel:{name:'Maintenance Essentiel',price:'19€',f:['Mises à jour de sécurité mensuelles','Sauvegardes hebdomadaires','SSL renouvelé','Monitoring 24/7','Support email (48h)']},
-    premium:{name:'Maintenance Premium',price:'39€',f:['Tout du pack Essentiel','2 modifications de contenu/mois','Optimisation performance trimestrielle','Rapport mensuel détaillé','Support prioritaire (24h)','Sauvegardes quotidiennes']}
+    essentiel:{name:'Maintenance Essentiel',price:'19€',f:['Mises à jour de sécurité mensuelles','Sauvegardes hebdomadaires','Certificat de sécurité maintenu à jour','Surveillance du site 24/7','Réponse par email sous 48h']},
+    premium:{name:'Maintenance Premium',price:'39€',f:['Tout ce qui est inclus dans Essentiel','2 modifications de contenu par mois','Amélioration de la vitesse chaque trimestre','Rapport mensuel envoyé par email','Réponse prioritaire sous 24h','Sauvegardes quotidiennes']}
   };
-  if (!sub||!sub.plan) { document.getElementById('noSub').style.display='block'; document.getElementById('activeSub').style.display='none'; return; }
+  if (!sub||!sub.plan) { document.getElementById('noSub').style.display='block'; document.getElementById('activeSub').style.display='none'; refreshQuick(); return; }
   document.getElementById('noSub').style.display='none';
   document.getElementById('activeSub').style.display='block';
   var p = plans[sub.plan]||plans.essentiel;
@@ -720,6 +969,7 @@ function loadSub() {
   document.getElementById('subPrice').innerHTML = p.price+'<span class="sub-period">/mois</span>';
   document.getElementById('subFeatures').innerHTML = p.f.map(function(x){return '<li>'+x+'</li>'}).join('');
   if (sub.startDate) document.getElementById('subDate').textContent = 'Depuis le '+new Date(sub.startDate).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
+  refreshQuick();
 }
 
 function cancelSub() {

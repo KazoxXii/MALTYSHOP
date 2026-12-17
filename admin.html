@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06070a;--surface:#0e1016;--surface2:#14161e;--fg:#e8eaf0;--muted:#8b93a3;--border:#1e2230;--accent:#2563eb;--accent2:#1d4ed8;--accent-light:#7ea2ff;--accent-10:rgba(37,99,235,.12);--accent-20:rgba(37,99,235,.2);--accent-50:rgba(37,99,235,.5);--success:#16a34a;--warning:#f59e0b;--danger:#ef4444;--radius:16px;--radius-sm:10px;--ease:cubic-bezier(0.16,1,0.3,1)}
+:root{--bg:#fbf8f2;--surface:#ffffff;--surface2:#f2ece1;--fg:#141310;--muted:#6e675a;--border:#e6e0d3;--accent:#0036b4;--accent2:#00247a;--accent-light:#00a6e8;--accent-10:rgba(0,54,180,.10);--accent-20:rgba(0,54,180,.18);--accent-50:rgba(0,54,180,.45);--success:#1c7a4b;--warning:#0076a8;--danger:#a92c22;--radius:3px;--radius-sm:3px;--ease:cubic-bezier(0.16,1,0.3,1)}
 html{-webkit-font-smoothing:antialiased}
 body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
 a{color:inherit}
@@ -77,7 +77,7 @@ a{color:inherit}
 /* ---------- BADGES ---------- */
 .badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.72rem;font-weight:600;white-space:nowrap}
 .badge-success{background:rgba(22,163,74,.15);color:var(--success)}
-.badge-warning{background:rgba(245,158,11,0.15);color:var(--warning)}
+.badge-warning{background:rgba(0,118,168,.12);color:var(--warning)}
 .badge-danger{background:rgba(239,68,68,0.15);color:var(--danger)}
 .badge-info{background:var(--accent-10);color:var(--accent-light)}
 
@@ -152,7 +152,7 @@ tr:hover{background:var(--accent-10)}
 <!-- ============ LOGIN SCREEN ============ -->
 <div class="login-screen" id="loginScreen">
   <div class="login-box">
-    <div class="login-shield">🔐</div>
+    <div class="login-shield"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
     <h1>Espace Admin</h1>
     <p class="login-desc">Accès strictement réservé au propriétaire. Connectez-vous avec votre identifiant et votre mot de passe sécurisé.</p>
     <form id="loginForm" novalidate>
@@ -164,7 +164,7 @@ tr:hover{background:var(--accent-10)}
         <label for="password">Mot de passe</label>
         <div class="password-wrap">
           <input type="password" id="password" placeholder="Votre mot de passe" autocomplete="current-password" required>
-          <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Afficher / masquer le mot de passe">👁</button>
+          <button type="button" class="password-toggle" onclick="togglePassword()" aria-label="Afficher / masquer le mot de passe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>
         </div>
       </div>
       <p class="login-error" id="loginError" role="alert"></p>
@@ -182,12 +182,12 @@ tr:hover{background:var(--accent-10)}
       <b>MALTY <span>Admin</span></b>
     </div>
     <nav class="sidebar-nav" id="sidebarNav">
-      <a class="nav-item active" data-tab="overview"><span>📊</span> Vue d'ensemble</a>
-      <a class="nav-item" data-tab="subscriptions"><span>💳</span> Abonnements</a>
-      <a class="nav-item" data-tab="customers"><span>👤</span> Clients</a>
-      <a class="nav-item" data-tab="invoices"><span>🧾</span> Factures</a>
-      <a class="nav-item" data-tab="requests"><span>📝</span> Demandes</a>
-      <a class="nav-item" data-tab="users"><span>👥</span> Utilisateurs</a>
+      <a class="nav-item active" data-tab="overview">Vue d'ensemble</a>
+      <a class="nav-item" data-tab="subscriptions">Abonnements</a>
+      <a class="nav-item" data-tab="customers">Clients</a>
+      <a class="nav-item" data-tab="invoices">Factures</a>
+      <a class="nav-item" data-tab="requests">Demandes</a>
+      <a class="nav-item" data-tab="users">Utilisateurs</a>
     </nav>
     <div class="sidebar-footer">
       <div class="sidebar-time" id="adminTime"></div>
@@ -213,28 +213,28 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content active" id="overview">
         <div class="grid">
           <div class="card stat-card">
-            <div class="stat-icon">💳</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statActiveSubs">—</div>
               <div class="stat-label">Abonnements actifs</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-icon">💰</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 6v12"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statRevenue">—</div>
               <div class="stat-label">Revenu total</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-icon">👤</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statCustomers">—</div>
               <div class="stat-label">Clients</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-icon">📝</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statRequests">—</div>
               <div class="stat-label">Demandes reçues</div>
@@ -244,14 +244,14 @@ tr:hover{background:var(--accent-10)}
         <div class="panel-grid">
           <div class="card card-hover">
             <div class="card-header">
-              <span class="card-title">📋 Dernières factures</span>
+              <span class="card-title">Dernières factures</span>
               <button class="btn btn-sm btn-outline" onclick="switchTab('invoices')">Voir tout</button>
             </div>
             <div id="recentInvoices"><div class="loading">Chargement...</div></div>
           </div>
           <div class="card card-hover">
             <div class="card-header">
-              <span class="card-title">📝 Dernières demandes</span>
+              <span class="card-title">Dernières demandes</span>
               <button class="btn btn-sm btn-outline" onclick="switchTab('requests')">Voir tout</button>
             </div>
             <div id="recentRequests"><div class="loading">Chargement...</div></div>
@@ -263,8 +263,8 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content" id="subscriptions">
         <div class="card card-hover">
           <div class="card-header">
-            <span class="card-title">💳 Abonnements actifs</span>
-            <button class="btn btn-sm btn-outline" onclick="loadSubscriptions()">🔄 Actualiser</button>
+            <span class="card-title">Abonnements actifs</span>
+            <button class="btn btn-sm btn-outline" onclick="loadSubscriptions()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Actualiser</button>
           </div>
           <div id="subList"><div class="loading">Chargement...</div></div>
         </div>
@@ -274,8 +274,8 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content" id="customers">
         <div class="card card-hover">
           <div class="card-header">
-            <span class="card-title">👤 Tous les clients</span>
-            <button class="btn btn-sm btn-outline" onclick="loadCustomers()">🔄 Actualiser</button>
+            <span class="card-title">Tous les clients</span>
+            <button class="btn btn-sm btn-outline" onclick="loadCustomers()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Actualiser</button>
           </div>
           <div id="customerList"><div class="loading">Chargement...</div></div>
         </div>
@@ -285,8 +285,8 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content" id="invoices">
         <div class="card card-hover">
           <div class="card-header">
-            <span class="card-title">🧾 Toutes les factures</span>
-            <button class="btn btn-sm btn-outline" onclick="loadInvoices()">🔄 Actualiser</button>
+            <span class="card-title">Toutes les factures</span>
+            <button class="btn btn-sm btn-outline" onclick="loadInvoices()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Actualiser</button>
           </div>
           <div id="invoiceList"><div class="loading">Chargement...</div></div>
         </div>
@@ -296,14 +296,14 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content" id="users">
         <div class="grid" style="margin-bottom:24px">
           <div class="card stat-card">
-            <div class="stat-icon">👥</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statUsers">—</div>
               <div class="stat-label">Utilisateurs inscrits</div>
             </div>
           </div>
           <div class="card stat-card">
-            <div class="stat-icon">📞</div>
+            <div class="stat-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
             <div class="stat-body">
               <div class="stat-value" id="statUsersWithPhone">—</div>
               <div class="stat-label">Avec téléphone</div>
@@ -312,10 +312,10 @@ tr:hover{background:var(--accent-10)}
         </div>
         <div class="card card-hover">
           <div class="card-header">
-            <span class="card-title">👥 Tous les utilisateurs</span>
+            <span class="card-title">Tous les utilisateurs</span>
             <div style="display:flex;gap:8px">
-              <button class="btn btn-sm btn-danger" onclick="deleteAllUsers()">🗑️ Tout supprimer</button>
-              <button class="btn btn-sm btn-outline" onclick="loadUsers()">🔄 Actualiser</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteAllUsers()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>Tout supprimer</button>
+              <button class="btn btn-sm btn-outline" onclick="loadUsers()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Actualiser</button>
             </div>
           </div>
           <div id="userList"><div class="loading">Chargement...</div></div>
@@ -326,7 +326,7 @@ tr:hover{background:var(--accent-10)}
       <section class="tab-content" id="requests">
         <div class="card card-hover" style="margin-bottom:24px">
           <div class="card-header">
-            <span class="card-title">📨 Répondre à un client</span>
+            <span class="card-title">Répondre à un client</span>
           </div>
           <input type="hidden" id="respRequestId" value="">
           <input type="hidden" id="respClientMsg" value="">
@@ -341,21 +341,21 @@ tr:hover{background:var(--accent-10)}
           <div class="form-group">
             <label>Type de demande</label>
             <select id="respRequestType">
-              <option value="Support technique">🛠️ Support technique</option>
-              <option value="Maintenance">🔧 Maintenance</option>
-              <option value="Brief — Landing Page">📋 Brief Landing Page</option>
-              <option value="Abonnement">💳 Abonnement</option>
-              <option value="Demande de devis">📋 Demande de devis</option>
-              <option value="Autre">📝 Autre</option>
+              <option value="Support technique">Support technique</option>
+              <option value="Maintenance">Maintenance</option>
+              <option value="Brief — Landing Page">Brief Landing Page</option>
+              <option value="Abonnement">Abonnement</option>
+              <option value="Demande de devis">Demande de devis</option>
+              <option value="Autre">Autre</option>
             </select>
           </div>
           <div class="form-group">
             <label>Statut</label>
             <select id="respType">
-              <option value="accepted">✅ Acceptée</option>
-              <option value="in_progress">🔄 En cours</option>
-              <option value="completed">✅ Terminée</option>
-              <option value="rejected">❌ Refusée</option>
+              <option value="accepted">Acceptée</option>
+              <option value="in_progress">En cours</option>
+              <option value="completed">Terminée</option>
+              <option value="rejected">Refusée</option>
             </select>
           </div>
           <div class="form-group">
@@ -363,23 +363,23 @@ tr:hover{background:var(--accent-10)}
             <div style="display:flex;gap:8px;align-items:stretch;flex-wrap:wrap">
               <textarea id="respMessage" placeholder="Votre réponse au client..." style="flex:1;min-width:220px"></textarea>
               <div style="display:flex;flex-direction:column;gap:6px;">
-                <button class="btn btn-sm btn-outline" onclick="generateAIReply()" id="aiBtn" style="white-space:nowrap;min-height:44px;">✨ IA</button>
+                <button class="btn btn-sm btn-outline" onclick="generateAIReply()" id="aiBtn" style="white-space:nowrap;min-height:44px;">IA</button>
                 <select id="aiTone" style="padding:6px 8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--fg);font-size:.75rem;min-height:36px;">
-                  <option value="pro">🤖 Pro</option>
-                  <option value="amical">😊 Amical</option>
-                  <option value="formel">🎩 Formel</option>
+                  <option value="pro">Pro</option>
+                  <option value="amical">Amical</option>
+                  <option value="formel">Formel</option>
                 </select>
               </div>
             </div>
-            <p id="aiStatus" style="font-size:.75rem;color:var(--muted);margin-top:6px;display:none;">⏳ Génération en cours...</p>
+            <p id="aiStatus" style="font-size:.75rem;color:var(--muted);margin-top:6px;display:none;">Génération en cours...</p>
           </div>
-          <button class="btn btn-primary" onclick="sendResponse()">📨 Envoyer la réponse</button>
+          <button class="btn btn-primary" onclick="sendResponse()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Envoyer la réponse</button>
         </div>
 
         <div class="card card-hover">
           <div class="card-header">
-            <span class="card-title">📋 Demandes reçues</span>
-            <button class="btn btn-sm btn-outline" onclick="loadRequests()">🔄 Actualiser</button>
+            <span class="card-title">Demandes reçues</span>
+            <button class="btn btn-sm btn-outline" onclick="loadRequests()"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>Actualiser</button>
           </div>
           <div id="requestsList"><div class="loading">Chargement...</div></div>
         </div>
@@ -422,8 +422,8 @@ document.getElementById('loginForm').addEventListener('submit', function(e) {
 function togglePassword() {
   var el = document.getElementById('password');
   var btn = document.querySelector('.password-toggle');
-  if (el.type === 'password') { el.type = 'text'; btn.textContent = '🙈'; }
-  else { el.type = 'password'; btn.textContent = '👁'; }
+  if (el.type === 'password') { el.type = 'text'; btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>'; }
+  else { el.type = 'password'; btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'; }
   el.focus();
 }
 
@@ -560,10 +560,10 @@ async function loadStats() {
     if (rList.length === 0) {
       recent.innerHTML = '<p style="color:var(--muted);text-align:center;padding:24px">Aucune demande.</p>';
     } else {
-      var statusColors = { pending: '#f59e0b', accepted: '#22c55e', in_progress: '#f59e0b', completed: '#3d6bff', rejected: '#ef4444' };
+      var statusColors = { pending: '#0076a8', accepted: '#1c7a4b', in_progress: '#0076a8', completed: '#0036b4', rejected: '#a92c22' };
       var html = '<div style="display:flex;flex-direction:column;gap:8px;">';
       rList.slice(0, 5).forEach(function(r) {
-        var color = statusColors[r.status] || '#f59e0b';
+        var color = statusColors[r.status] || '#0076a8';
         html += '<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:var(--surface2);border-radius:var(--radius-sm);border:1px solid var(--border);">';
         html += '<div><strong style="color:#fff;font-size:.85rem;">' + (r.nom || 'N/A') + '</strong> <span style="color:var(--muted);font-size:.75rem;">' + (r.type || '') + '</span></div>';
         html += '<span style="background:' + color + ';color:#fff;padding:2px 8px;border-radius:10px;font-size:.7rem;font-weight:600;">' + (r.status || 'pending') + '</span>';
@@ -594,7 +594,7 @@ async function loadSubscriptions() {
           '<td><a href="mailto:' + s.email + '" style="color:var(--accent)">' + s.email + '</a></td>' +
           '<td>' + s.plan + '</td>' +
           '<td><strong>' + s.amount + '€</strong></td>' +
-          '<td><span class="badge ' + (s.status === 'active' ? 'badge-success' : 'badge-danger') + '">' + (s.status === 'active' ? '✅ Actif' : '❌ ' + s.status) + '</span></td>' +
+          '<td><span class="badge ' + (s.status === 'active' ? 'badge-success' : 'badge-danger') + '">' + (s.status === 'active' ? 'Actif' : s.status) + '</span></td>' +
           '<td>' + s.startDate + '</td>' +
           '<td>' + s.currentPeriodEnd + '</td>' +
         '</tr>';
@@ -650,7 +650,7 @@ async function loadInvoices() {
         '<td>' + inv.name + '</td>' +
         '<td><a href="mailto:' + inv.email + '" style="color:var(--accent)">' + inv.email + '</a></td>' +
         '<td><strong>' + inv.amount + '€</strong></td>' +
-        '<td><span class="badge ' + (inv.status === 'paid' ? 'badge-success' : inv.status === 'open' ? 'badge-warning' : 'badge-danger') + '">' + (inv.status === 'paid' ? '✅ Payé' : inv.status === 'open' ? '⏳ En attente' : '❌ ' + inv.status) + '</span></td>' +
+        '<td><span class="badge ' + (inv.status === 'paid' ? 'badge-success' : inv.status === 'open' ? 'badge-warning' : 'badge-danger') + '">' + (inv.status === 'paid' ? 'Payé' : inv.status === 'open' ? 'En attente' : inv.status) + '</span></td>' +
         '<td>' + inv.date + '</td>' +
         '<td>' + (inv.url ? '<a href="' + inv.url + '" class="btn btn-sm btn-outline">Voir</a>' : '—') + '</td>' +
       '</tr>';
@@ -668,7 +668,7 @@ async function loadInvoices() {
           return '<tr>' +
             '<td><strong>' + inv.name + '</strong></td>' +
             '<td>' + inv.amount + '€</td>' +
-            '<td><span class="badge ' + (inv.status === 'paid' ? 'badge-success' : 'badge-warning') + '">' + (inv.status === 'paid' ? '✅ Payé' : '⏳') + '</span></td>' +
+            '<td><span class="badge ' + (inv.status === 'paid' ? 'badge-success' : 'badge-warning') + '">' + (inv.status === 'paid' ? 'Payé' : 'En attente') + '</span></td>' +
             '<td>' + inv.date + '</td>' +
           '</tr>';
         }).join('') +
@@ -703,7 +703,7 @@ async function loadUsers() {
           '<td>' + (u.phone ? '<a href="tel:' + u.phone + '" style="color:var(--fg)">' + u.phone + '</a>' : '<span style="color:var(--muted)">—</span>') + '</td>' +
           '<td>' + (u.plan ? '<span class="badge badge-info">' + u.plan + '</span>' : '<span style="color:var(--muted)">Aucun</span>') + '</td>' +
           '<td>' + (u.createdAt !== 'N/A' ? new Date(u.createdAt).toLocaleDateString('fr-FR') : '—') + '</td>' +
-          '<td><button class="btn btn-sm btn-danger" onclick="deleteUser(\'' + u.email + '\')">🗑️</button></td>' +
+          '<td><button class="btn btn-sm btn-danger" onclick="deleteUser(\'' + u.email + '\')"><svg width="15" height="15" style="width:15px;height:15px;vertical-align:-2px;margin-right:5px;flex-shrink:0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></button></td>' +
         '</tr>';
       }).join('') +
       '</table></div>';
@@ -782,7 +782,7 @@ async function generateAIReply() {
   }
 
   btn.disabled = true;
-  btn.textContent = '⏳';
+  btn.textContent = '…';
   status.style.display = 'block';
 
   try {
@@ -802,7 +802,7 @@ async function generateAIReply() {
     showToast('Erreur IA: ' + err.message, 'error');
   } finally {
     btn.disabled = false;
-    btn.textContent = '✨ IA';
+    btn.textContent = 'IA';
     status.style.display = 'none';
   }
 }
@@ -816,11 +816,11 @@ async function loadRequests() {
       container.innerHTML = '<p style="color:var(--muted);font-size:.9rem;padding:16px;">Aucune demande pour le moment.</p>';
       return;
     }
-    var statusColors = { pending: '#f59e0b', accepted: '#22c55e', in_progress: '#f59e0b', completed: '#3d6bff', rejected: '#ef4444' };
-    var statusLabels = { pending: '⏳ En attente', accepted: '✅ Acceptée', in_progress: '🔄 En cours', completed: '✅ Terminée', rejected: '❌ Refusée' };
+    var statusColors = { pending: '#0076a8', accepted: '#1c7a4b', in_progress: '#0076a8', completed: '#0036b4', rejected: '#a92c22' };
+    var statusLabels = { pending: 'En attente', accepted: 'Acceptée', in_progress: 'En cours', completed: 'Terminée', rejected: 'Refusée' };
     var html = '';
     list.forEach(function(r) {
-      var color = statusColors[r.status] || '#f59e0b';
+      var color = statusColors[r.status] || '#0076a8';
       var label = statusLabels[r.status] || r.status;
       html += '<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;">';
       html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">';
@@ -830,26 +830,26 @@ async function loadRequests() {
       html += '<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">';
       html += '<span style="background:var(--accent-10);padding:3px 10px;border-radius:8px;font-size:12px;color:var(--accent-light);">' + (r.type || 'N/A') + '</span>';
       if (r.site) html += '<span style="background:var(--accent-10);padding:3px 10px;border-radius:8px;font-size:12px;color:var(--accent-light);">' + r.site + '</span>';
-      html += '<span style="color:var(--muted);font-size:12px;">📅 ' + (r.date || '') + '</span>';
+      html += '<span style="color:var(--muted);font-size:12px;">' + (r.date || '') + '</span>';
       html += '</div>';
       html += '<p style="color:var(--muted);font-size:14px;margin:0 0 12px;line-height:1.5;">' + (r.message || '').substring(0, 200) + ((r.message || '').length > 200 ? '...' : '') + '</p>';
       if (r.response) {
         html += '<div style="background:var(--surface);border-left:3px solid var(--accent);padding:10px 14px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin-bottom:12px;">';
-        html += '<p style="margin:0;font-size:13px;color:var(--accent-light);">📝 Réponse envoyée :</p>';
+        html += '<p style="margin:0;font-size:13px;color:var(--accent-light);">Réponse envoyée :</p>';
         html += '<p style="margin:4px 0 0;font-size:13px;color:var(--muted);">' + r.response.substring(0, 200) + '</p>';
         html += '</div>';
       }
       html += '<div style="display:flex;gap:8px;flex-wrap:wrap;">';
       if (r.status === 'pending') {
-        html += '<button class="btn btn-sm btn-success" onclick="acceptRequest(\'' + r.id + '\')">✅ Accepter</button>';
+        html += '<button class="btn btn-sm btn-success" onclick="acceptRequest(\'' + r.id + '\')">Accepter</button>';
       }
-      html += '<button class="btn btn-sm btn-outline" onclick=\'replyToRequest(' + JSON.stringify(r).replace(/'/g, "&#39;") + ')\'>💬 Répondre</button>';
+      html += '<button class="btn btn-sm btn-outline" onclick=\'replyToRequest(' + JSON.stringify(r).replace(/'/g, "&#39;") + ')\'>Répondre</button>';
       html += '</div>';
       html += '</div>';
     });
     container.innerHTML = html;
   } catch (err) {
-    document.getElementById('requestsList').innerHTML = '<p style="color:#ef4444;font-size:.9rem;">Erreur de chargement</p>';
+    document.getElementById('requestsList').innerHTML = '<p style="color:#a92c22;font-size:.9rem;">Erreur de chargement</p>';
   }
 }
 

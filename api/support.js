@@ -77,11 +77,11 @@ function briefEmailToMalty(data) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;">📋 Nouveau brief client</h1>
+    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Nouveau brief client</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Un client a rempli le formulaire brief pour une Landing Page.</p>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">🏢 IDENTITÉ</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> IDENTITÉ</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;">Commerce</td><td style="padding:6px 0;font-weight:600;">${data.businessName || '—'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Gérant</td><td style="padding:6px 0;">${data.ownerName || '—'}</td></tr>
@@ -92,7 +92,7 @@ function briefEmailToMalty(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">📍 CONTACT</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> CONTACT</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;">Téléphone</td><td style="padding:6px 0;"><a href="tel:${data.phone}" style="color:#0066ff;text-decoration:none;">${data.phone || '—'}</a></td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Email</td><td style="padding:6px 0;"><a href="mailto:${data.email}" style="color:#0066ff;text-decoration:none;">${data.email || '—'}</a></td></tr>
@@ -102,7 +102,7 @@ function briefEmailToMalty(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">🛠️ SERVICES</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> SERVICES</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;vertical-align:top;">Prestations</td><td style="padding:6px 0;line-height:1.6;">${(data.services || '—').replace(/\n/g, '<br>')}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Durée moyenne</td><td style="padding:6px 0;">${data.duration || '—'}</td></tr>
@@ -111,7 +111,7 @@ function briefEmailToMalty(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">📅 RÉSERVATION</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> RÉSERVATION</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;vertical-align:top;">Horaires</td><td style="padding:6px 0;line-height:1.6;">${(data.hours || '—').replace(/\n/g, '<br>')}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Méthode</td><td style="padding:6px 0;">${data.reservationMethod || '—'}</td></tr>
@@ -120,7 +120,7 @@ function briefEmailToMalty(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">📸 IMAGES</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> IMAGES</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;">Réalisations</td><td style="padding:6px 0;">${data.filesRealisations && data.filesRealisations.length ? data.filesRealisations.length + ' fichier(s)' : '—'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Local</td><td style="padding:6px 0;">${data.filesLocal && data.filesLocal.length ? data.filesLocal.join(', ') : '—'}</td></tr>
@@ -130,12 +130,12 @@ function briefEmailToMalty(data) {
     </div>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">🌐 ONLINE</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> ONLINE</h2>
       <table style="width:100%;border-collapse:collapse;">
-        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;">Instagram</td><td style="padding:6px 0;">${data.has_instagram ? '✅' : '❌'}</td></tr>
-        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Facebook</td><td style="padding:6px 0;">${data.has_facebook ? '✅' : '❌'}</td></tr>
-        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Site existant</td><td style="padding:6px 0;">${data.has_website ? '✅' : '❌'}</td></tr>
-        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Google My Business</td><td style="padding:6px 0;">${data.has_gmb ? '✅' : '❌'}</td></tr>
+        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:140px;">Instagram</td><td style="padding:6px 0;">${data.has_instagram ? '✓' : '✕'}</td></tr>
+        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Facebook</td><td style="padding:6px 0;">${data.has_facebook ? '✓' : '✕'}</td></tr>
+        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Site existant</td><td style="padding:6px 0;">${data.has_website ? '✓' : '✕'}</td></tr>
+        <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Google My Business</td><td style="padding:6px 0;">${data.has_gmb ? '✓' : '✕'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Liens</td><td style="padding:6px 0;">${data.existingLinks || '—'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Couleurs</td><td style="padding:6px 0;">${data.colors || '—'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;vertical-align:top;">Remarques</td><td style="padding:6px 0;">${data.remarks || '—'}</td></tr>
@@ -155,11 +155,11 @@ function briefConfirmationToClient(data) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;">✅ Brief envoyé !</h1>
+    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="none" stroke="#0036b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-6.5"/></svg> Brief envoyé !</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Bonjour ${data.ownerName || data.businessName || 'Client'}, j'ai bien reçu votre brief pour la landing page.</p>
 
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;">📋 Récapitulatif</h2>
+      <h2 style="font-size:14px;color:#0066ff;margin-bottom:16px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Récapitulatif</h2>
       <table style="width:100%;border-collapse:collapse;">
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;width:120px;">Commerce</td><td style="padding:6px 0;font-weight:600;">${data.businessName || '—'}</td></tr>
         <tr><td style="padding:6px 0;color:#6a8cba;font-size:13px;">Activité</td><td style="padding:6px 0;">${data.activity || '—'}</td></tr>
@@ -168,11 +168,11 @@ function briefConfirmationToClient(data) {
     </div>
 
     <div style="background:#0d1a2e;border-left:4px solid #0066ff;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-      <p style="margin:0;font-size:14px;">📅 <strong>Délai de livraison :</strong> 3 à 5 jours ouvrés</p>
+      <p style="margin:0;font-size:14px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Délai de livraison :</strong> 3 à 5 jours ouvrés</p>
     </div>
 
-    <div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px;">
-      <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Étape suivante — Paiement</strong></p>
+    <div style="background:#111f35;border:1px solid #0066ff;border-radius:12px;padding:20px;margin-bottom:24px;">
+      <p style="margin:0 0 8px;font-size:14px;color:#5b9dff;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Étape suivante — Paiement</strong></p>
       <p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">
         Un lien de paiement sécurisé <strong style="color:#ffffff;">Stripe</strong> ou <strong style="color:#ffffff;">PayPal</strong> vous est envoyé. Facture fournie.
       </p>
@@ -187,21 +187,21 @@ function notifyBriefTelegram(data) {
   const services = data.services ? data.services.substring(0, 300) : '—';
   const hours = data.hours ? data.hours.substring(0, 150) : '—';
   return sendTelegram(
-    `📋 NOUVEAU BRIEF CLIENT\n\n` +
-    `🏢 Commerce: ${data.businessName || '—'}\n` +
-    `👤 Gérant: ${data.ownerName || '—'}\n` +
-    `📞 Tel: ${data.phone || '—'}\n` +
-    `📧 Email: ${data.email || '—'}\n` +
-    `📍 Adresse: ${data.address || '—'}\n\n` +
-    `🚗 Activité: ${data.activity || '—'}\n` +
-    `💡 Différenciation: ${(data.differentiators || '—').substring(0, 150)}\n\n` +
-    `🛠️ Services:\n${services}\n\n` +
-    `📅 Horaires:\n${hours}\n\n` +
-    `📸 Photos: ${data.filesRealisations ? data.filesRealisations.length + ' fichier(s)' : '—'}\n` +
-    `🏪 Local: ${data.filesLocal && data.filesLocal.length ? data.filesLocal.join(', ') : '—'}\n` +
-    `🎨 Logo: ${data.filesLogo && data.filesLogo.length ? data.filesLogo.join(', ') : '—'}\n\n` +
-    `🌐 IG: ${data.has_instagram ? '✅' : '❌'} | FB: ${data.has_facebook ? '✅' : '❌'} | Site: ${data.has_website ? '✅' : '❌'}\n\n` +
-    `⚡ Action: Créer la landing page`
+    `NOUVEAU BRIEF CLIENT\n\n` +
+    `Commerce: ${data.businessName || '—'}\n` +
+    `Gérant: ${data.ownerName || '—'}\n` +
+    `Tel: ${data.phone || '—'}\n` +
+    `Email: ${data.email || '—'}\n` +
+    `Adresse: ${data.address || '—'}\n\n` +
+    `Activité: ${data.activity || '—'}\n` +
+    `Différenciation: ${(data.differentiators || '—').substring(0, 150)}\n\n` +
+    `Services:\n${services}\n\n` +
+    `Horaires:\n${hours}\n\n` +
+    `Photos: ${data.filesRealisations ? data.filesRealisations.length + ' fichier(s)' : '—'}\n` +
+    `Local: ${data.filesLocal && data.filesLocal.length ? data.filesLocal.join(', ') : '—'}\n` +
+    `Logo: ${data.filesLogo && data.filesLogo.length ? data.filesLogo.join(', ') : '—'}\n\n` +
+    `IG: ${data.has_instagram ? '✓' : '✕'} | FB: ${data.has_facebook ? '✓' : '✕'} | Site: ${data.has_website ? '✓' : '✕'}\n\n` +
+    `Action: Créer la landing page`
   );
 }
 
@@ -209,12 +209,12 @@ function notifyBriefTelegram(data) {
 
 function supportEmailToMalty(nom, email, type, site, message) {
   const typeEmoji = {
-    'Bug / Problème technique': '🐛',
-    'Modification de contenu': '✏️',
-    'Demande de devis': '📦',
-    'Facturation / Abonnement': '💳',
-    'Déploiement / Mise en ligne': '🚀',
-    'Autre': '💡'
+    'Bug / Problème technique': '✕',
+    'Modification de contenu': '★',
+    'Demande de devis': '☆',
+    'Facturation / Abonnement': '€',
+    'Déploiement / Mise en ligne': '✦',
+    'Autre': '•'
   };
 
   return `
@@ -222,7 +222,7 @@ function supportEmailToMalty(nom, email, type, site, message) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;">${typeEmoji[type] || '📩'} Nouvelle demande support</h1>
+    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;">${typeEmoji[type] || '★'} Nouvelle demande support</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Un client vous a contacté depuis la page support.</p>
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -246,7 +246,7 @@ function supportConfirmationToClient(nom, type, message) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;">✅ Message envoyé</h1>
+    <h1 style="color:#00cc66;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="none" stroke="#0036b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.5l3 3 6-6.5"/></svg> Message envoyé</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Bonjour ${nom}, j'ai bien reçu votre message.</p>
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -255,7 +255,7 @@ function supportConfirmationToClient(nom, type, message) {
       </table>
     </div>
     <div style="background:#0d1a2e;border-left:4px solid #0066ff;padding:16px;border-radius:0 8px 8px 0;margin-bottom:24px;">
-      <p style="margin:0;font-size:14px;">📅 <strong>Délai de réponse :</strong> Sous 24 heures</p>
+      <p style="margin:0;font-size:14px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Délai de réponse :</strong> Sous 24 heures</p>
     </div>
     <p style="color:#6a8cba;font-size:13px;text-align:center;">— MALTY</p>
   </div>`;
@@ -263,23 +263,23 @@ function supportConfirmationToClient(nom, type, message) {
 
 function notifySupportTelegram(data, requestId) {
   const typeEmoji = {
-    'Bug / Problème technique': '🐛',
-    'Modification de contenu': '✏️',
-    'Demande de devis': '📦',
-    'Facturation / Abonnement': '💳',
-    'Déploiement / Mise en ligne': '🚀',
-    'Autre': '💡'
+    'Bug / Problème technique': '✕',
+    'Modification de contenu': '★',
+    'Demande de devis': '☆',
+    'Facturation / Abonnement': '€',
+    'Déploiement / Mise en ligne': '✦',
+    'Autre': '•'
   };
   const { acceptButton } = require('./telegram');
   return sendTelegram(
-    `${typeEmoji[data.type] || '📩'} DEMANDE SUPPORT\n\n` +
-    `👤 Nom: ${data.nom}\n` +
-    `📧 Email: ${data.email}\n` +
-    `📂 Type: ${data.type}\n` +
-    `🌐 Site: ${data.site || 'Non précisé'}\n` +
-    `💬 Message:\n${data.message.substring(0, 400)}\n\n` +
-    `📅 Date: ${data.date}\n` +
-    `⚡ Action requise`,
+    `${typeEmoji[data.type] || '★'} DEMANDE SUPPORT\n\n` +
+    `Nom: ${data.nom}\n` +
+    `Email: ${data.email}\n` +
+    `Type: ${data.type}\n` +
+    `Site: ${data.site || 'Non précisé'}\n` +
+    `Message:\n${data.message.substring(0, 400)}\n\n` +
+    `Date: ${data.date}\n` +
+    `Action requise`,
     requestId ? acceptButton(requestId) : undefined
   );
 }
@@ -329,7 +329,7 @@ module.exports = async function handler(req, res) {
       try {
         await sendEmail(
           data.email,
-          `✅ [MALTY] Votre brief a bien été envoyé`,
+          `✓ [MALTY] Votre brief a bien été envoyé`,
           briefConfirmationToClient(data)
         );
       } catch (e) {
@@ -364,7 +364,7 @@ module.exports = async function handler(req, res) {
       try {
         await sendEmail(
           data.email,
-          `✅ [MALTY] Votre message a bien été envoyé`,
+          `✓ [MALTY] Votre message a bien été envoyé`,
           supportConfirmationToClient(data.nom, data.type, data.message)
         );
       } catch (e) {

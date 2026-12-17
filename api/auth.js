@@ -70,7 +70,7 @@ async function sendVerifyEmail(to, code) {
   const html = `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#0066ff,#0044cc);padding:40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:12px;">📧</div>
+      <div style="font-size:48px;margin-bottom:12px;">★</div>
       <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Vérifiez votre email</h1>
       <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Code de confirmation MALTY</p>
     </div>
@@ -151,7 +151,7 @@ module.exports = async function handler(req, res) {
 
     var emailResult = await sendVerifyEmail(em, code);
 
-    notify('🆕 NOUVELLE INSCRIPTION EN ATTENTE\n\nNom: ' + nom + '\nEmail: ' + em + '\nTel: ' + (phone || 'N/A') + '\nDate: ' + now + '\nIP: ' + ip);
+    notify('NOUVELLE INSCRIPTION EN ATTENTE\n\nNom: ' + nom + '\nEmail: ' + em + '\nTel: ' + (phone || 'N/A') + '\nDate: ' + now + '\nIP: ' + ip);
 
     return res.status(200).json({ ok: true, step: 'verify', email: em, message: 'Code envoyé par email' });
   }
@@ -180,7 +180,7 @@ module.exports = async function handler(req, res) {
     var list = Array.isArray(listRaw) ? listRaw : [];
     if (list.indexOf(em) === -1) { list.push(em); await rSet('user:emails', list); }
 
-    notify('✅ COMPTE VALIDÉ\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now);
+    notify('✓ COMPTE VALIDÉ\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now);
 
     return res.status(200).json({ ok: true, token: tk, user: { nom: u.nom, email: u.email, phone: u.phone } });
   }
@@ -218,7 +218,7 @@ module.exports = async function handler(req, res) {
     u.token = tk;
     await rSet('user:' + em, u);
 
-    notify('🔓 CONNEXION\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
+    notify('CONNEXION\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
 
     return res.status(200).json({ ok: true, token: tk, user: { nom: u.nom, email: u.email, phone: u.phone, plan: u.plan } });
   }
@@ -294,7 +294,7 @@ module.exports = async function handler(req, res) {
     if (b.newPassword.length < 6) return res.status(400).json({ error: 'Minimum 6 caracteres' });
     u.password = hash(b.newPassword);
     await rSet('user:' + em, u);
-    notify('🔒 MOT DE PASSE CHANGÉ\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now);
+    notify('MOT DE PASSE CHANGÉ\n\nNom: ' + u.nom + '\nEmail: ' + em + '\nDate: ' + now);
     return res.status(200).json({ ok: true });
   }
 
@@ -314,7 +314,7 @@ module.exports = async function handler(req, res) {
     var html = `
     <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
       <div style="background:linear-gradient(135deg,#0066ff,#0044cc);padding:40px;text-align:center;">
-        <div style="font-size:48px;margin-bottom:12px;">🔑</div>
+        <div style="font-size:48px;margin-bottom:12px;">★</div>
         <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Réinitialisation</h1>
         <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Code de réinitialisation MALTY</p>
       </div>
@@ -338,7 +338,7 @@ module.exports = async function handler(req, res) {
         subject: '[MALTY] Code de réinitialisation — ' + code,
         html: html
       });
-      notify('🔑 RÉINITIALISATION MOT DE PASSE\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
+      notify('RÉINITIALISATION MOT DE PASSE\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
     } catch (err) {
       console.error('Reset email error:', err.message);
     }
@@ -368,7 +368,7 @@ module.exports = async function handler(req, res) {
     u.password = hash(b.newPassword);
     await rSet('user:' + em, u);
     await rDel('reset:' + em);
-    notify('✅ MOT DE PASSE RÉINITIALISÉ\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
+    notify('✓ MOT DE PASSE RÉINITIALISÉ\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
     return res.status(200).json({ ok: true, message: 'Mot de passe réinitialisé. Vous pouvez vous connecter.' });
   }
 

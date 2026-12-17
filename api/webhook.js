@@ -45,7 +45,7 @@ function welcomeEmailHtml(name, plan) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#0066ff,#0044cc);padding:40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:12px;">🚀</div>
+      <div style="font-size:48px;margin-bottom:12px;">★</div>
       <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Bienvenue chez MALTY !</h1>
       <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Votre abonnement est maintenant actif</p>
     </div>
@@ -67,7 +67,7 @@ function welcomeEmailHtml(name, plan) {
       </div>
 
       <div style="background:#0d1a2e;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
-        <p style="margin:0 0 12px;font-size:14px;color:#0066ff;font-weight:600;">🚀 Ce qui est inclus :</p>
+        <p style="margin:0 0 12px;font-size:14px;color:#0066ff;font-weight:600;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Ce qui est inclus :</p>
         <ul style="margin:0;padding-left:20px;">
           ${features}
         </ul>
@@ -89,7 +89,7 @@ function paymentConfirmationHtml(name, plan, amount) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#22c55e,#16a34a);padding:40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:12px;">💳</div>
+      <div style="font-size:48px;margin-bottom:12px;">★</div>
       <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Paiement confirmé</h1>
       <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Votre paiement a bien été reçu</p>
     </div>
@@ -119,7 +119,7 @@ function paymentFailedHtml(name) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#ef4444,#dc2626);padding:40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:12px;">⚠️</div>
+      <div style="font-size:48px;margin-bottom:12px;">✕</div>
       <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Paiement échoué</h1>
       <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Une action est requise</p>
     </div>
@@ -127,7 +127,7 @@ function paymentFailedHtml(name) {
       <p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">${name}</strong>,</p>
       <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Nous n'avons pas pu renouveler votre abonnement. Veuillez mettre à jour votre moyen de paiement.</p>
       <div style="background:#2a0f0f;border:1px solid #7f1d1d;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
-        <p style="margin:0;font-size:15px;color:#fca5a5;">⚠️ Votre abonnement pourrait être suspendu</p>
+        <p style="margin:0;font-size:15px;color:#fca5a5;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="none" stroke="#a92c22" stroke-width="2" stroke-linecap="round"><path d="M3.5 3.5l7 7M10.5 3.5l-7 7"/></svg> Votre abonnement pourrait être suspendu</p>
       </div>
       <div style="text-align:center;margin:32px 0;">
         <a href="https://maltyprod.com/espace-client.html" style="display:inline-block;background:#0066ff;color:#fff;text-decoration:none;padding:14px 32px;border-radius:8px;font-weight:600;font-size:15px;">Mettre à jour mon paiement →</a>
@@ -162,7 +162,7 @@ module.exports = async (req, res) => {
   switch (event.type) {
     case 'checkout.session.completed': {
       const session = event.data.object;
-      console.log('✅ Subscription created:', session.id);
+      console.log('✓ Subscription created:', session.id);
       
       const name = session.metadata?.firstName || session.customer_details?.name || 'Client';
       const email = session.customer_email || session.customer_details?.email;
@@ -171,7 +171,7 @@ module.exports = async (req, res) => {
       const now = new Date().toLocaleDateString('fr-FR', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
       
       if (email) {
-        await sendEmail('maltyz@outlook.fr', '✅ [Copie] Bienvenue ' + name + ' — ' + plan, welcomeEmailHtml(name, plan));
+        await sendEmail('maltyz@outlook.fr', '✓ [Copie] Bienvenue ' + name + ' — ' + plan, welcomeEmailHtml(name, plan));
       }
       await notifyNewSubscription({
         name,
@@ -187,7 +187,7 @@ module.exports = async (req, res) => {
     
     case 'invoice.paid': {
       const invoice = event.data.object;
-      console.log('💰 Payment received:', invoice.id);
+      console.log('Payment received:', invoice.id);
       
       const email = invoice.customer_email;
       const name = invoice.customer_name || 'Client';
@@ -197,7 +197,7 @@ module.exports = async (req, res) => {
       const now = new Date().toLocaleDateString('fr-FR', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
       
       if (email) {
-        await sendEmail('maltyz@outlook.fr', '💰 [Copie] Paiement ' + amount + '€ — ' + name, paymentConfirmationHtml(name, plan, amount));
+        await sendEmail('maltyz@outlook.fr', '[Copie] Paiement ' + amount + '€ — ' + name, paymentConfirmationHtml(name, plan, amount));
       }
       await notifyPayment({
         name,
@@ -213,7 +213,7 @@ module.exports = async (req, res) => {
     
     case 'invoice.payment_failed': {
       const failedInvoice = event.data.object;
-      console.log('❌ Payment failed:', failedInvoice.id);
+      console.log('✕ Payment failed:', failedInvoice.id);
       
       const email = failedInvoice.customer_email;
       const name = failedInvoice.customer_name || 'Client';
@@ -232,13 +232,13 @@ module.exports = async (req, res) => {
     
     case 'customer.subscription.deleted': {
       const subscription = event.data.object;
-      console.log('🗑️ Subscription cancelled:', subscription.id);
+      console.log('Subscription cancelled:', subscription.id);
       break;
     }
     
     case 'customer.subscription.updated': {
       const updatedSub = event.data.object;
-      console.log('🔄 Subscription updated:', updatedSub.id);
+      console.log('Subscription updated:', updatedSub.id);
       break;
     }
     

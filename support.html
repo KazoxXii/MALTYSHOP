@@ -16,27 +16,29 @@
   <link rel="canonical" href="https://www.maltyprod.com/support.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #06070a;
-      --surface: #0e1016;
-      --surface-2: #14161e;
-      --surface2: #14161e;
-      --fg: #e8eaf0;
-      --muted: #8b93a3;
-      --border: #1e2230;
-      --accent: #2563eb;
-      --accent2: #1d4ed8;
-      --accent-light: #7ea2ff;
-      --accent-10: rgba(37, 99, 235, 0.1);
-      --accent-20: rgba(37, 99, 235, 0.2);
-      --accent-50: rgba(37, 99, 235, 0.5);
-      --success: #16a34a;
-      --radius: 16px;
-      --radius-sm: 10px;
+      --bg: #fbf8f2;
+      --surface: #ffffff;
+      --surface-2: #f2ece1;
+      --surface2: #f2ece1;
+      --fg: #141310;
+      --ink: #141310;
+      --muted: #6e675a;
+      --border: #e6e0d3;
+      --accent: #0036b4;
+      --accent2: #00247a;
+      --accent-light: #00a6e8;
+      --accent-10: rgba(0, 54, 180, 0.08);
+      --accent-20: rgba(0, 54, 180, 0.16);
+      --accent-50: rgba(0, 54, 180, 0.42);
+      --success: #1c7a4b;
+      --radius: 3px;
+      --radius-sm: 3px;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       --font: 'Inter', -apple-system, sans-serif;
+      --display: 'Sora', 'Inter', system-ui, sans-serif;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { -webkit-font-smoothing: antialiased; }
@@ -66,10 +68,10 @@
     @keyframes slideDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
 
     .logo { display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
-    .logo img { height: 40px; width: auto; filter: drop-shadow(0 4px 12px var(--accent-20)); }
+    .logo img { height: 40px; width: auto; }
 
     .header-info { flex: 1; min-width: 0; }
-    .header-info h1 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; }
+    .header-info h1 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.01em; }
     .header-status { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--success); margin-top: 2px; font-weight: 500; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); box-shadow: 0 0 12px var(--success); animation: pulse 2s ease-in-out infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.85); } }
@@ -83,7 +85,7 @@
       align-items: center;
       gap: 6px;
       padding: 8px 14px;
-      border-radius: 100px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       transition: all 0.25s var(--ease);
       flex-shrink: 0;
@@ -105,7 +107,7 @@
       background-size: 48px 48px;
       mask-image: linear-gradient(180deg, black 0%, transparent 40%);
       -webkit-mask-image: linear-gradient(180deg, black 0%, transparent 40%);
-      opacity: 0.25;
+      opacity: 0.16;
       pointer-events: none;
     }
 
@@ -131,7 +133,7 @@
       padding: 8px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 100px;
+      border-radius: var(--radius);
       margin: 12px 0 16px;
       animation: fadeUp 0.4s var(--ease) both;
     }
@@ -178,7 +180,7 @@
 
     .msg-bubble {
       padding: 14px 18px;
-      border-radius: 18px;
+      border-radius: 4px;
       font-size: 0.9rem;
       line-height: 1.55;
       position: relative;
@@ -186,13 +188,10 @@
     .msg-row-bot .msg-bubble {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-bottom-left-radius: 4px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .msg-row-user .msg-bubble {
       background: var(--accent);
       color: #fff;
-      border-bottom-right-radius: 4px;
     }
     .msg-row-system .msg-bubble {
       background: var(--accent-10);
@@ -200,7 +199,7 @@
       text-align: center;
       font-size: 0.78rem;
       color: var(--muted);
-      border-radius: 100px;
+      border-radius: var(--radius);
       padding: 10px 20px;
     }
 
@@ -218,7 +217,7 @@
       padding: 10px 16px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 100px;
+      border-radius: var(--radius);
       color: var(--fg);
       font-size: 0.8rem;
       font-weight: 500;
@@ -237,8 +236,8 @@
     .quick-reply:hover {
       border-color: var(--accent);
       background: var(--accent-10);
+      color: var(--accent);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--accent-10);
     }
     .quick-reply:active { transform: translateY(0); }
 
@@ -249,8 +248,7 @@
       padding: 16px 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      border-bottom-left-radius: 4px;
+      border-radius: 4px;
     }
     .typing span {
       width: 7px;
@@ -278,13 +276,13 @@
       align-items: flex-end;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 6px;
       padding: 6px 6px 6px 16px;
       transition: border-color 0.25s, box-shadow 0.25s;
     }
     .input-wrap:focus-within {
-      border-color: var(--accent-50);
-      box-shadow: 0 0 0 4px var(--accent-10), 0 8px 32px var(--accent-10);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-10);
     }
 
     .chat-input-bar textarea {
@@ -343,7 +341,6 @@
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
       animation: cardIn 0.45s var(--ease) both;
     }
     @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -357,7 +354,7 @@
       padding: 12px 14px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius);
       color: var(--fg);
       font-family: var(--font);
       font-size: 0.85rem;
@@ -380,7 +377,7 @@
     .form-actions { display: flex; gap: 12px; margin-top: 20px; }
     .btn {
       padding: 12px 20px;
-      border-radius: 10px;
+      border-radius: var(--radius);
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
@@ -400,6 +397,7 @@
       .chat-container { padding: 16px; }
     }
   </style>
+  <link rel="stylesheet" href="assets/malty-anim.css">
 </head>
 <body>
 
@@ -412,7 +410,7 @@
         <h1>MALTY Support</h1>
         <div class="header-status"><span class="status-dot"></span> En ligne — Réponse sous 24h</div>
       </div>
-      <a href="index.html" class="header-back">✕ Fermer</a>
+      <a href="index.html" class="header-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg> Fermer</a>
     </header>
 
     <div class="chat-wrap">
@@ -431,7 +429,7 @@
 
   <div class="form-overlay" id="formOverlay">
     <div class="form-card">
-      <h3>📋 Informations</h3>
+      <h3>Informations</h3>
       <p class="sub">Complétez pour que je puisse vous répondre plus rapidement.</p>
       <form id="contactForm">
         <div class="form-group"><label>Nom</label><input type="text" name="nom" placeholder="Votre nom..." required></div>
@@ -439,12 +437,12 @@
         <div class="form-group"><label>Type de demande</label>
           <select name="type" required>
             <option value="" disabled selected>Sélectionner...</option>
-            <option value="Bug / Problème technique">🐛 Bug / Problème technique</option>
-            <option value="Modification de contenu">✏️ Modification de contenu</option>
-            <option value="Demande de devis">📦 Demande de devis</option>
-            <option value="Facturation / Abonnement">💳 Facturation / Abonnement</option>
-            <option value="Déploiement / Mise en ligne">🚀 Déploiement / Mise en ligne</option>
-            <option value="Autre">💡 Autre</option>
+            <option value="Bug / Problème technique">Bug / Problème technique</option>
+            <option value="Modification de contenu">Modification de contenu</option>
+            <option value="Demande de devis">Demande de devis</option>
+            <option value="Facturation / Abonnement">Facturation / Abonnement</option>
+            <option value="Déploiement / Mise en ligne">Déploiement / Mise en ligne</option>
+            <option value="Autre">Autre</option>
           </select>
         </div>
         <div class="form-group"><label>Site concerné</label><input type="text" name="site" placeholder="https://votre-site.com (optionnel)"></div>
@@ -546,43 +544,43 @@
 
     function startChat() {
       setTimeout(function() {
-        addMsg('Bienvenue ! 👋 Je suis Malty, votre développeur web.', 'bot');
+        addMsg('Bienvenue ! Je suis Malty, votre développeur web.', 'bot');
       }, 600);
       setTimeout(function() {
         addMsg('Comment puis-je vous aider aujourd\'hui ?', 'bot', [
-          '🐛 Bug / Problème technique',
-          '✏️ Modification de contenu',
-          '📦 Demande de devis',
-          '💳 Facturation / Abonnement',
-          '🚀 Déploiement / Mise en ligne',
-          '💡 Autre demande'
+          'Bug / Problème technique',
+          'Modification de contenu',
+          'Demande de devis',
+          'Facturation / Abonnement',
+          'Déploiement / Mise en ligne',
+          'Autre demande'
         ]);
       }, 1400);
     }
 
     function handleQuickReply(text) {
-      if (text === '✅ Non, merci !') {
+      if (text === 'Non, merci !') {
         addMsg(text, 'user');
         showTyping();
         setTimeout(function() {
           removeTyping();
-          addMsg('Merci ! N\'hésitez pas à revenir si besoin. Bonne continuation ! 🚀', 'bot');
+          addMsg('Merci ! N\'hésitez pas à revenir si besoin. Bonne continuation !', 'bot');
         }, 900);
         return;
       }
-      if (text === '❓ Oui, j\'ai une autre question') {
+      if (text === 'Oui, j\'ai une autre question') {
         addMsg(text, 'user');
         conversationStep = 0;
         showTyping();
         setTimeout(function() {
           removeTyping();
           addMsg('Bien sûr ! Comment puis-je vous aider ?', 'bot', [
-            '🐛 Bug / Problème technique',
-            '✏️ Modification de contenu',
-            '📦 Demande de devis',
-            '💳 Facturation / Abonnement',
-            '🚀 Déploiement / Mise en ligne',
-            '💡 Autre demande'
+            'Bug / Problème technique',
+            'Modification de contenu',
+            'Demande de devis',
+            'Facturation / Abonnement',
+            'Déploiement / Mise en ligne',
+            'Autre demande'
           ]);
         }, 900);
         return;
@@ -591,19 +589,19 @@
       addMsg(text, 'user');
 
       var typeMap = {
-        '🐛 Bug / Problème technique': 'Bug / Problème technique',
-        '✏️ Modification de contenu': 'Modification de contenu',
-        '📦 Demande de devis': 'Demande de devis',
-        '💳 Facturation / Abonnement': 'Facturation / Abonnement',
-        '🚀 Déploiement / Mise en ligne': 'Déploiement / Mise en ligne',
-        '💡 Autre demande': 'Autre'
+        'Bug / Problème technique': 'Bug / Problème technique',
+        'Modification de contenu': 'Modification de contenu',
+        'Demande de devis': 'Demande de devis',
+        'Facturation / Abonnement': 'Facturation / Abonnement',
+        'Déploiement / Mise en ligne': 'Déploiement / Mise en ligne',
+        'Autre demande': 'Autre'
       };
       chatData.type = typeMap[text] || text;
 
       showTyping();
       setTimeout(function() {
         removeTyping();
-        addMsg('Parfait, je note ! 📝 Pouvez-vous me décrire votre demande en détail ?', 'bot');
+        addMsg('Parfait, je note ! Pouvez-vous me décrire votre demande en détail ?', 'bot');
         conversationStep = 1;
       }, 1000);
     }
@@ -623,7 +621,7 @@
         showTyping();
         setTimeout(function() {
           removeTyping();
-          addMsg('Merci ! Pour que je puisse vous répondre rapidement, j\'ai besoin de vos coordonnées. 📧', 'bot');
+          addMsg('Merci ! Pour que je puisse vous répondre rapidement, j\'ai besoin de vos coordonnées.', 'bot');
           setTimeout(function() {
             document.getElementById('formOverlay').classList.add('active');
           }, 800);
@@ -632,13 +630,13 @@
         showTyping();
         setTimeout(function() {
           removeTyping();
-          addMsg('Merci pour votre message ! Pour mieux vous aider, utilisez les boutons ci-dessous 👇', 'bot', [
-            '🐛 Bug / Problème technique',
-            '✏️ Modification de contenu',
-            '📦 Demande de devis',
-            '💳 Facturation / Abonnement',
-            '🚀 Déploiement / Mise en ligne',
-            '💡 Autre demande'
+          addMsg('Merci pour votre message ! Pour mieux vous aider, utilisez les boutons ci-dessous', 'bot', [
+            'Bug / Problème technique',
+            'Modification de contenu',
+            'Demande de devis',
+            'Facturation / Abonnement',
+            'Déploiement / Mise en ligne',
+            'Autre demande'
           ]);
         }, 1000);
       }
@@ -669,7 +667,7 @@
       chatData.site = fd.get('site');
 
       closeForm();
-      addSystemMsg('📤 Envoi en cours...');
+      addSystemMsg('Envoi en cours...');
 
       fetch('/api/support', {
         method: 'POST',
@@ -682,20 +680,20 @@
         showTyping();
         setTimeout(function() {
           removeTyping();
-          addMsg('Message envoyé avec succès ! ✅', 'bot');
+          addMsg('Message envoyé avec succès !', 'bot');
           setTimeout(function() {
-            addMsg('MALTY vous répondra dans les moins de 24h. 🕐', 'bot');
+            addMsg('MALTY vous répondra dans les moins de 24h.', 'bot');
           }, 800);
           setTimeout(function() {
-            addMsg('Vous recevrez également un email de confirmation. Vérifiez votre boîte de réception (et les spams). 📧', 'bot');
+            addMsg('Vous recevrez également un email de confirmation. Vérifiez votre boîte de réception (et les spams).', 'bot');
           }, 1800);
           setTimeout(function() {
-            addSystemMsg('💬 En attendant, vous pouvez aussi nous contacter par email : maltyz@outlook.fr');
+            addSystemMsg('En attendant, vous pouvez aussi nous contacter par email : maltyz@outlook.fr');
           }, 2800);
           setTimeout(function() {
-            addMsg('Avez-vous autre chose ? 😊', 'bot', [
-              '✅ Non, merci !',
-              '❓ Oui, j\'ai une autre question'
+            addMsg('Avez-vous autre chose ?', 'bot', [
+              'Non, merci !',
+              'Oui, j\'ai une autre question'
             ]);
           }, 3800);
         }, 1200);

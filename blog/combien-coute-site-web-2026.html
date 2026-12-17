@@ -20,95 +20,243 @@
 <meta name="twitter:title" content="Combien coûte un site web en 2026 ? Guide complet des prix | MALTY">
 <meta name="twitter:description" content="Combien coûte un site web en 2026 ? Guide complet des prix : site vitrine, e-commerce, landing page. De 99€ à 5000€. Comparatif détaillé.">
 <meta name="twitter:image" content="https://www.maltyprod.com/assets/google-ads-square.png">
+<meta name="theme-color" content="#0036b4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/malty.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Combien coûte un site web en 2026 ? Guide complet des prix | MALTY","description":"Combien coûte un site web en 2026 ? Guide complet des prix : site vitrine, e-commerce, landing page. De 99€ à 5000€. Comparatif détaillé.","url":"https://www.maltyprod.com/blog/combien-coute-site-web-2026.html","mainEntityOfPage":"https://www.maltyprod.com/blog/combien-coute-site-web-2026.html","datePublished":"2026-01-15","dateModified":"2026-01-15","author":{"@type":"Person","name":"MALTY"},"publisher":{"@type":"Organization","name":"MALTY","url":"https://www.maltyprod.com"},"image":"https://www.maltyprod.com/assets/google-ads-square.png"}</script>
+<link rel="stylesheet" href="../assets/malty-anim.css">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0a0f1a; color: #b0c4de; font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.8; }
-.header { background: linear-gradient(135deg, #0a0f1a, #0d1a2e); padding: 100px 20px 60px; text-align: center; }
-.header h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: white; margin-bottom: 16px; }
-.header p { color: #8ab4f8; font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
-.container { max-width: 800px; margin: 0 auto; padding: 60px 20px; }
-h2 { font-size: 1.8rem; font-weight: 700; color: white; margin: 40px 0 20px; }
-h3 { font-size: 1.3rem; font-weight: 600; color: #4a90e2; margin: 30px 0 15px; }
-p { margin-bottom: 16px; }
-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
-th, td { padding: 14px; text-align: left; border-bottom: 1px solid #1a2a4a; }
-th { background: #0d1a2e; color: #4a90e2; font-weight: 600; }
-.highlight { background: #0d1a2e; padding: 24px; border-radius: 12px; border-left: 4px solid #1a5ab8; margin: 24px 0; }
-.cta-box { background: linear-gradient(135deg, #1a5ab8, #0d47a1); padding: 40px; border-radius: 16px; text-align: center; margin: 40px 0; }
-.cta-box h3 { color: white; margin-bottom: 16px; }
-.cta-box a { display: inline-block; background: white; color: #0d47a1; padding: 14px 32px; border-radius: 50px; text-decoration: none; font-weight: 700; margin-top: 16px; }
-.back { display: inline-block; color: #4a90e2; text-decoration: none; margin-bottom: 40px; }
-.back:hover { text-decoration: underline; }
+  /* ---------- En-tête d'article ---------- */
+  .article-hero { text-align: center; padding-bottom: 64px; }
+  .article-hero .hero-badge { border-bottom: none; padding-bottom: 0; }
+  .article-hero h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); max-width: 18ch; margin-left: auto; margin-right: auto; }
+  .article-hero p { margin-left: auto; margin-right: auto; max-width: 60ch; }
+
+  /* ---------- Corps de l'article ---------- */
+  .post { max-width: 780px; padding-top: 52px; padding-bottom: 72px; }
+  .post a { color: var(--accent); }
+  .post h2 {
+    font-family: var(--display); font-weight: 600; font-size: clamp(1.3rem, 3vw, 1.6rem);
+    letter-spacing: -.02em; color: var(--fg); margin: 46px 0 16px; line-height: 1.25;
+  }
+  .post h2:first-of-type { margin-top: 24px; }
+  .post p { margin-bottom: 16px; }
+  .post strong { font-weight: 600; color: var(--fg); }
+  .back {
+    display: inline-block; color: var(--accent); text-decoration: none;
+    font-weight: 600; font-size: .86rem; margin-bottom: 6px;
+  }
+  .back:hover { text-decoration: underline; }
+
+  /* Listes */
+  .post ul { list-style: none; margin: 0 0 22px; }
+  .post ul.points li {
+    position: relative; padding: 7px 0 7px 22px; line-height: 1.6;
+  }
+  .post ul.points li::before {
+    content: ''; position: absolute; left: 0; top: 15px;
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  }
+  .post ul.checks li { position: relative; padding: 8px 0 8px 26px; line-height: 1.6; }
+  .post ul.checks li::before { content: none; }
+  .post ul.checks li svg {
+    position: absolute; left: 0; top: 12px;
+    width: 15px; height: 15px; color: var(--accent);
+  }
+
+  /* Encadrés */
+  .highlight {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--accent); border-radius: var(--radius);
+    padding: 20px 22px; margin: 20px 0;
+  }
+  .highlight p:last-child { margin-bottom: 0; }
+  .err-title { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .err-title svg { width: 15px; height: 15px; color: var(--danger); flex-shrink: 0; }
+
+  /* Tableau */
+  .post table {
+    width: 100%; border-collapse: collapse; margin: 26px 0;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+  }
+  .post th, .post td { padding: 14px 15px; text-align: left; border-bottom: 1px solid var(--border); font-size: .9rem; }
+  .post th {
+    background: var(--accent-10); color: var(--accent); font-weight: 600;
+    font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+  }
+  .post tbody tr:last-child td { border-bottom: none; }
+  .post td:first-child { font-weight: 600; }
+  .post td:nth-child(2) { color: var(--accent); font-weight: 600; white-space: nowrap; }
+
+  /* Articles liés */
+  .rel-head { border-top: 1px solid var(--border); padding-top: 32px; margin-top: 46px; }
+  .rel-head h2 { margin-top: 0; }
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+  .rel-card {
+    display: block; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; text-decoration: none;
+    transition: border-color .25s var(--ease), transform .25s var(--ease);
+  }
+  .rel-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .rel-tag {
+    font-size: .68rem; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  }
+  .rel-title { color: var(--fg); font-weight: 600; font-size: 1rem; line-height: 1.35; }
+  .rel-more { display: inline-block; margin-top: 26px; color: var(--accent); font-weight: 600; }
+
+  /* Bloc d'appel */
+  .cta-box {
+    background: var(--brand-ink); color: var(--on-ink);
+    border-radius: var(--radius); padding: 46px 28px;
+    text-align: center; margin: 46px 0 0;
+  }
+  .cta-box h3 {
+    font-family: var(--display); font-weight: 600; color: var(--on-ink);
+    font-size: clamp(1.25rem, 3vw, 1.6rem); letter-spacing: -.02em; margin-bottom: 10px;
+  }
+  .cta-box p { color: var(--on-ink-muted); margin-bottom: 0; }
+  .cta-box a {
+    display: inline-block; background: var(--on-ink); color: var(--brand-ink);
+    padding: 15px 32px; border-radius: var(--radius); text-decoration: none;
+    font-weight: 600; font-size: .78rem; letter-spacing: .08em; margin-top: 20px;
+    transition: transform .25s var(--ease);
+  }
+  .cta-box a:hover { transform: translateY(-2px); }
+
+  @media (max-width: 640px) {
+    .post { padding-top: 36px; }
+    .post th, .post td { padding: 11px 10px; font-size: .82rem; }
+  }
 </style>
 </head>
 <body>
-<div class="header">
-<h1>Combien coûte un site web en 2026 ?</h1>
-<p>Guide complet pour comprendre les tarifs et choisir la bonne solution.</p>
-</div>
-<div class="container">
-<a href="../index.html" class="back">← Retour à l'accueil</a>
 
-<h2>Les prix en résumé</h2>
-<table>
-<tr><th>Type de site</th><th>Prix</th><th>Délai</th></tr>
-<tr><td>Landing Page</td><td>99€ - 500€</td><td>3-5 jours</td></tr>
-<tr><td>Site Vitrine</td><td>300€ - 2000€</td><td>5-15 jours</td></tr>
-<tr><td>Site E-commerce</td><td>1000€ - 5000€</td><td>15-30 jours</td></tr>
-<tr><td>Sur-mesure</td><td>2000€ - 10000€</td><td>30-90 jours</td></tr>
-</table>
+<header id="header">
+  <nav>
+    <a href="../index.html" class="logo"><img src="../img/logo-malty-mark.png" alt="MALTY — accueil"></a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#portfolio">Réalisations</a></li>
+      <li><a href="../index.html#tarifs">Tarifs</a></li>
+      <li><a href="../blog.html" aria-current="page">Blog</a></li>
+      <li><a href="../ou-acheter.html">Guide</a></li>
+      <li><a href="../maintenance.html">Maintenance</a></li>
+      <li><a href="../support.html">Support</a></li>
+      <li><a href="../login.html" class="btn btn-outline nav-cta">Mon compte</a></li>
+      <li><a href="../index.html#devis" class="btn btn-primary nav-cta">Commander</a></li>
+    </ul>
+  </nav>
+</header>
 
-<h2>Pourquoi les prix varient autant ?</h2>
-<p>Le prix d'un site web dépend de plusieurs facteurs :</p>
-<ul style="margin-left:20px;margin-bottom:20px">
-<li><strong>La complexité du design</strong> — Un template ou un design sur-mesure</li>
-<li><strong>Le nombre de pages</strong> — 1 page ou 20 pages</li>
-<li><strong>Les fonctionnalités</strong> — Formulaire, blog, boutique en ligne</li>
-<li><strong>Le prestataire</strong> — Freelance, agence, plateforme en ligne</li>
-</ul>
+<main>
+  <section class="hero article-hero">
+    <div class="container">
+      <div class="hero-badge">Article du blog</div>
+      <h1>Combien coûte un site web en 2026 ?</h1>
+      <p>Guide complet pour comprendre les tarifs et choisir la bonne solution.</p>
+    </div>
+  </section>
 
-<h2>Les erreurs à éviter</h2>
-<div class="highlight">
-<p><strong>❌ Choisir le moins cher sans vérifier</strong></p>
-<p>Un site à 50€ sur certaines plateformes peut vous coûter plus cher à long terme (manque de personnalisation, hébergement limité, pas de support).</p>
-</div>
-<div class="highlight">
-<p><strong>❌ Oublier les coûts récurrents</strong></p>
-<p>N'oubliez pas le nom de domaine (10-15€/an) et l'hébergement (50-200€/an). Avec MALTY, l'hébergement est offert la 1ère année.</p>
-</div>
+  <div class="container post">
+    <a href="../index.html" class="back">← Retour à l'accueil</a>
 
-<h2>Mon offre : à partir de 150€</h2>
-<p>Chez MALTY, je propose des <strong>packs tout compris</strong> à partir de 150€ :</p>
-<ul style="margin-left:20px;margin-bottom:20px">
-<li>✅ Design moderne et responsive</li>
-<li>✅ Optimisé pour Google (SEO)</li>
-<li>✅ Domaine + hébergement offerts 1ère année</li>
-<li>✅ Livré en 5 jours</li>
-<li>✅ Zéro abonnement mensuel</li>
-</ul>
+    <h2>Les prix en résumé</h2>
+    <table>
+      <thead>
+        <tr><th>Type de site</th><th>Prix</th><th>Délai</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Landing Page</td><td>99€ - 500€</td><td>3-5 jours</td></tr>
+        <tr><td>Site Vitrine</td><td>300€ - 2000€</td><td>5-15 jours</td></tr>
+        <tr><td>Site E-commerce</td><td>1000€ - 5000€</td><td>15-30 jours</td></tr>
+        <tr><td>Sur-mesure</td><td>2000€ - 10000€</td><td>30-90 jours</td></tr>
+      </tbody>
+    </table>
 
+    <h2>Pourquoi les prix varient autant ?</h2>
+    <p>Le prix d'un site web dépend de plusieurs facteurs :</p>
+    <ul class="points">
+      <li><strong>La complexité du design</strong> — Un template ou un design sur-mesure</li>
+      <li><strong>Le nombre de pages</strong> — 1 page ou 20 pages</li>
+      <li><strong>Les fonctionnalités</strong> — Formulaire, blog, boutique en ligne</li>
+      <li><strong>Le prestataire</strong> — Freelance, agence, plateforme en ligne</li>
+    </ul>
 
-<div class="related" style="margin:44px 0 10px;border-top:1px solid rgba(255,255,255,.1);padding-top:32px">
-<h2 style="margin-top:0">À lire aussi</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px">
-<a href="site-web-optimise-google.html" style="display:block;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;text-decoration:none;transition:.25s" onmouseover="this.style.borderColor='rgba(74,144,226,.6)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-<div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#4a90e2;font-weight:700;margin-bottom:8px">SEO</div>
-<div style="color:#fff;font-weight:700;font-size:1rem;line-height:1.35">Comment avoir un site optimisé pour Google ?</div>
-</a>
-<a href="../ou-acheter.html" style="display:block;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:20px;text-decoration:none;transition:.25s" onmouseover="this.style.borderColor='rgba(74,144,226,.6)'" onmouseout="this.style.borderColor='rgba(255,255,255,.1)'">
-<div style="font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#4a90e2;font-weight:700;margin-bottom:8px">Débuter</div>
-<div style="color:#fff;font-weight:700;font-size:1rem;line-height:1.35">Où acheter votre domaine & hébergement ?</div>
-</a>
-</div>
-<p style="margin-top:26px"><a href="../blog.html" style="color:#4a90e2;font-weight:600">← Tous les articles du blog</a></p>
-</div>
+    <h2>Les erreurs à éviter</h2>
+    <div class="highlight">
+      <p class="err-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><strong>Choisir le moins cher sans vérifier</strong></p>
+      <p>Un site à 50€ sur certaines plateformes peut vous coûter plus cher à long terme (manque de personnalisation, hébergement limité, pas de support).</p>
+    </div>
+    <div class="highlight">
+      <p class="err-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg><strong>Oublier les coûts récurrents</strong></p>
+      <p>N'oubliez pas le nom de domaine (10-15€/an) et l'hébergement (50-200€/an). Avec MALTY, l'hébergement est offert la 1ère année.</p>
+    </div>
 
-<div class="cta-box">
-<h3>Vous voulez un site web ?</h3>
-<p style="color:#b0c4de">Devis gratuit, réponse sous 24h.</p>
-<a href="../support.html">DEMANDER UN DEVIS GRATUIT</a>
-</div>
-</div>
+    <h2>Mon offre : à partir de 150€</h2>
+    <p>Chez MALTY, je propose des <strong>packs tout compris</strong> à partir de 150€ :</p>
+    <ul class="checks">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Design moderne et responsive</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Optimisé pour Google (SEO)</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Domaine + hébergement offerts 1ère année</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Livré en 5 jours</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Zéro abonnement mensuel</li>
+    </ul>
+
+    <div class="rel-head">
+      <h2>À lire aussi</h2>
+      <div class="rel-grid">
+        <a href="site-web-optimise-google.html" class="rel-card">
+          <div class="rel-tag">SEO</div>
+          <div class="rel-title">Comment avoir un site optimisé pour Google ?</div>
+        </a>
+        <a href="../ou-acheter.html" class="rel-card">
+          <div class="rel-tag">Débuter</div>
+          <div class="rel-title">Où acheter votre domaine &amp; hébergement ?</div>
+        </a>
+      </div>
+      <p><a href="../blog.html" class="rel-more">← Tous les articles du blog</a></p>
+    </div>
+
+    <div class="cta-box">
+      <h3>Vous voulez un site web ?</h3>
+      <p>Devis gratuit, réponse sous 24h.</p>
+      <a href="../support.html">DEMANDER UN DEVIS GRATUIT</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="logo" style="margin-bottom:0">
+          <img src="../img/logo-malty-mark.png" alt="MALTY">
+        </a>
+        <p>Créateur de sites web professionnels. Sites vitrine, e-commerce et landing pages à partir de 150€, sans abonnement mensuel.</p>
+      </div>
+      <div class="footer-col"><h4>Navigation</h4><ul class="footer-links"><li><a href="../index.html">Accueil</a></li><li><a href="../index.html#tarifs">Tarifs</a></li><li><a href="../ou-acheter.html">Guide</a></li><li><a href="../maintenance.html">Maintenance</a></li><li><a href="../support.html">Support</a></li></ul></div>
+      <div class="footer-col"><h4>Infos</h4><ul class="footer-links"><li><a href="../index.html#faq">FAQ</a></li><li><a href="../blog.html">Blog</a></li><li><a href="mailto:maltyz@outlook.fr">Email</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><p style="margin-bottom:8px">Freelance — Monde entier</p><a href="mailto:maltyz@outlook.fr" class="mail">maltyz@outlook.fr</a><p style="margin-top:8px">Développeur web freelance</p></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 MALTY PRODUCTIONS. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var header = document.getElementById('header');
+  var hamburger = document.getElementById('hamburger');
+  var navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', function() { hamburger.classList.toggle('open'); navLinks.classList.toggle('open'); });
+  navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { hamburger.classList.remove('open'); navLinks.classList.remove('open'); }); });
+  window.addEventListener('scroll', function() { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+</script>
+<script src="../js/tracker.js"></script>
+<script src="../assets/malty.js" defer></script>
 </body>
 </html>

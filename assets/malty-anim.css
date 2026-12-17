@@ -1,0 +1,137 @@
+/* ==========================================================================
+   MALTY — Animations d'accent
+   Chargé APRÈS les styles de page : gagne à égalité de spécificité.
+   Bleu du logo · micro-interactions · révélations au défilement.
+   ========================================================================== */
+
+@keyframes maltyRing {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 54, 180, 0.35); }
+  70%  { box-shadow: 0 0 0 15px rgba(0, 54, 180, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 54, 180, 0); }
+}
+@keyframes maltyShine {
+  from { transform: translateX(-140%); }
+  to   { transform: translateX(160%); }
+}
+@keyframes maltyFlow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+@keyframes maltyDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%      { transform: scale(1.7); opacity: 0.45; }
+}
+@keyframes maltyFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* --------------------------------------------------------------------------
+   Boutons : halo qui bat sur les CTA principaux + éclat au survol
+   -------------------------------------------------------------------------- */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: 0;
+  width: 42%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: translateX(-150%);
+  pointer-events: none;
+}
+.btn-primary:hover::after { animation: maltyShine 0.85s ease; }
+.hero-actions .btn-primary,
+.cta-actions .btn-primary { animation: maltyRing 3.2s ease-in-out infinite; z-index: 0; }
+
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px); }
+.nav-cta:hover { transform: translateY(-1px); }
+
+/* --------------------------------------------------------------------------
+   Titres : mots en dégradé bleu → cyan (logo), en mouvement lent
+   -------------------------------------------------------------------------- */
+.hero h1 em,
+.section-header h1 em,
+.section-header h2 em,
+.cta-section h2 em,
+.page-title em {
+  background: linear-gradient(90deg, var(--accent) 0%, var(--cyan-ink) 45%, var(--accent) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-style: normal;
+  animation: maltyFlow 8s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Pastille du hero : bat au rythme
+   -------------------------------------------------------------------------- */
+.hero-badge::before { animation: maltyDot 2.6s ease-in-out infinite; }
+
+/* --------------------------------------------------------------------------
+   Cartes : soulèvement + liseré bleu au survol
+   -------------------------------------------------------------------------- */
+.card,
+.feature-card,
+.step-item,
+.offer-card,
+.pricing-card,
+.compare-card,
+.article-card,
+.plan-card,
+.guide-banner,
+.example-card,
+.step-card,
+.result-card,
+.local-card,
+.portfolio-card {
+  transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.card:hover,
+.feature-card:hover,
+.step-item:hover,
+.offer-card:hover,
+.pricing-card:hover,
+.compare-card:hover,
+.article-card:hover,
+.plan-card:hover,
+.guide-banner:hover,
+.example-card:hover,
+.step-card:hover,
+.result-card:hover,
+.local-card:hover,
+.portfolio-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 18px 38px rgba(6, 46, 143, 0.14);
+}
+
+/* Pastilles numérotées : légère élévation au survol de la carte */
+.step-item:hover .step-num,
+.step-card:hover .step-num,
+.offer-card:hover .step-num {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-3px);
+}
+.step-num { transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
+
+/* --------------------------------------------------------------------------
+   Liens de navigation : glissement de la flèche
+   -------------------------------------------------------------------------- */
+.footer-links a { display: inline-block; transition: color 0.2s, transform 0.3s var(--ease); }
+.footer-links a:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn-primary,
+  .cta-actions .btn-primary,
+  .hero-badge::before,
+  .hero h1 em,
+  .section-header h1 em,
+  .section-header h2 em,
+  .cta-section h2 em,
+  .page-title em { animation: none !important; }
+  .btn:hover, .nav-cta:hover, .footer-links a:hover { transform: none; }
+}

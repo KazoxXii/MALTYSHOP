@@ -9,96 +9,122 @@
 <link rel="icon" type="image/svg+xml" href="img/logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#06070a;--surface:#0e1016;--surface2:#14161e;--fg:#e8eaf0;--muted:#8b93a3;--border:#1e2230;--accent:#2563eb;--accent2:#1d4ed8;--accent-light:#7ea2ff;--accent-10:rgba(37,99,235,.1);--accent-20:rgba(37,99,235,.2);--accent-50:rgba(37,99,235,.5);--success:#16a34a;--warning:#f59e0b;--danger:#ef4444;--radius:16px;--radius-sm:10px;--ease:cubic-bezier(0.16,1,0.3,1)}
-body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh}
-.container{max-width:900px;margin:0 auto;padding:32px 20px}
-.header{text-align:center;padding:80px 20px 40px}
-.header h1{font-size:clamp(2rem,5vw,3rem);font-weight:800;letter-spacing:-0.04em;margin-bottom:12px}
-.header p{color:var(--muted);font-size:1.1rem;max-width:500px;margin:0 auto}
-.back{display:inline-block;color:var(--accent);text-decoration:none;font-size:.9rem;margin-bottom:24px}
-.back:hover{text-decoration:underline}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/malty.css">
+  <style>
+  .container{max-width:940px;margin:0 auto;padding:44px 32px 72px}
+  .header{text-align:center;padding:44px 0 8px}
+  .header h1{font-family:var(--display);font-weight: 600;font-size:clamp(2.3rem,5vw,3.4rem);letter-spacing:-.02em;line-height:1.05;margin-bottom:16px}
+  .header p{color:var(--muted);font-size:1.05rem;max-width:520px;margin:0 auto;line-height:1.7}
+  .back{display:inline-flex;align-items:center;gap:8px;color:var(--muted);text-decoration:none;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;transition:color .2s}
+  .back:hover{color:var(--accent)}
 
-/* Plan selector */
-.plan-selector{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0}
-.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;cursor:pointer;transition:all .3s var(--ease);position:relative}
-.plan-card:hover{border-color:var(--accent-50);transform:translateY(-4px);box-shadow:0 12px 40px var(--accent-10)}
-.plan-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 12px 36px var(--accent-20)}
-.plan-card.popular{border-color:var(--accent-50)}
-.badge{position:absolute;top:16px;right:16px;background:var(--accent);color:#fff;padding:5px 14px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;border-radius:100px}
-.plan-name{font-size:1.3rem;font-weight:800;margin-bottom:8px;padding-right:80px}
-.plan-price{font-size:2.5rem;font-weight:900;color:var(--accent-light);margin-bottom:4px}
-.plan-price span{font-size:.9rem;font-weight:500;color:var(--muted)}
-.plan-desc{color:var(--muted);font-size:.85rem;margin-bottom:20px}
-.plan-features{list-style:none;margin-bottom:24px}
-.plan-features li{padding:8px 0;font-size:.9rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
-.plan-features li:last-child{border-bottom:none}
-.plan-features li::before{content:'✓';color:var(--success);font-weight:700;font-size:.85rem}
-.plan-radio{width:20px;height:20px;border:2px solid var(--border);border-radius:50%;margin-bottom:16px;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.plan-card.selected .plan-radio{border-color:var(--accent);background:var(--accent)}
-.plan-card.selected .plan-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
+  /* Sélection de formule */
+  .plan-selector{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:48px 0}
+  .plan-card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px 30px;cursor:pointer;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+  .plan-card:hover{border-color:var(--ink);transform:translateY(-4px)}
+  .plan-card.selected{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+  .badge{position:absolute;top:-1px;right:26px;background:var(--accent);color:#fff;padding:7px 15px;font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;border-radius:0 0 var(--radius) var(--radius)}
+  .plan-name{font-family:var(--display);font-weight: 600;font-size:1.75rem;letter-spacing:-.02em;margin-bottom:6px;padding-right:90px}
+  .plan-price{font-family:var(--display);font-weight: 600;font-size:3.2rem;line-height:1;letter-spacing:-.04em;margin-bottom:8px}
+  .plan-price span{font-family:var(--font);font-size:.85rem;font-weight:500;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+  .plan-desc{color:var(--muted);font-size:.87rem;margin-bottom:22px}
+  .plan-features{list-style:none;margin-bottom:24px;border-top:1px solid var(--border)}
+  .plan-features li{padding:11px 0;font-size:.87rem;color:var(--muted);display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+  .plan-features li:last-child{border-bottom:none}
+  .plan-features li::before{content:'';width:6px;height:6px;background:var(--accent);flex-shrink:0}
+  .plan-radio{width:20px;height:20px;border:1px solid var(--border);border-radius:50%;margin-bottom:18px;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .plan-card.selected .plan-radio{border-color:var(--accent);background:var(--accent)}
+  .plan-card.selected .plan-radio::after{content:'';width:8px;height:8px;border-radius:50%;background:#fff}
 
-/* Form */
-.signup-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:32px;margin-top:32px;display:none}
-.signup-form.active{display:block}
-.form-title{font-size:1.2rem;font-weight:700;margin-bottom:24px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.form-group{margin-bottom:20px}
-.form-group label{display:block;font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;color:var(--muted)}
-.form-group input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--fg);font:400 .95rem 'Inter',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
-.form-group input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-10)}
-.form-group input::placeholder{color:var(--muted);opacity:.5}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 32px;border-radius:var(--radius-sm);font-weight:700;font-size:1rem;cursor:pointer;border:none;text-decoration:none;transition:all .3s;width:100%;font-family:'Inter',sans-serif}
-.btn-primary{background:var(--accent);color:#fff}
-.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
-.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
-.btn-outline{background:transparent;border:1px solid var(--border);color:var(--fg)}
-.btn-outline:hover{border-color:var(--accent-50);background:var(--accent-10)}
-.btn-success{background:var(--success);color:#fff}
-.btn-danger{background:var(--danger);color:#fff}
+  /* Détail d'une formule */
+  .pack-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:2px;padding:15px 0 0;background:none;border:none;border-top:1px solid var(--border);font-family:var(--display);font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);cursor:pointer;transition:color .25s var(--ease)}
+  .pack-toggle:hover{color:var(--brand-ink)}
+  .pack-toggle .sign{width:17px;height:17px;border:1px solid currentColor;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;line-height:1;font-weight:500;transition:transform .35s var(--ease)}
+  .pack-toggle[aria-expanded="true"] .sign{transform:rotate(45deg)}
+  .pack-detail{max-height:0;overflow:hidden;opacity:0;text-align:left;transition:max-height .6s var(--ease),opacity .4s ease,margin-top .4s var(--ease)}
+  .pack-detail.open{max-height:2000px;opacity:1;margin-top:20px}
+  .pack-detail h4{font-family:var(--display);font-weight:600;font-size:.8rem;letter-spacing:.01em;margin:16px 0 5px;color:var(--fg)}
+  .pack-detail h4:first-child{margin-top:0}
+  .pack-detail p{font-size:.85rem;line-height:1.68;color:var(--muted)}
+  .pack-detail ul{list-style:none;margin-top:4px}
+  .pack-detail li{position:relative;font-size:.84rem;line-height:1.6;color:var(--muted);padding:6px 0 6px 18px;border-bottom:1px solid var(--border)}
+  .pack-detail li:last-child{border-bottom:none}
+  .pack-detail li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .plan-selector.has-open{align-items:start}
 
-/* Summary */
-.summary{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;margin:24px 0}
-.summary-row{display:flex;justify-content:space-between;padding:8px 0;font-size:.9rem}
-.summary-row.total{border-top:1px solid var(--border);margin-top:8px;padding-top:12px;font-weight:700;font-size:1rem}
-.summary-row .price{color:var(--accent);font-weight:600}
+  /* Formulaire */
+  .signup-form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:36px 34px;margin-top:8px;display:none}
+  .signup-form.active{display:block}
+  .form-title{font-family:var(--display);font-weight: 600;font-size:1.6rem;letter-spacing:-.02em;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.14em;margin-bottom:9px;color:var(--muted)}
+  .form-group input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font:400 .95rem/1.5 var(--font);outline:none;transition:border-color .2s,box-shadow .2s}
+  .form-group input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(20,19,16,.07)}
+  .form-group input::placeholder{color:var(--muted);opacity:.5}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 32px;border:1px solid transparent;border-radius:var(--radius);font:600 .95rem/1 var(--font);cursor:pointer;text-decoration:none;transition:all .25s var(--ease);width:100%}
+  .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--bg)}
+  .btn-primary:disabled{opacity:.45;cursor:not-allowed;transform:none;background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn-outline{background:transparent;border:1px solid var(--ink);color:var(--ink)}
+  .btn-outline:hover{background:var(--brand-ink);border-color:var(--brand-ink);color:var(--bg)}
+  .btn svg{width:18px;height:18px;flex-shrink:0}
 
-/* Status */
-.status-card{text-align:center;padding:48px 32px}
-.status-icon{font-size:4rem;margin-bottom:16px}
-.status-title{font-size:1.5rem;font-weight:800;margin-bottom:8px}
-.status-text{color:var(--muted);margin-bottom:24px}
+  /* Récapitulatif */
+  .summary{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius);padding:22px 24px;margin:26px 0}
+  .summary-row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;font-size:.9rem;color:var(--muted)}
+  .summary-row.total{border-top:1px solid var(--border);margin-top:8px;padding-top:14px;font-weight:600;font-size:1rem;color:var(--ink)}
+  .summary-row .price{color:var(--accent);font-weight:600}
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:48px 0}
-.step{text-align:center}
-.step-num{width:48px;height:48px;border-radius:50%;background:var(--accent-10);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;margin:0 auto 12px}
-.step h3{font-size:.95rem;font-weight:700;margin-bottom:4px}
-.step p{color:var(--muted);font-size:.8rem}
+  /* Statut */
+  .status-card{text-align:center;padding:48px 24px}
+  .status-icon{display:flex;align-items:center;justify-content:center;width:74px;height:74px;margin:0 auto 22px;border:1px solid var(--success);border-radius:50%;color:var(--success);background:rgba(28,122,75,.06)}
+  .status-icon svg{width:34px;height:34px}
+  .status-title{font-family:var(--display);font-weight: 600;font-size:2.1rem;letter-spacing:-.02em;margin-bottom:10px}
+  .status-text{color:var(--muted);margin-bottom:24px;line-height:1.7}
+  .status-steps{margin:26px auto;max-width:420px;text-align:left;border-top:1px solid var(--border)}
+  .status-step{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--border)}
+  .status-step .n{background:var(--accent);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 .75rem/1 var(--font);flex-shrink:0}
+  .status-step strong{font-size:.9rem;display:block}
+  .status-step p{color:var(--muted);font-size:.82rem;margin:3px 0 0;line-height:1.6}
+  .status-actions{display:flex;flex-direction:column;gap:12px;max-width:320px;margin:0 auto}
 
-/* FAQ */
-.faq{margin:48px 0}
-.faq h2{font-size:1.3rem;font-weight:800;margin-bottom:24px;text-align:center}
-.faq-item{border-bottom:1px solid var(--border);padding:16px 0}
-.faq-q{font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.faq-q::after{content:'+';font-size:1.3rem;color:var(--muted);transition:transform .2s}
-.faq-item.open .faq-q::after{transform:rotate(45deg);color:var(--accent)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .3s;color:var(--muted);font-size:.9rem}
-.faq-item.open .faq-a{max-height:200px;padding-top:12px}
+  /* Étapes */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:56px 0;border-top:1px solid var(--border)}
+  .step{text-align:left;padding:32px 30px;border-left:1px solid var(--border)}
+  .step:first-child{border-left:none;padding-left:0}
+  .step:last-child{padding-right:0}
+  .step .step-num{margin:0 0 18px;background:transparent}
+  .step h3{font-family:var(--display);font-weight: 600;font-size:1.4rem;letter-spacing:-.02em;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.85rem;line-height:1.65}
 
-/* Security badges */
-.trust{display:flex;gap:24px;justify-content:center;margin:32px 0;flex-wrap:wrap}
-.trust-item{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted)}
+  /* FAQ */
+  .faq{margin:56px auto 0;max-width:820px}
+  .faq h2{font-family:var(--display);font-weight: 600;font-size:2rem;letter-spacing:-.02em;margin-bottom:20px;text-align:center}
+  .faq-item{border-bottom:1px solid var(--border);padding:0}
+  .faq-item:first-of-type{border-top:1px solid var(--border)}
+  .faq-q{font-weight:600;font-size:.98rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;transition:color .2s}
+  .faq-q:hover{color:var(--accent)}
+  .faq-q::after{content:'+';font-size:1.3rem;color:var(--muted);transition:transform .3s var(--ease),color .2s}
+  .faq-item.open .faq-q::after{transform:rotate(45deg);color:var(--accent)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease);color:var(--muted);font-size:.9rem;line-height:1.7}
+  .faq-item.open .faq-a{max-height:300px;padding-bottom:22px}
 
-/* Responsive */
-@media(max-width:600px){
-  .plan-selector{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
-  .steps{grid-template-columns:1fr}
-}
-</style>
+  /* Confiance */
+  .trust{display:flex;gap:26px;justify-content:center;margin:24px 0 0;flex-wrap:wrap}
+  .trust-item{display:flex;align-items:center;gap:8px;font-size:.76rem;font-weight:500;color:var(--muted);letter-spacing:.02em}
+  .trust-item svg{width:15px;height:15px;color:var(--accent);flex-shrink:0}
+
+  @media(max-width:680px){
+    .container{padding:36px 20px 60px}
+    .plan-selector,.form-row,.steps{grid-template-columns:1fr}
+    .step{border-left:none;border-bottom:1px solid var(--border);padding:26px 0}
+    .step:last-child{border-bottom:none}
+    .signup-form{padding:28px 22px}
+  }
+  </style>
+  <link rel="stylesheet" href="assets/malty-anim.css">
 </head>
 <body>
 
@@ -120,10 +146,29 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-he
       <ul class="plan-features">
         <li>Mises à jour sécurité mensuelles</li>
         <li>Sauvegardes hebdomadaires</li>
-        <li>Certificat SSL renouvelé</li>
-        <li>Monitoring uptime 24/7</li>
+        <li>Certificat de sécurité renouvelé</li>
+        <li>Surveillance du site 24h/24</li>
         <li>Support par email (48h)</li>
       </ul>
+      <button type="button" class="pack-toggle" aria-expanded="false" onclick="event.stopPropagation();packToggle(this)">En savoir plus <span class="sign" aria-hidden="true">+</span></button>
+      <div class="pack-detail">
+        <h4>À qui s'adresse cette formule&nbsp;?</h4>
+        <p>Votre site tourne bien et vous voulez qu'il reste en ligne, sécurisé et à jour sans jamais y penser.</p>
+        <h4>En quoi consiste-t-elle&nbsp;?</h4>
+        <p>Chaque mois, je veille sur votre site : mises à jour de sécurité, sauvegardes, certificat de sécurité renouvelé et surveillance permanente. En cas de panne, je le remets en marche.</p>
+        <h4>Ce que vous recevez</h4>
+        <ul>
+          <li>Les mises à jour de sécurité appliquées chaque mois</li>
+          <li>Une sauvegarde complète de votre site chaque semaine</li>
+          <li>Le certificat de sécurité (HTTPS) renouvelé automatiquement</li>
+          <li>Une surveillance du site 24h/24, 7j/7</li>
+          <li>Une réponse par email sous 48h ouvrées</li>
+        </ul>
+        <h4>Comment ça se passe</h4>
+        <p>Vous souscrivez en deux minutes, sans rien installer ni configurer. Je m'occupe du suivi et vous recevez un récapitulatif par email. Sans engagement, résiliable à tout moment.</p>
+        <h4>Ce qui n'est pas compris</h4>
+        <p>Les modifications de contenu (textes, photos, prix) et les changements de design : ils sont inclus dans la formule Premium.</p>
+      </div>
     </div>
     <div class="plan-card popular" data-plan="premium" onclick="selectPlan('premium')">
       <div class="badge">Recommandé</div>
@@ -139,12 +184,32 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-he
         <li>Support prioritaire (24h)</li>
         <li>Sauvegardes quotidiennes</li>
       </ul>
+      <button type="button" class="pack-toggle" aria-expanded="false" onclick="event.stopPropagation();packToggle(this)">En savoir plus <span class="sign" aria-hidden="true">+</span></button>
+      <div class="pack-detail">
+        <h4>À qui s'adresse cette formule&nbsp;?</h4>
+        <p>Votre site évolue régulièrement : vous changez vos prix, vos photos, vos horaires, et vous voulez que quelqu'un s'en occupe à votre place.</p>
+        <h4>En quoi consiste-t-elle&nbsp;?</h4>
+        <p>Tout ce que fait la formule Essentiel, plus des modifications de contenu chaque mois et des améliorations de vitesse. Vous recevez un rapport mensuel de ce qui a été fait sur votre site.</p>
+        <h4>Ce que vous recevez</h4>
+        <ul>
+          <li>Tout ce qui est inclus dans la formule Essentiel</li>
+          <li>2 modifications de contenu par mois (textes, photos, prix…)</li>
+          <li>Une amélioration de la vitesse chaque trimestre</li>
+          <li>Un rapport mensuel envoyé par email</li>
+          <li>Une réponse prioritaire sous 24h</li>
+          <li>Une sauvegarde quotidienne de votre site</li>
+        </ul>
+        <h4>Comment ça se passe</h4>
+        <p>Vous m'écrivez vos demandes par email ou depuis votre espace client. Je les traite et vous préviens une fois que c'est en ligne. Sans engagement, résiliable à tout moment.</p>
+        <h4>Ce qui n'est pas compris</h4>
+        <p>La création de nouvelles pages ou de nouvelles fonctionnalités : pour cela, un pack sur-mesure est prévu.</p>
+      </div>
     </div>
   </div>
 
   <!-- Signup Form -->
   <div class="signup-form" id="signupForm">
-    <div class="form-title">📋 Vos informations</div>
+    <div class="form-title">Vos informations</div>
     <div class="form-row">
       <div class="form-group">
         <label>Prénom</label>
@@ -184,51 +249,52 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-he
     </div>
 
     <button class="btn btn-primary" id="subscribeBtn" onclick="handleSubscribe()" disabled>
-      🔒 Souscrire et payer
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>
+      Souscrire et payer
     </button>
 
     <div class="trust">
-      <div class="trust-item">🔒 Paiement sécurisé Stripe</div>
-      <div class="trust-item">❌ Sans engagement</div>
-      <div class="trust-item">📧 Confirmation par email</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="1.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>Paiement sécurisé Stripe</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>Sans engagement</div>
+      <div class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Confirmation par email</div>
     </div>
   </div>
 
   <!-- Success Status (hidden by default) -->
   <div class="signup-form" id="successStatus">
     <div class="status-card">
-      <div class="status-icon">✅</div>
+      <div class="status-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.6 2.6L16 9.5"/></svg></div>
       <div class="status-title">Abonnement activé !</div>
       <div class="status-text">Votre forfait <strong id="activePlanName">—</strong> est maintenant actif.<br>Vous recevrez un email de confirmation avec tous les détails.</div>
 
-      <div style="margin:24px 0;text-align:left;max-width:400px;margin-left:auto;margin-right:auto">
-        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px">
-          <div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0">1</div>
+      <div class="status-steps">
+        <div class="status-step">
+          <div class="n">1</div>
           <div>
-            <strong style="font-size:.9rem">Email de confirmation</strong>
-            <p style="color:var(--muted);font-size:.8rem;margin:2px 0 0">Récapitulatif de votre abonnement et accès à l'espace client.</p>
+            <strong>Email de confirmation</strong>
+            <p>Récapitulatif de votre abonnement et accès à l'espace client.</p>
           </div>
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px">
-          <div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0">2</div>
+        <div class="status-step">
+          <div class="n">2</div>
           <div>
-            <strong style="font-size:.9rem">Configuration</strong>
-            <p style="color:var(--muted);font-size:.8rem;margin:2px 0 0">Je configure le monitoring et les sauvegardes de votre site.</p>
+            <strong>Configuration</strong>
+            <p>Je configure la surveillance et les sauvegardes de votre site.</p>
           </div>
         </div>
-        <div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:16px">
-          <div style="background:var(--accent);color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0">3</div>
+        <div class="status-step">
+          <div class="n">3</div>
           <div>
-            <strong style="font-size:.9rem">Votre site est protégé</strong>
-            <p style="color:var(--muted);font-size:.8rem;margin:2px 0 0">Monitoring 24/7, sauvegardes automatiques, support prioritaire.</p>
+            <strong>Votre site est protégé</strong>
+            <p>Surveillance 24h/24, sauvegardes automatiques, support prioritaire.</p>
           </div>
         </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:12px;max-width:300px;margin:0 auto">
-        <a href="espace-client.html" class="btn btn-primary" style="width:100%">Accéder à mon espace client</a>
-        <a href="support.html" class="btn btn-outline" style="width:100%">💬 Poser une question</a>
-        <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.maltyprod.com" class="btn btn-outline" style="width:100%">📢 Partager MALTY sur Facebook</a>
+      <div class="status-actions">
+        <a href="espace-client.html" class="btn btn-primary">Accéder à mon espace client</a>
+        <a href="support.html" class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.5 12c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.4-3.6C4.4 15.7 3.5 13.95 3.5 12c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg>Poser une question</a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u=https://www.maltyprod.com" class="btn btn-outline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.6M8.8 13.2l6.4 3.6"/></svg>Partager MALTY sur Facebook</a>
       </div>
     </div>
   </div>
@@ -248,7 +314,7 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-he
     <div class="step">
       <div class="step-num">3</div>
       <h3>Votre site est protégé</h3>
-      <p>Je configure le monitoring et les sauvegardes immédiatement.</p>
+      <p>Je configure la surveillance et les sauvegardes immédiatement.</p>
     </div>
   </div>
 
@@ -281,6 +347,17 @@ body{background:var(--bg);color:var(--fg);font-family:'Inter',sans-serif;line-he
 <script src="js/auth-guard.js"></script>
 <script>
 let selectedPlan = null;
+const subscribeBtnHTML = document.getElementById('subscribeBtn').innerHTML;
+
+/* Ouvre / referme le détail d'une formule (sans sélectionner la carte) */
+function packToggle(btn) {
+  const panel = btn.nextElementSibling;
+  if (!panel) return;
+  const open = panel.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const grid = document.getElementById('planSelector');
+  if (grid) grid.classList.toggle('has-open', !!grid.querySelector('.pack-detail.open'));
+}
 
 function selectPlan(plan) {
   selectedPlan = plan;
@@ -319,7 +396,7 @@ function validateForm() {
 async function handleSubscribe() {
   const btn = document.getElementById('subscribeBtn');
   btn.disabled = true;
-  btn.innerHTML = '⏳ Redirection vers Stripe...';
+  btn.innerHTML = 'Redirection vers Stripe...';
   
   const firstName = document.getElementById('firstName').value.trim();
   const lastName = document.getElementById('lastName').value.trim();
@@ -349,7 +426,7 @@ async function handleSubscribe() {
     }
   } catch (error) {
     btn.disabled = false;
-    btn.innerHTML = '🔒 Souscrire et payer';
+    btn.innerHTML = subscribeBtnHTML;
     alert('Erreur : ' + error.message + '\n\nVérifie que le serveur est déployé sur Vercel.');
   }
 }
@@ -360,5 +437,6 @@ function toggleFaq(el) {
 </script>
 
 <script src="js/tracker.js"></script>
+  <script src="assets/malty.js" defer></script>
 </body>
 </html>

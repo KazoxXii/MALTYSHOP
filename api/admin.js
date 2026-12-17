@@ -145,25 +145,25 @@ module.exports = async (req, res) => {
     const ip = req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || 'Inconnue';
 
     if (await isRateLimited(ip)) {
-      await sendTelegram(`🚫 CONNEXION BLOQUÉE (trop de tentatives)\n\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
+      await sendTelegram(`✕ CONNEXION BLOQUÉE (trop de tentatives)\n\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
       return res.status(429).json({ error: 'Trop de tentatives. Réessayez dans 15 minutes.' });
     }
 
     if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
-      await sendTelegram(`⚠️ CONFIG ADMIN MANQUANTE\n\nLes variables ADMIN_USERNAME / ADMIN_PASSWORD ne sont pas définies sur le serveur.\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
+      await sendTelegram(`CONFIG ADMIN MANQUANTE\n\nLes variables ADMIN_USERNAME / ADMIN_PASSWORD ne sont pas définies sur le serveur.\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
       return res.status(401).json({ error: 'Connexion refusée' });
     }
 
     const token = createToken(username, password);
     if (!token) {
       await recordFailure(ip);
-      await sendTelegram(`⚠️ TENTATIVE CONNEXION ECHEC\n\nIdentifiant: "${username}"\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
+      await sendTelegram(`TENTATIVE CONNEXION ECHEC\n\nIdentifiant: "${username}"\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
       return res.status(401).json({ error: 'Identifiant ou mot de passe incorrect' });
     }
 
     await clearFailures(ip);
     res.setHeader('Set-Cookie', `admin_token=${token}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=86400`);
-    await sendTelegram(`🔓 CONNEXION ADMIN\n\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
+    await sendTelegram(`CONNEXION ADMIN\n\nIP: ${ip}\nDate: ${new Date().toLocaleString('fr-FR', {timeZone: 'Europe/Paris'})}`);
     return res.status(200).json({ ok: true });
   }
 
@@ -236,11 +236,11 @@ module.exports = async (req, res) => {
 
     let emailOk = false;
     try {
-      const emailRes = await sendEmail(r.email, '[MALTY] Votre demande a été acceptée ✅', acceptEmailHtml(r.nom, r.type, r.message));
+      const emailRes = await sendEmail(r.email, '[MALTY] Votre demande a été acceptée ✓', acceptEmailHtml(r.nom, r.type, r.message));
       emailOk = emailRes && emailRes.id;
     } catch(e) { console.error('Email error:', e.message); }
 
-    await sendTelegram(`✅ DEMANDE ACCEPTÉE\n\nClient: ${r.nom}\nEmail: ${r.email}\nType: ${r.type}\nDate: ${r.respondedAt}\nEmail: ${emailOk ? 'Envoyé' : 'Échoué'}`);
+    await sendTelegram(`✓ DEMANDE ACCEPTÉE\n\nClient: ${r.nom}\nEmail: ${r.email}\nType: ${r.type}\nDate: ${r.respondedAt}\nEmail: ${emailOk ? 'Envoyé' : 'Échoué'}`);
 
     return res.status(200).json({ ok: true, emailSent: emailOk });
   }
@@ -301,38 +301,38 @@ module.exports = async (req, res) => {
       const city = geo.status === 'success' ? geo.city : 'Inconnu';
       const region = geo.status === 'success' ? geo.regionName : '';
       const isp = geo.status === 'success' ? geo.isp : '';
-      const isProxy = geo.proxy ? '⚠️ VPN/Proxy' : '';
-      const isHosting = geo.hosting ? '🖥️ Serveur' : '';
-      const isMobile = geo.mobile ? '📱 Mobile' : '💻 Desktop';
+      const isProxy = geo.proxy ? 'VPN/Proxy' : '';
+      const isHosting = geo.hosting ? 'Serveur' : '';
+      const isMobile = geo.mobile ? 'Mobile' : 'Desktop';
       const finalLat = lat || geo.lat;
       const finalLon = lon || geo.lon;
       const coords = finalLat && finalLon ? `https://maps.google.com/?q=${finalLat},${finalLon}` : '';
 
       let browserInfo = '';
       if (ua) {
-        if (ua.includes('iPhone')) browserInfo = '📱 iPhone';
-        else if (ua.includes('Android')) browserInfo = '📱 Android';
-        else if (ua.includes('iPad')) browserInfo = '📱 iPad';
-        else if (ua.includes('Mac')) browserInfo = '💻 Mac';
-        else if (ua.includes('Windows')) browserInfo = '💻 Windows';
-        else if (ua.includes('Linux')) browserInfo = '💻 Linux';
-        else browserInfo = '💻 ' + ua.substring(0, 50);
+        if (ua.includes('iPhone')) browserInfo = 'iPhone';
+        else if (ua.includes('Android')) browserInfo = 'Android';
+        else if (ua.includes('iPad')) browserInfo = 'iPad';
+        else if (ua.includes('Mac')) browserInfo = 'Mac';
+        else if (ua.includes('Windows')) browserInfo = 'Windows';
+        else if (ua.includes('Linux')) browserInfo = 'Linux';
+        else browserInfo = '' + ua.substring(0, 50);
       }
 
-      let msg = `🌍 NOUVEAU VISITEUR\n\n`;
-      msg += `📍 ${city}, ${region}, ${country}\n`;
-      msg += `🌐 IP: ${ip}\n`;
-      msg += `📡 FAI: ${isp}\n`;
+      let msg = `NOUVEAU VISITEUR\n\n`;
+      msg += `${city}, ${region}, ${country}\n`;
+      msg += `IP: ${ip}\n`;
+      msg += `FAI: ${isp}\n`;
       msg += `${isMobile}\n`;
       if (browserInfo) msg += `${browserInfo}\n`;
       if (isProxy) msg += `${isProxy}\n`;
       if (isHosting) msg += `${isHosting}\n`;
-      msg += `🔗 Page: ${page || '—'}\n`;
-      msg += `🔍 Source: ${referrer || 'Direct'}\n`;
-      msg += `🖥️ Écran: ${screen || '—'}\n`;
-      msg += `🗣️ Langue: ${lang || '—'}\n`;
-      if (coords) msg += `🗺️ GPS: ${coords}\n`;
-      msg += `📅 ${now}`;
+      msg += `Page: ${page || '—'}\n`;
+      msg += `Source: ${referrer || 'Direct'}\n`;
+      msg += `Écran: ${screen || '—'}\n`;
+      msg += `Langue: ${lang || '—'}\n`;
+      if (coords) msg += `GPS: ${coords}\n`;
+      msg += `${now}`;
 
       await sendTelegram(msg);
 
@@ -493,7 +493,7 @@ module.exports = async (req, res) => {
 
       const typeLabelsFR = { accepted: 'Acceptée', rejected: 'Refusée', in_progress: 'En cours', completed: 'Terminée' };
       await sendEmail(clientEmail, `[MALTY] Votre demande — ${typeLabelsFR[responseType] || responseType}`, responseEmailHtml(clientName, responseType, requestType || 'Support', message));
-      await sendTelegram(`📨 REPONSE ENVOYEE\n\nClient: ${clientName}\nEmail: ${clientEmail}\nStatut: ${typeLabelsFR[responseType] || responseType}`);
+      await sendTelegram(`REPONSE ENVOYEE\n\nClient: ${clientName}\nEmail: ${clientEmail}\nStatut: ${typeLabelsFR[responseType] || responseType}`);
 
       if (requestId) {
         const r = await redisGet('request:' + requestId);
@@ -522,8 +522,8 @@ module.exports = async (req, res) => {
 
       const autoMessage = `Bonjour ${r.nom},\n\nVotre demande (${r.type}) a bien été prise en compte par notre équipe !\n\nNous allons travailler dessus et elle sera prête dans les 24 heures qui suivent.\n\nSi votre demande est urgente, n'hésitez pas à nous en informer.\n\nMerci pour votre confiance.\n\nL'équipe MALTY`;
 
-      await sendEmail(r.email, '[MALTY] Votre demande a été acceptée ✅', acceptEmailHtml(r.nom, r.type, r.message));
-      await sendTelegram(`✅ DEMANDE ACCEPTÉE\n\nClient: ${r.nom}\nEmail: ${r.email}\nType: ${r.type}\nDate: ${r.respondedAt}`);
+      await sendEmail(r.email, '[MALTY] Votre demande a été acceptée ✓', acceptEmailHtml(r.nom, r.type, r.message));
+      await sendTelegram(`✓ DEMANDE ACCEPTÉE\n\nClient: ${r.nom}\nEmail: ${r.email}\nType: ${r.type}\nDate: ${r.respondedAt}`);
 
       return res.status(200).json({ success: true, message: 'Demande acceptée, email envoyé au client' });
     }
@@ -616,7 +616,7 @@ module.exports = async (req, res) => {
       ids.push(id);
       await redisSet('maint:' + id, rec);
       await redisSet('maint:ids', ids);
-      await sendTelegram('🔧 NOUVEAU CLIENT MAINTENANCE\n\nNom: ' + rec.name + '\nEmail: ' + (rec.email || '—') + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—'));
+      await sendTelegram('NOUVEAU CLIENT MAINTENANCE\n\nNom: ' + rec.name + '\nEmail: ' + (rec.email || '—') + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—'));
       return res.status(200).json({ ok: true, id: id });
     }
 
@@ -663,7 +663,7 @@ module.exports = async (req, res) => {
       while (d.toISOString().slice(0, 10) <= today) d.setMonth(d.getMonth() + 1);
       rec.nextDue = d.toISOString().slice(0, 10);
       await redisSet('maint:' + id, rec);
-      await sendTelegram('✅ PAIEMENT MAINTENANCE REÇU\n\nClient: ' + rec.name + '\nMontant: ' + rec.amount + '€\nProchaine échéance: ' + rec.nextDue);
+      await sendTelegram('✓ PAIEMENT MAINTENANCE REÇU\n\nClient: ' + rec.name + '\nMontant: ' + rec.amount + '€\nProchaine échéance: ' + rec.nextDue);
       return res.status(200).json({ ok: true, record: rec });
     }
 
@@ -698,7 +698,7 @@ module.exports = async (req, res) => {
         emailSent = true;
       }
       const canal = chan === 'email' ? 'Email' : chan === 'telegram' ? 'Telegram' : 'Email + Telegram';
-      await sendTelegram('🔔 RELANCE MAINTENANCE\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—') + '\nCanal: ' + canal + (chan !== 'telegram' && !rec.email ? '\n⚠️ Pas d\'email pour ce client' : '') + (emailSent ? '\n📧 Email envoyé au client' : ''));
+      await sendTelegram('RELANCE MAINTENANCE\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan + ' — ' + rec.amount + '€/mois\nÉchéance: ' + (rec.nextDue || '—') + '\nCanal: ' + canal + (chan !== 'telegram' && !rec.email ? '\nPas d\'email pour ce client' : '') + (emailSent ? '\nEmail envoyé au client' : ''));
       return res.status(200).json({ ok: true, emailSent: emailSent });
     }
 
@@ -720,7 +720,7 @@ module.exports = async (req, res) => {
             items: [{ id: sub.items.data[0].id, price: priceId }],
             metadata: { plan: plan }
           });
-          await sendTelegram('🔄 FORMULE MAINTENANCE CHANGÉE (Stripe)\n\nClient: ' + ((cust && cust.name) || 'Client') + '\nNouvelle formule: ' + label);
+          await sendTelegram('FORMULE MAINTENANCE CHANGÉE (Stripe)\n\nClient: ' + ((cust && cust.name) || 'Client') + '\nNouvelle formule: ' + label);
           return res.status(200).json({ ok: true });
         } catch (e) {
           return res.status(500).json({ error: 'Stripe : ' + e.message });
@@ -731,7 +731,7 @@ module.exports = async (req, res) => {
       rec.plan = plan === 'premium' ? 'Premium' : 'Essentiel';
       rec.amount = plan === 'premium' ? 39 : 19;
       await redisSet('maint:' + id, rec);
-      await sendTelegram('🔄 FORMULE MAINTENANCE CHANGÉE\n\nClient: ' + rec.name + '\nNouvelle formule: ' + label);
+      await sendTelegram('FORMULE MAINTENANCE CHANGÉE\n\nClient: ' + rec.name + '\nNouvelle formule: ' + label);
       return res.status(200).json({ ok: true, record: rec });
     }
 
@@ -745,7 +745,7 @@ module.exports = async (req, res) => {
           if (!sub.cancel_at_period_end) {
             await stripe.subscriptions.update(id, { cancel_at_period_end: true });
           }
-          await sendTelegram('❌ RÉSILIATION MAINTENANCE PLANIFIÉE (Stripe)\n\nAbonnement: ' + id + '\nEffet: fin de la période en cours');
+          await sendTelegram('✕ RÉSILIATION MAINTENANCE PLANIFIÉE (Stripe)\n\nAbonnement: ' + id + '\nEffet: fin de la période en cours');
           return res.status(200).json({ ok: true });
         } catch (e) {
           return res.status(500).json({ error: 'Stripe : ' + e.message });
@@ -756,7 +756,7 @@ module.exports = async (req, res) => {
       rec.status = 'cancelled';
       rec.cancelledAt = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
       await redisSet('maint:' + id, rec);
-      await sendTelegram('❌ ABONNEMENT MAINTENANCE RÉSILIÉ\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan);
+      await sendTelegram('✕ ABONNEMENT MAINTENANCE RÉSILIÉ\n\nClient: ' + rec.name + '\nFormule: ' + rec.plan);
       return res.status(200).json({ ok: true, record: rec });
     }
 
@@ -787,14 +787,14 @@ async function sendEmail(to, subject, html) {
 
 function responseEmailHtml(clientName, responseType, requestType, message) {
   const typeLabels = { accepted: 'Acceptée', rejected: 'Refusée', in_progress: 'En cours', completed: 'Terminée' };
-  const typeEmoji = { accepted: '✅', rejected: '❌', in_progress: '🔄', completed: '🎉' };
-  const statusColor = { accepted: '#22c55e', rejected: '#ef4444', in_progress: '#f59e0b', completed: '#0066ff' };
+  const typeEmoji = { accepted: '✓', rejected: '✕', in_progress: '★', completed: '✓' };
+  const statusColor = { accepted: '#22c55e', rejected: '#ef4444', in_progress: '#5b9dff', completed: '#0066ff' };
   const label = typeLabels[responseType] || responseType;
-  const emoji = typeEmoji[responseType] || '📩';
+  const emoji = typeEmoji[responseType] || '★';
   const color = statusColor[responseType] || '#0066ff';
   // Rappel paiement uniquement quand il a du sens
   const payBox = (responseType === 'accepted' || responseType === 'completed')
-    ? `<div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:16px 20px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">💰 <strong style="color:#f59e0b;">Paiement :</strong> règlement par Stripe ou PayPal sécurisé, facture fournie.</p></div>`
+    ? `<div style="background:#111f35;border:1px solid #0066ff;border-radius:12px;padding:16px 20px;margin-bottom:24px;"><p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong style="color:#5b9dff;">Paiement :</strong> règlement par Stripe ou PayPal sécurisé, facture fournie.</p></div>`
     : '';
 
   return `
@@ -833,7 +833,7 @@ function acceptEmailHtml(clientName, requestType, originalMessage) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#22c55e,#16a34a);padding:32px 40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:8px;">✅</div>
+      <div style="font-size:48px;margin-bottom:8px;">✓</div>
       <h1 style="color:#ffffff;font-size:24px;margin:0;font-weight:700;">Demande acceptée !</h1>
     </div>
     <div style="padding:32px 40px;">
@@ -847,11 +847,11 @@ function acceptEmailHtml(clientName, requestType, originalMessage) {
         ${originalMessage ? '<p style="color:#8ab4f8;font-size:13px;margin:0 0 8px;">Votre message :</p><p style="color:#b0c4de;font-size:14px;margin:0;line-height:1.5;">' + originalMessage.substring(0, 300) + '</p>' : ''}
       </div>
       <div style="background:#0d2818;border:1px solid #166534;border-radius:12px;padding:20px;margin-bottom:24px;text-align:center;">
-        <p style="margin:0;font-size:15px;color:#86efac;">⏱️ Votre demande sera prête dans les <strong>24 heures</strong></p>
+        <p style="margin:0;font-size:15px;color:#86efac;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Votre demande sera prête dans les <strong>24 heures</strong></p>
         <p style="margin:8px 0 0;font-size:13px;color:#4ade80;">Sauf urgence — contactez-nous si besoin</p>
       </div>
-      <div style="background:#111f35;border:1px solid #f59e0b;border-radius:12px;padding:20px;margin-bottom:24px;">
-        <p style="margin:0 0 8px;font-size:14px;color:#f59e0b;">💰 <strong>Conditions de paiement</strong></p>
+      <div style="background:#111f35;border:1px solid #0066ff;border-radius:12px;padding:20px;margin-bottom:24px;">
+        <p style="margin:0 0 8px;font-size:14px;color:#5b9dff;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> <strong>Conditions de paiement</strong></p>
         <p style="margin:0;font-size:14px;color:#b0c4de;line-height:1.7;">
           Paiement sécurisé <strong style="color:#ffffff;">Stripe</strong> ou <strong style="color:#ffffff;">PayPal</strong>. Facture fournie.
         </p>
@@ -873,7 +873,7 @@ function maintReminderHtml(rec) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
     <div style="background:linear-gradient(135deg,#0066ff,#0047b3);padding:32px 40px;text-align:center;">
-      <div style="font-size:48px;margin-bottom:8px;">🔧</div>
+      <div style="font-size:48px;margin-bottom:8px;">★</div>
       <h1 style="color:#ffffff;font-size:24px;margin:0;font-weight:700;">Rappel maintenance</h1>
     </div>
     <div style="padding:32px 40px;">

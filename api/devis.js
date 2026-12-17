@@ -65,7 +65,7 @@ function devisEmailToMalty(data) {
     <div style="text-align:center;margin-bottom:32px;">
       <div style="background:#0066ff;width:60px;height:60px;border-radius:16px;display:inline-flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;">M</div>
     </div>
-    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;">📦 Nouvelle demande de devis</h1>
+    <h1 style="color:#0066ff;font-size:22px;text-align:center;margin-bottom:8px;"><svg width="14" height="14" viewBox="0 0 14 14" style="vertical-align:-2px" fill="#0036b4"><path d="M7 1l1.8 3.6 4 .6-2.9 2.8.7 4L7 10.1 3.4 12l.7-4L1.2 5.2l4-.6z"/></svg> Nouvelle demande de devis</h1>
     <p style="color:#6a8cba;text-align:center;margin-bottom:32px;">Un visiteur a rempli le formulaire du site.</p>
     <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
       <table style="width:100%;border-collapse:collapse;">
@@ -133,12 +133,12 @@ module.exports = async function handler(req, res) {
     // 3. Notification Telegram
     try {
       await sendTelegram(
-        `📦 NOUVELLE DEMANDE DE DEVIS\n\n` +
-        `👤 Nom: ${data.nom}\n` +
-        `📧 Email: ${data.email}\n` +
-        `📞 Tel: ${data.telephone || '—'}\n` +
-        `📍 Ville: ${data.ville || '—'}\n` +
-        `🛍️ Pack: ${data.formule || 'Conseil / Pas encore décidé'}`
+        `NOUVELLE DEMANDE DE DEVIS\n\n` +
+        `Nom: ${data.nom}\n` +
+        `Email: ${data.email}\n` +
+        `Tel: ${data.telephone || '—'}\n` +
+        `Ville: ${data.ville || '—'}\n` +
+        `Pack: ${data.formule || 'Conseil / Pas encore décidé'}`
       );
     } catch (e) {
       console.error('Telegram error:', e.message);
