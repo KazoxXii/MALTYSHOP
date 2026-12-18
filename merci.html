@@ -78,6 +78,49 @@
     <p class="footer">© 2026 MALTY — Créateur de Sites Web Professionnels</p>
   </div>
 
+  <script>
+    /* Acompte de 50 % : cette page s'affiche après le paiement Stripe
+       (?acompte=1&amount=75&pack=landing). Sans ce paramètre, la page
+       reste exactement comme avant. */
+    (function () {
+      var q = new URLSearchParams(window.location.search);
+      if (q.get('acompte') !== '1') return;
+      var PACKS = {
+        landing: 'Pack Landing Page Vendeuse',
+        portfolio: 'Pack Portfolio d\'Image',
+        vitrine: 'Pack Site Vitrine Business',
+        premium: 'Solution Web Sur-Mesure',
+        'mobile-app': 'Application Mobile iOS / Android'
+      };
+      var amount = q.get('amount');
+      var packName = PACKS[q.get('pack')] || null;
+
+      var h1 = document.querySelector('h1');
+      if (h1) h1.textContent = 'Acompte reçu, merci !';
+      var sub = document.querySelector('.subtitle');
+      if (sub) {
+        sub.textContent = amount
+          ? 'Votre acompte de ' + amount + ' € a bien été reçu' +
+            (packName ? ' pour votre ' + packName : '') + '. Votre commande est confirmée.'
+          : 'Votre acompte a bien été reçu. Votre commande est confirmée.';
+      }
+
+      var steps = document.querySelectorAll('.steps .step');
+      if (steps.length >= 3) {
+        steps[0].querySelector('strong').textContent = 'Email de confirmation';
+        steps[0].querySelector('p').textContent = 'Vous recevez le récapitulatif : pack, acompte payé et solde à la livraison.';
+        steps[1].querySelector('strong').textContent = 'Je lis votre brief';
+        steps[1].querySelector('p').textContent = 'Votre brief est bien reçu. Je vous recontacte sous 24h pour valider le projet.';
+        steps[2].querySelector('strong').textContent = 'Création puis livraison';
+        steps[2].querySelector('p').textContent = 'Je construis votre site. À la livraison, le solde restant est réglé.';
+      }
+
+      /* Le brief est déjà envoyé : inutile de le renvoyer */
+      var briefLink = document.querySelector('.actions a[href="brief.html"]');
+      if (briefLink) briefLink.style.display = 'none';
+    })();
+  </script>
+
   <!-- Google Ads Conversion Tracking -->
   <script src="assets/malty.js" defer></script>
 </body>

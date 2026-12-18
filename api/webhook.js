@@ -115,6 +115,38 @@ function paymentConfirmationHtml(name, plan, amount) {
   </div>`;
 }
 
+function depositEmailHtml(name, packName, amount, solde, total) {
+  return `
+  <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
+    <div style="background:linear-gradient(135deg,#0066ff,#0044cc);padding:40px;text-align:center;">
+      <div style="font-size:48px;margin-bottom:12px;">★</div>
+      <h1 style="color:#ffffff;font-size:26px;margin:0;font-weight:700;">Acompte reçu</h1>
+      <p style="color:rgba(255,255,255,0.8);font-size:14px;margin:8px 0 0;">Votre commande est confirmée</p>
+    </div>
+    <div style="padding:32px 40px;">
+      <p style="font-size:16px;margin:0 0 24px;">Bonjour <strong style="color:#ffffff;">${name}</strong>,</p>
+      <p style="font-size:15px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">Votre acompte de <strong style="color:#ffffff;">${amount} €</strong> a bien été reçu. Votre commande de <strong style="color:#ffffff;">${packName}</strong> est confirmée.</p>
+      <div style="background:#111f35;border:1px solid #1a2a4a;border-radius:12px;padding:24px;margin-bottom:24px;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;">
+          <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;width:170px;">Pack</td><td style="padding:8px 0;font-weight:600;">${packName}</td></tr>
+          <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Prix total</td><td style="padding:8px 0;font-weight:600;">${total} €</td></tr>
+          <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Acompte payé (50 %)</td><td style="padding:8px 0;font-weight:600;color:#22c55e;font-size:18px;">${amount} €</td></tr>
+          <tr><td style="padding:8px 0;color:#6a8cba;font-size:13px;">Solde à la livraison</td><td style="padding:8px 0;font-weight:600;">${solde} €</td></tr>
+        </table>
+      </div>
+      <p style="font-size:15px;color:#b0c4de;margin:0 0 8px;line-height:1.7;">Et maintenant :</p>
+      <p style="font-size:14px;color:#b0c4de;margin:0 0 6px;line-height:1.7;">1. Je lis votre brief et je vous recontacte sous 24h.</p>
+      <p style="font-size:14px;color:#b0c4de;margin:0 0 6px;line-height:1.7;">2. Je construis votre site, vous validez la maquette.</p>
+      <p style="font-size:14px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">3. Livraison des fichiers, puis le solde de ${solde} € est réglé.</p>
+      <p style="font-size:14px;color:#6a8cba;text-align:center;">Une question ? Répondez à cet email ou écrivez à maltyz@outlook.fr</p>
+    </div>
+    <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
+      <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>
+      <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
+    </div>
+  </div>`;
+}
+
 function paymentFailedHtml(name) {
   return `
   <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;background:#0a0f1a;color:#e0e8f0;padding:0;border-radius:16px;overflow:hidden;border:1px solid #1a2a4a;">
@@ -162,6 +194,37 @@ module.exports = async (req, res) => {
   switch (event.type) {
     case 'checkout.session.completed': {
       const session = event.data.object;
+
+      // Acompte de 50 % sur un pack de site (mode paiement unique,
+      // à distinguer des abonnements mensuels traités ci-dessous)
+      if (session.mode === 'payment') {
+        if (session.payment_status !== 'paid') break;
+        const md = session.metadata || {};
+        const who = session.customer_details?.name || md.name || 'Client';
+        const mail = session.customer_details?.email || md.email || session.customer_email;
+        const amount = (session.amount_total || 0) / 100;
+        const packName = md.packName || 'Pack';
+        const total = md.total ? parseInt(md.total, 10) / 100 : amount * 2;
+        const solde = total - amount;
+        const now = new Date().toLocaleDateString('fr-FR', {day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'});
+
+        console.log('✓ Deposit paid:', session.id, amount + '€', packName);
+        if (mail) {
+          await sendEmail(mail, 'Acompte reçu — votre commande MALTY est confirmée', depositEmailHtml(who, packName, amount, solde, total));
+          await sendEmail('maltyz@outlook.fr', '[Copie] Acompte ' + amount + '€ — ' + who + ' — ' + packName, depositEmailHtml(who, packName, amount, solde, total));
+        }
+        await notifyPayment({
+          name: who,
+          email: mail || 'N/A',
+          plan: 'Acompte 50 % — ' + packName,
+          amount,
+          invoiceId: session.id,
+          invoiceUrl: session.payment_intent ? 'https://dashboard.stripe.com/payments/' + session.payment_intent : 'N/A',
+          date: now
+        });
+        break;
+      }
+
       console.log('✓ Subscription created:', session.id);
       
       const name = session.metadata?.firstName || session.customer_details?.name || 'Client';
