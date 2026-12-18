@@ -115,7 +115,40 @@
       } catch (e) { return null; }
     })();
     var goTo = nextPage || 'index.html';
-    if (token && userEmail) { window.location.href = goTo; }
+
+    // Message si la session a ete refusee par le serveur
+    var raison = (function() {
+      try { return new URLSearchParams(window.location.search).get('erreur'); } catch (e) { return null; }
+    })();
+    if (raison === 'session') {
+      var errEl0 = document.getElementById('errorMsg');
+      if (errEl0) {
+        errEl0.textContent = 'Votre session n\'est plus valide. Reconnectez-vous pour accéder à votre espace.';
+        errEl0.style.display = 'block';
+      }
+    }
+
+    // Deja connecte : on ne redirige que si le serveur CONFIRME la session.
+    // (Une redirection aveugle renvoyait l'utilisateur sur cette meme page
+    // quand le jeton stocke etait perime.)
+    if (token && userEmail) {
+      fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'check', email: userEmail, token: token })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.ok) { window.location.href = goTo; }
+        else {
+          localStorage.removeItem('malty_token');
+          localStorage.removeItem('malty_email');
+          localStorage.removeItem('malty_user');
+        }
+      })
+      .catch(function() { /* hors ligne : on laisse le formulaire ouvert */ });
+    }
+
     if (nextPage) {
       var signupLink = document.querySelector('.signup-link a');
       if (signupLink) signupLink.href = 'signup.html?next=' + encodeURIComponent(nextPage);
@@ -125,21 +158,25 @@
       e.preventDefault();
       var btn = document.getElementById('submitBtn');
       var errorEl = document.getElementById('errorMsg');
+      // Reference du compte : l'email saisi (le serveur le stocke en minuscules)
+      var emSaisie = String(this.email.value || '').trim().toLowerCase();
       btn.disabled = true;
       btn.textContent = 'Connexion...';
       errorEl.style.display = 'none';
 
       fetch('/api/auth', {
         method: 'POST',
-        body: JSON.stringify({ action: 'login', email: this.email.value, password: this.password.value }),
+        body: JSON.stringify({ action: 'login', email: emSaisie, password: this.password.value }),
         headers: { 'Content-Type': 'application/json' }
       })
       .then(function(r) { return r.json(); })
       .then(function(d) {
         if (d.ok) {
+          var u = d.user || {};
+          u.email = emSaisie || u.email;
           localStorage.setItem('malty_token', d.token);
-          localStorage.setItem('malty_email', d.user.email);
-          localStorage.setItem('malty_user', JSON.stringify(d.user));
+          localStorage.setItem('malty_email', u.email);
+          localStorage.setItem('malty_user', JSON.stringify(u));
           localStorage.removeItem('malty_guest');
           window.location.href = goTo;
         } else {

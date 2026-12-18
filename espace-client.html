@@ -667,12 +667,14 @@ var MEDIA_KEY = '';
 
 /* ====== AUTH ====== */
 window.addEventListener('malty-auth', function(e) { USER = e.detail; init(); });
-window.addEventListener('malty-auth-failed', function() { window.location.href = 'login.html'; });
+window.addEventListener('malty-auth-failed', function() {
+  window.location.href = 'login.html?next=espace-client.html&erreur=session';
+});
 setTimeout(function() {
   if (!USER && window.maltyGetUser) { USER = window.maltyGetUser(); if (USER) init(); }
   // Aucun compte identifie apres la verification : on renvoie vers la connexion
   // (plutot que d'afficher une page vide)
-  if (!USER) { window.location.href = 'login.html'; }
+  if (!USER) { window.location.href = 'login.html?next=espace-client.html'; }
 }, 2500);
 
 function init() {

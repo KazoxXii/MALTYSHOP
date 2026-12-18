@@ -160,7 +160,25 @@
       } catch (e) { return null; }
     })();
     var goTo = nextPage || 'index.html';
-    if (token && userEmail) { window.location.href = goTo; }
+
+    // Deja connecte : on ne redirige que si le serveur CONFIRME la session.
+    if (token && userEmail) {
+      fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'check', email: userEmail, token: token })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (d.ok) { window.location.href = goTo; }
+        else {
+          localStorage.removeItem('malty_token');
+          localStorage.removeItem('malty_email');
+          localStorage.removeItem('malty_user');
+        }
+      })
+      .catch(function() { /* hors ligne : on laisse la page ouverte */ });
+    }
 
     var pendingEmail = '';
 
@@ -229,9 +247,12 @@
       .then(function(r) { return r.json(); })
       .then(function(d) {
         if (d.ok) {
+          var u = d.user || {};
+          // Reference du compte : l'email saisi a l'inscription
+          u.email = pendingEmail || u.email;
           localStorage.setItem('malty_token', d.token);
-          localStorage.setItem('malty_email', d.user.email);
-          localStorage.setItem('malty_user', JSON.stringify(d.user));
+          localStorage.setItem('malty_email', u.email);
+          localStorage.setItem('malty_user', JSON.stringify(u));
           localStorage.removeItem('malty_guest');
           window.location.href = goTo;
         } else {

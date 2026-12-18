@@ -78,44 +78,64 @@
     return true;
   };
 
+  // Destination de retour : apres la connexion, on revient sur la page voulue
+  var returnUrl = 'login.html?next=' + encodeURIComponent(currentPage);
+  var loginUrl = returnUrl + '&erreur=session';
+
   // If not logged in: only pages outside publicPages require an account
   if (!token || !userEmail) {
     if (publicPages.indexOf(currentPage) === -1) {
-      window.location.href = 'login.html';
+      window.location.href = returnUrl;
     }
     return;
   }
 
-  // Verify token with API (silent check)
-  fetch('/api/auth', {
-    method: 'POST',
-    body: JSON.stringify({ action: 'check', email: userEmail, token: token }),
-    headers: { 'Content-Type': 'application/json' }
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(d) {
-    if (!d.ok) {
-      localStorage.removeItem('malty_token');
-      localStorage.removeItem('malty_email');
-      localStorage.removeItem('malty_user');
-      window.dispatchEvent(new CustomEvent('malty-auth-failed'));
-      if (publicPages.indexOf(currentPage) === -1) {
-        window.location.href = 'login.html';
+  function refuseSession() {
+    localStorage.removeItem('malty_token');
+    localStorage.removeItem('malty_email');
+    localStorage.removeItem('malty_user');
+    window.dispatchEvent(new CustomEvent('malty-auth-failed'));
+    if (publicPages.indexOf(currentPage) === -1) {
+      window.location.href = loginUrl;
+    }
+  }
+
+  // Verify token with API (silent check) — une seconde tentative avant d'abandonner
+  // (evite de deconnecter pour une requete echouee au vol).
+  function verifierSession(tentative) {
+    fetch('/api/auth', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'check', email: userEmail, token: token }),
+      headers: { 'Content-Type': 'application/json' }
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(d) {
+      if (d.ok) {
+        // Update user info in localStorage
+        localStorage.setItem('malty_user', JSON.stringify(d.user));
+        // Dispatch event for pages that need user info
+        window.dispatchEvent(new CustomEvent('malty-auth', { detail: d.user }));
+      } else if (tentative < 2) {
+        setTimeout(function() { verifierSession(tentative + 1); }, 800);
+      } else {
+        refuseSession();
       }
-    } else {
-      // Update user info in localStorage
-      localStorage.setItem('malty_user', JSON.stringify(d.user));
-      // Dispatch event for pages that need user info
-      window.dispatchEvent(new CustomEvent('malty-auth', { detail: d.user }));
-    }
-  })
-  .catch(function() {
-    // On network error, allow access (offline mode)
-    var user = localStorage.getItem('malty_user');
-    if (user) {
-      window.dispatchEvent(new CustomEvent('malty-auth', { detail: JSON.parse(user) }));
-    } else {
-      window.dispatchEvent(new CustomEvent('malty-auth-failed'));
-    }
-  });
+    })
+    .catch(function() {
+      // On network error, allow access (offline mode)
+      var user = localStorage.getItem('malty_user');
+      if (user) {
+        try {
+          window.dispatchEvent(new CustomEvent('malty-auth', { detail: JSON.parse(user) }));
+        } catch (e) {
+          refuseSession();
+        }
+      } else if (tentative < 2) {
+        setTimeout(function() { verifierSession(tentative + 1); }, 800);
+      } else {
+        refuseSession();
+      }
+    });
+  }
+  verifierSession(1);
 })();

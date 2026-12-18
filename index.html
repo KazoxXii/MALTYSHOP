@@ -887,11 +887,15 @@
     window.addEventListener('scroll', function() { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
 
     // Update auth button in navbar
-    (function updateNavAuth() {
-      var user = JSON.parse(localStorage.getItem('malty_user'));
-      var guest = localStorage.getItem('malty_guest');
+    function updateNavAuth() {
       var link = document.getElementById('nav-auth-link');
       if (!link) return;
+      var token = localStorage.getItem('malty_token');
+      var user = null;
+      try { user = JSON.parse(localStorage.getItem('malty_user')); } catch (e) { user = null; }
+      var guest = localStorage.getItem('malty_guest');
+      // Sans jeton, il n'y a pas de session : on n'affiche pas l'espace client
+      if (!token) user = null;
       var userName = (user && (user.nom || user.name)) || null;
       var avatar = localStorage.getItem('malty_avatar');
       if (userName) {
@@ -912,7 +916,11 @@
         link.textContent = 'Mon compte';
         link.href = 'login.html?next=espace-client.html';
       }
-    })();
+    }
+    updateNavAuth();
+    // Le bouton se met a jour des que la session est confirmee ou refusee
+    window.addEventListener('malty-auth', updateNavAuth);
+    window.addEventListener('malty-auth-failed', updateNavAuth);
 
     var observer = new IntersectionObserver(function(entries) { entries.forEach(function(entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); }); }, { threshold: 0.08 });
     var countObserver = new IntersectionObserver(function(entries) { entries.forEach(function(entry) { if (entry.isIntersecting) { var el = entry.target; if (el.dataset.static) { el.textContent = el.dataset.static; return; } var target = parseInt(el.getAttribute('data-count'), 10); if (target >= 0 && !el.dataset.animated) { el.dataset.animated = '1'; animateCount(el, target); } } }); }, { threshold: 0.5 });
