@@ -906,11 +906,11 @@
         link.className = 'btn btn-outline nav-cta nav-logged';
       } else if (guest) {
         link.textContent = 'Se connecter';
-        link.href = 'login.html';
+        link.href = 'login.html?next=espace-client.html';
         link.className = 'btn btn-outline nav-cta';
       } else {
         link.textContent = 'Mon compte';
-        link.href = 'login.html';
+        link.href = 'login.html?next=espace-client.html';
       }
     })();
 

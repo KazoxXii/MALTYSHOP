@@ -667,9 +667,13 @@ var MEDIA_KEY = '';
 
 /* ====== AUTH ====== */
 window.addEventListener('malty-auth', function(e) { USER = e.detail; init(); });
+window.addEventListener('malty-auth-failed', function() { window.location.href = 'login.html'; });
 setTimeout(function() {
   if (!USER && window.maltyGetUser) { USER = window.maltyGetUser(); if (USER) init(); }
-}, 400);
+  // Aucun compte identifie apres la verification : on renvoie vers la connexion
+  // (plutot que d'afficher une page vide)
+  if (!USER) { window.location.href = 'login.html'; }
+}, 2500);
 
 function init() {
   if (!USER) return;

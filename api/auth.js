@@ -83,6 +83,7 @@ module.exports = async function handler(req, res) {
   const action = b.action;
   const email = b.email;
   const password = b.password;
+  const token = b.token; // session envoyee par le navigateur (check / updateProfile / changePassword)
   const nom = b.nom;
   const phone = b.phone;
   const ip = req.headers['x-forwarded-for'] || 'Inconnu';
@@ -103,6 +104,11 @@ module.exports = async function handler(req, res) {
     await rSetEx('verify:' + em, { code: code, user: pendingUser, attempts: 0, expiresAt: expiresAt() }, VERIFY_TTL);
 
     var emailResult = await sendVerifyEmail(em, code);
+    if (!emailResult || emailResult.ok !== true) {
+      await rDel('verify:' + em);
+      notify('ECHEC D ENVOI EMAIL INSCRIPTION\n\nEmail: ' + em + '\nErreur: ' + ((emailResult && emailResult.error) || 'inconnue') + '\nDate: ' + now);
+      return res.status(502).json({ error: 'L\'email de vérification n\'a pas pu être envoyé. Réessayez dans quelques minutes.' });
+    }
 
     notify('NOUVELLE INSCRIPTION EN ATTENTE\n\nNom: ' + nom + '\nEmail: ' + em + '\nTel: ' + (phone || 'N/A') + '\nDate: ' + now + '\nIP: ' + ip);
 
@@ -150,7 +156,11 @@ module.exports = async function handler(req, res) {
     pending.expiresAt = expiresAt();
     await rSetEx('verify:' + em, pending, VERIFY_TTL);
 
-    await sendVerifyEmail(em, code);
+    var emailResult = await sendVerifyEmail(em, code);
+    if (!emailResult || emailResult.ok !== true) {
+      notify('ECHEC RENVOI CODE INSCRIPTION\n\nEmail: ' + em + '\nErreur: ' + ((emailResult && emailResult.error) || 'inconnue') + '\nDate: ' + now);
+      return res.status(502).json({ error: 'L\'email n\'a pas pu être envoyé. Réessayez dans quelques minutes.' });
+    }
 
     return res.status(200).json({ ok: true, message: 'Nouveau code envoyé' });
   }
@@ -284,7 +294,11 @@ module.exports = async function handler(req, res) {
         <p style="margin:4px 0 0;font-size:11px;color:#3a5a7a;">maltyprod.com</p>
       </div>
     </div>`;
-    await sendEmail(em, '[MALTY] Code de réinitialisation — ' + code, html);
+    var emailResult = await sendEmail(em, '[MALTY] Code de réinitialisation — ' + code, html);
+    if (!emailResult || emailResult.ok !== true) {
+      notify('ECHEC ENVOI EMAIL REINITIALISATION\n\nEmail: ' + em + '\nErreur: ' + ((emailResult && emailResult.error) || 'inconnue') + '\nDate: ' + now);
+      return res.status(502).json({ error: 'L\'email n\'a pas pu être envoyé. Réessayez dans quelques minutes.' });
+    }
     notify('RÉINITIALISATION MOT DE PASSE\n\nEmail: ' + em + '\nDate: ' + now + '\nIP: ' + ip);
     return res.status(200).json({ ok: true, message: 'Si cet email existe, un code de réinitialisation a été envoyé.' });
   }

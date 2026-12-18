@@ -152,7 +152,15 @@
   <script>
     var token = localStorage.getItem('malty_token');
     var userEmail = localStorage.getItem('malty_email');
-    if (token && userEmail) { window.location.href = 'index.html'; }
+    // Destination apres inscription : seule une page locale est acceptee
+    var nextPage = (function() {
+      try {
+        var v = new URLSearchParams(window.location.search).get('next');
+        return (v && /^[a-z0-9-]+\.html$/.test(v)) ? v : null;
+      } catch (e) { return null; }
+    })();
+    var goTo = nextPage || 'index.html';
+    if (token && userEmail) { window.location.href = goTo; }
 
     var pendingEmail = '';
 
@@ -225,7 +233,7 @@
           localStorage.setItem('malty_email', d.user.email);
           localStorage.setItem('malty_user', JSON.stringify(d.user));
           localStorage.removeItem('malty_guest');
-          window.location.href = 'index.html';
+          window.location.href = goTo;
         } else {
           errorEl.textContent = d.error || 'Code incorrect';
           errorEl.style.display = 'block';

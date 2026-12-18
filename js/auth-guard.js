@@ -98,6 +98,7 @@
       localStorage.removeItem('malty_token');
       localStorage.removeItem('malty_email');
       localStorage.removeItem('malty_user');
+      window.dispatchEvent(new CustomEvent('malty-auth-failed'));
       if (publicPages.indexOf(currentPage) === -1) {
         window.location.href = 'login.html';
       }
@@ -113,6 +114,8 @@
     var user = localStorage.getItem('malty_user');
     if (user) {
       window.dispatchEvent(new CustomEvent('malty-auth', { detail: JSON.parse(user) }));
+    } else {
+      window.dispatchEvent(new CustomEvent('malty-auth-failed'));
     }
   });
 })();
