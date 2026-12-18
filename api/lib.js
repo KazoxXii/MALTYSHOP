@@ -258,6 +258,22 @@ function verifyAction(action, id, signature) {
   return safeEqual(expected, String(signature));
 }
 
+// ---------------------------------------------------------------------
+// Jeton de service — écriture depuis MALTY Pilotage (ce Mac).
+// Le navigateur ne le voit jamais : server.py le lit dans portfolio.conf
+// et l'ajoute au moment du proxy. Comparaison à durée constante ; refusé
+// si la variable n'est pas définie (jamais de clé devinée).
+// Reconnu par les variables SITE_TOKEN ou PORTFOLIO_TOKEN.
+// ---------------------------------------------------------------------
+function hasServiceToken(req) {
+  const expected = process.env.SITE_TOKEN || process.env.PORTFOLIO_TOKEN || '';
+  if (!expected) return false;
+  const header = req.headers.authorization || '';
+  const match = /^Bearer\s+(.+)$/i.exec(String(header));
+  if (!match) return false;
+  return safeEqual(match[1].trim(), expected);
+}
+
 // =====================================================================
 // 4. MOTS DE PASSE — scrypt avec sel
 // ---------------------------------------------------------------------
@@ -364,7 +380,7 @@ Object.assign(module.exports, {
   ALLOWED_ORIGINS, resolveOrigin, setCors, json, ipOf, readCookies, setSessionCookie,
   // session
   JWT_SECRET, TOKEN_EXPIRY, safeEqual, hmac,
-  createAdminToken, verifyAdminToken, signAction, verifyAction,
+  createAdminToken, verifyAdminToken, signAction, verifyAction, hasServiceToken,
   // mots de passe
   hashPassword, legacyHash, verifyPassword, needsMigration,
   // email

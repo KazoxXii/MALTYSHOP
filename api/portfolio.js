@@ -10,7 +10,7 @@
 //      Le navigateur ne le voit jamais : il est lu dans un fichier local
 //      sur le Mac et ajouté au moment du proxy.
 const { sendTelegram } = require('./telegram');
-const { setCors, verifyAdminToken, safeEqual, rGet, rSet } = require('./lib');
+const { setCors, verifyAdminToken, hasServiceToken, rGet, rSet } = require('./lib');
 
 const KEY = 'portfolio:items';
 const MAX_ITEMS = 30;
@@ -21,18 +21,8 @@ function isAdmin(req) {
   return verifyAdminToken(m ? m[1] : null);
 }
 
-// Jeton de service : comparaison à durée constante, refusé si absent de la
-// configuration (on ne devine jamais une clé vide).
-function hasServiceToken(req) {
-  const expected = process.env.PORTFOLIO_TOKEN || '';
-  if (!expected) return false;
-  const header = req.headers.authorization || '';
-  const match = /^Bearer\s+(.+)$/i.exec(String(header));
-  if (!match) return false;
-  return safeEqual(match[1].trim(), expected);
-}
-
 function canWrite(req) {
+  // session admin du site, ou jeton de service injecté par Pilotage
   return isAdmin(req) || hasServiceToken(req);
 }
 

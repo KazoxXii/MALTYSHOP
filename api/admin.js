@@ -1,5 +1,5 @@
 // Socle partagé de l'API — voir api/lib/ (Redis, HTTP, session, notifications)
-const { getRedis, rGet: redisGet, rSet: redisSet, rDel: redisDel, setCors, readCookies, setSessionCookie, createAdminToken, verifyAdminToken, verifyAction, sendEmail } = require('./lib');
+const { getRedis, rGet: redisGet, rSet: redisSet, rDel: redisDel, setCors, readCookies, setSessionCookie, createAdminToken, verifyAdminToken, verifyAction, hasServiceToken, sendEmail } = require('./lib');
 const { sendTelegram } = require('./telegram');
 
 const ADMIN_USERNAME = (process.env.ADMIN_USERNAME || '').trim();
@@ -180,11 +180,90 @@ module.exports = async (req, res) => {
     }
   }
 
+  // ANNONCES DU SITE — lecture publique (le bandeau de maltyprod.com).
+  // Renvoie uniquement les annonces actives et non expirées.
+  if (req.method === 'GET' && action === 'notices') {
+    const all = (await redisGet('notice:items')) || [];
+    const items = Array.isArray(all) ? all : [];
+    const now = Date.now();
+    const active = items.filter(function (n) {
+      if (!n || n.active === false) return false;
+      if (n.expiresAt && Date.parse(n.expiresAt) <= now) return false;
+      return true;
+    });
+    // Une page en cache 30 s : le bandeau ne dépend pas d'un temps réel absolu,
+    // mais une annonce publiée doit apparaître rapidement sur le site.
+    res.setHeader('Cache-Control', 'public, max-age=30');
+    return res.status(200).json({ notices: active });
+  }
+
   // ZONE PROTÉGÉE — toutes les actions ci-dessous exigent une session admin valide
   const token = readCookies(req).admin_token || null;
 
-  if (!verifyAdminToken(token)) {
+  // Écriture des annonces : session admin (le site) OU jeton de service
+  // (MALTY Pilotage, qui l'injecte depuis son serveur local). Les deux sont
+  // vérifiés ici, avant toute autre action d'administration.
+  const noticeAdmin = ['noticeAdd', 'noticeDel', 'noticeList'].indexOf(action) !== -1;
+  if (!verifyAdminToken(token) && !(noticeAdmin && hasServiceToken(req))) {
     return res.status(401).json({ error: 'Non autorisé' });
+  }
+
+  // ---- Annonces du site (écriture) ----
+
+  if (req.method === 'POST' && action === 'noticeAdd') {
+    const b = req.body || {};
+    const title = String(b.title || '').trim().slice(0, 120);
+    const message = String(b.message || '').trim().slice(0, 400);
+    const level = ['info', 'warning', 'danger'].indexOf(b.level) >= 0 ? b.level : 'info';
+    if (!title || !message) return res.status(400).json({ error: 'Titre et message requis' });
+
+    let expiresAt = null;
+    if (b.expiresAt) {
+      const t = Date.parse(b.expiresAt);
+      if (isNaN(t)) return res.status(400).json({ error: 'Date de fin invalide' });
+      expiresAt = new Date(t).toISOString();
+    }
+
+    const items = (await redisGet('notice:items')) || [];
+    const list = Array.isArray(items) ? items : [];
+    const notice = {
+      id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      title: title,
+      message: message,
+      level: level,
+      expiresAt: expiresAt,
+      active: true,
+      createdAt: new Date().toISOString()
+    };
+    list.push(notice);
+    if (list.length > 20) list.shift();
+    await redisSet('notice:items', list);
+
+    await sendTelegram(
+      'ANNONCE PUBLIÉE SUR LE SITE\n\n' + title + '\n' + message +
+      (expiresAt ? '\nJusqu\'au ' + new Date(expiresAt).toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }) : '\nSans date de fin') +
+      '\n' + new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })
+    );
+    return res.status(200).json({ ok: true, notice: notice });
+  }
+
+  if (req.method === 'POST' && action === 'noticeDel') {
+    const id = String((req.body || {}).id || '');
+    if (!id) return res.status(400).json({ error: 'id requis' });
+    const items = (await redisGet('notice:items')) || [];
+    const list = Array.isArray(items) ? items : [];
+    const idx = list.findIndex(function (n) { return n && n.id === id; });
+    if (idx < 0) return res.status(404).json({ error: 'Annonce introuvable' });
+    const removed = list.splice(idx, 1)[0];
+    await redisSet('notice:items', list);
+    await sendTelegram('ANNONCE RETIRÉE DU SITE\n\n' + (removed.title || '') + '\n' + new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' }));
+    return res.status(200).json({ ok: true, removed: removed });
+  }
+
+  // Liste complète (y compris expirées / inactives) — pour la gestion.
+  if (req.method === 'GET' && action === 'noticeList') {
+    const items = (await redisGet('notice:items')) || [];
+    return res.status(200).json({ notices: Array.isArray(items) ? items : [] });
   }
 
   // ---- Actions d'administration (protégées) ----
