@@ -45,6 +45,83 @@ async function call(method, action, body, bearer) {
   return res;
 }
 
+// --- Simulations pour api/maintenance.js (Redis + emails + Telegram) ---
+const memStore = new Map();
+const mailsClient = [];
+const tgRecues = [];
+
+async function simuleMaintenance() {
+  process.env.KV_REST_API_URL = 'https://redis-de-test.example';
+  process.env.KV_REST_API_TOKEN = 'token-redis-de-test';
+
+  // fetch → Redis en memoire (meme protocole que Upstash : /get/<cle>, /set/<cle>)
+  const vraiFetch = global.fetch;
+  global.fetch = async function (url, opts) {
+    const u = String(url);
+    if (u.indexOf('/set/') !== -1) {
+      memStore.set(decodeURIComponent(u.slice(u.indexOf('/set/') + 5)), opts && opts.body);
+      return { json: async function () { return { result: 'OK' }; } };
+    }
+    if (u.indexOf('/get/') !== -1) {
+      const key = decodeURIComponent(u.slice(u.indexOf('/get/') + 5));
+      const brut = memStore.has(key) ? memStore.get(key) : null;
+      let val = brut;
+      if (typeof brut === 'string') { try { val = JSON.parse(brut); } catch (e) { val = brut; } }
+      return { json: async function () { return { result: val }; } };
+    }
+    return { json: async function () { return { result: null }; } };
+  };
+
+  // nodemailer + telegram simules AVANT le chargement de l'API
+  const nodemailerPath = require.resolve('nodemailer', { paths: [API] });
+  const telegramPath = require.resolve(API + 'telegram.js');
+  const cacheAvant1 = require.cache[nodemailerPath];
+  const cacheAvant2 = require.cache[telegramPath];
+  require.cache[nodemailerPath] = {
+    id: nodemailerPath, filename: nodemailerPath, loaded: true, exports: {
+      createTransport: function () {
+        return {
+          sendMail: async function (m) {
+            if (String(m.to).indexOf('client-test@') === 0) mailsClient.push(m);
+            return { messageId: 'msg-' + (mailsClient.length + tgRecues.length) };
+          }
+        };
+      }
+    }
+  };
+  require.cache[telegramPath] = {
+    id: telegramPath, filename: telegramPath, loaded: true, exports: {
+      notifyMaintenanceRequest: async function (payload, id) { tgRecues.push({ payload: payload, id: id }); }
+    }
+  };
+  delete require.cache[require.resolve(API + 'maintenance.js')];
+  const maintenance = require(API + 'maintenance.js');
+
+  const res = makeRes();
+  await maintenance({
+    method: 'POST',
+    headers: { origin: 'https://www.maltyprod.com' },
+    body: {
+      clientName: 'Client Test',
+      clientEmail: 'client-test@example.com',
+      type: 'modification',
+      description: 'Je souhaite modifier la page tarifs',
+      priority: 'high'
+    }
+  }, res);
+
+  // Restauration a faire APRES l'lecture admin (le meme fetch simule sert aux deux)
+  const restaurer = function () {
+    global.fetch = vraiFetch;
+    if (cacheAvant1) require.cache[nodemailerPath] = cacheAvant1; else delete require.cache[nodemailerPath];
+    if (cacheAvant2) require.cache[telegramPath] = cacheAvant2; else delete require.cache[telegramPath];
+    delete require.cache[require.resolve(API + 'maintenance.js')];
+    delete process.env.KV_REST_API_URL;
+    delete process.env.KV_REST_API_TOKEN;
+  };
+  return { res: res, restaurer: restaurer };
+}
+
 (async () => {
   console.log('\n1. Lecture publique');
   let r = await call('GET', 'notices');
@@ -93,6 +170,35 @@ async function call(method, action, body, bearer) {
   }
   r = await call('POST', 'deleteAllUsers', {}, process.env.PORTFOLIO_TOKEN);
   check('deleteAllUsers avec jeton → 401', r.statusCode === 401, r.body);
+
+  console.log('\n6. Une demande envoyee depuis l\'espace client atterrit dans la liste du Pilotage');
+  // Meme chemin que espace-client.html : POST /api/maintenance avec
+  // { clientName, clientEmail, type, description, priority }.
+  const sim = await simuleMaintenance();
+  check('POST /api/maintenance → 200', sim.res.statusCode === 200, sim.res.body);
+
+  // Lecture de la meme liste que le dashboard (session admin)
+  const { createAdminToken } = require(API + 'lib.js');
+  const cookieAdmin = 'admin_token=' + createAdminToken('admin', 'pass', 'admin', 'pass');
+  const resReq = makeRes();
+  await admin({
+    method: 'GET', url: '/api/admin?action=requests',
+    headers: { host: 'www.maltyprod.com', cookie: cookieAdmin }
+  }, resReq);
+  sim.restaurer();
+  check('requests admin → 200', resReq.statusCode === 200, resReq.body);
+  const liste = (resReq.body && resReq.body.requests) || [];
+  const trouvee = liste.find(function (x) { return x && x.email === 'client-test@example.com'; });
+  check('la demande est lisible dans le Pilotage', Boolean(trouvee), liste.map(function (x) { return x && x.email; }));
+  check('nom du client conserve', trouvee && trouvee.nom === 'Client Test', trouvee);
+  check('message conserve', trouvee && trouvee.message === 'Je souhaite modifier la page tarifs', trouvee);
+  check('type en francais', trouvee && trouvee.type === 'Maintenance — Modification', trouvee && trouvee.type);
+  check('priorite conservee', trouvee && trouvee.priority === 'high', trouvee && trouvee.priority);
+  check('statut en attente', trouvee && trouvee.status === 'pending', trouvee && trouvee.status);
+  check('date renseignee', Boolean(trouvee && trouvee.date), trouvee && trouvee.date);
+  check('id present (pour repondre depuis le Pilotage)', Boolean(trouvee && trouvee.id), trouvee && trouvee.id);
+  check('confirmation envoyee au client', mailsClient.length === 1 && mailsClient[0].to === 'client-test@example.com', mailsClient.length);
+  check('notification Telegram envoyee', tgRecues.length === 1, tgRecues.length);
 
   console.log('\n' + ok + ' OK / ' + ko + ' KO');
   process.exit(ko ? 1 : 0);
