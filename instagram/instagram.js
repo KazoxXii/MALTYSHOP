@@ -20,7 +20,10 @@ const ENV = path.join(DIR, '.env');
 const FILE = path.join(DIR, 'file-attente.json');
 const LOG = path.join(DIR, 'journal.log');
 const IMAGES_URL = 'https://www.maltyprod.com/ig/';
-const API = 'https://graph.instagram.com/v23.0';
+// Deux types de clés : « IG… » (connexion Instagram, graph.instagram.com, 60 jours)
+// ou « EAA… » (connexion unifiée Meta / utilisateur système, graph.facebook.com, sans expiration).
+const apiFor = (t) => (t.startsWith('EAA') ? 'https://graph.facebook.com/v23.0' : 'https://graph.instagram.com/v23.0');
+let API = 'https://graph.instagram.com/v23.0';
 
 function log(m) { const l = `[${new Date().toISOString()}] ${m}`; console.log(l); fs.appendFileSync(LOG, l + '\n'); }
 function env() {
@@ -46,6 +49,8 @@ async function call(method, url, params) {
 // Le jeton longue durée vaut 60 jours : on le renouvelle quand il a plus de 7 jours.
 async function token() {
   const e = env();
+  API = apiFor(e.INSTAGRAM_TOKEN);
+  if (e.INSTAGRAM_TOKEN.startsWith('EAA')) return e.INSTAGRAM_TOKEN; // utilisateur système : n'expire pas
   const age = e.INSTAGRAM_TOKEN_DATE ? (Date.now() - Date.parse(e.INSTAGRAM_TOKEN_DATE)) / 864e5 : 99;
   if (age > 7) {
     try {
@@ -59,8 +64,21 @@ async function token() {
 
 async function verifier() {
   const t = await token();
-  const me = await call('GET', API + '/me', { fields: 'user_id,username,account_type', access_token: t });
-  console.log(`Connecté à @${me.username} (${me.account_type}), id ${me.user_id}`);
+  let me;
+  if (!t.startsWith('EAA')) {
+    me = await call('GET', API + '/me', { fields: 'user_id,username,account_type', access_token: t });
+  } else {
+    const id = env().INSTAGRAM_USER_ID;
+    if (id) me = await call('GET', `${API}/${id}`, { fields: 'id,username', access_token: t });
+    else {
+      const pages = await call('GET', API + '/me/accounts', { fields: 'instagram_business_account{id,username}', access_token: t }).catch(() => ({ data: [] }));
+      const ig = (pages.data || []).map((x) => x.instagram_business_account).find(Boolean);
+      if (!ig) throw new Error('Compte Instagram introuvable avec cette clé : ajoute INSTAGRAM_USER_ID=... dans le .env');
+      me = ig;
+    }
+    me.user_id = me.id;
+  }
+  console.log(`Connecté à @${me.username}, id ${me.user_id}`);
   return { me, t };
 }
 
