@@ -9,3 +9,4 @@ archive/
 tests/
 *.log
 .DS_Store
+prospection/
