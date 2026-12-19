@@ -19,7 +19,7 @@ module.exports = {
 
   signature: {
     prenom: 'Malty',
-    email: 'maltyz@outlook.fr',
+    email: 'contact@maltyprod.com',
     site: 'https://www.maltyprod.com'
   }
 };
