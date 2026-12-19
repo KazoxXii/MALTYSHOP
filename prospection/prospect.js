@@ -279,7 +279,7 @@ function rediger(p, relance) {
 const BRAND = { ink: '#062e8f', accent: '#0036b4', bg: '#f4f1ea', text: '#1d1c18', muted: '#6b6558', soft: '#eef2fc', border: '#e4dfd3' };
 function emailHtml({ relance, p, constat, points, sig, optout, sansSite }) {
   const site = CFG.signature.site;
-  const logo = site + '/img/logo-malty-mark.png';
+  const logo = '{{LOGO}}'; // remplacé par l'image intégrée à l'envoi (cid) ou par l'URL pour les aperçus
   const font = "font-family:'Inter',Helvetica,Arial,sans-serif;";
   const titre = "font-family:'Sora','Inter',Helvetica,Arial,sans-serif;";
   const para = (t) => `<p style="margin:0 0 16px;${font}font-size:15px;line-height:1.65;color:${BRAND.text}">${t}</p>`;
@@ -310,11 +310,12 @@ function emailHtml({ relance, p, constat, points, sig, optout, sansSite }) {
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(relance ? 'Petit rappel au sujet de votre site internet' : points.join(' ').slice(0, 110))}</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.bg}"><tr><td align="center" style="padding:28px 12px">
  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid ${BRAND.border}">
-  <tr><td style="background:${BRAND.ink};padding:22px 32px">
+  <tr><td style="background:#ffffff;padding:26px 32px 22px">
    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td valign="middle"><img src="${logo}" width="36" height="41" alt="MALTY" style="display:block;border:0"></td>
-    <td valign="middle" style="padding-left:12px"><div style="${titre}font-size:18px;font-weight:700;letter-spacing:.14em;color:#ffffff">MALTY</div><div style="${font}font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#aeb9d6">Création de sites web · ${esc(CFG.ville)}</div></td>
+    <td valign="middle"><img src="${logo}" width="49" height="56" alt="MALTY" style="display:block;border:0;width:49px;height:56px"></td>
+    <td valign="middle" style="padding-left:14px"><div style="${titre}font-size:22px;font-weight:700;letter-spacing:.16em;color:${BRAND.ink};line-height:1.1">MALTY</div><div style="${font}font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${BRAND.muted};margin-top:4px">Création de sites web · ${esc(CFG.ville)}</div></td>
    </tr></table></td></tr>
+  <tr><td style="height:4px;line-height:4px;font-size:0;background:${BRAND.accent};background-image:linear-gradient(90deg,#0036b4,#2f8bff,#18d4f5)">&nbsp;</td></tr>
   <tr><td style="padding:32px 32px 26px">${corps}${signature}</td></tr>
  </table>
  <p style="max-width:560px;margin:18px auto 0;${font}font-size:11px;line-height:1.5;color:${BRAND.muted};text-align:center">${esc(optout)}</p>
@@ -345,7 +346,9 @@ function options(m, to) {
   return {
     from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`,
     replyTo: CFG.signature.email,
-    to, subject: m.subject, text: m.text, html: m.html,
+    to, subject: m.subject, text: m.text,
+    html: m.html.split('{{LOGO}}').join('cid:logo@maltyprod.com'),
+    attachments: [{ filename: 'malty.png', path: path.join(__dirname, 'logo-email.png'), cid: 'logo@maltyprod.com' }],
     headers: { 'List-Unsubscribe': `<mailto:${CFG.signature.email}?subject=STOP>` }
   };
 }
@@ -417,8 +420,8 @@ async function auto(o) {
 function apercu() {
   const db = loadDb(); const c = cibles(db);
   const ex = [c.find((p) => segment(p) === 'sans_site'), c.find((p) => segment(p) === 'site_a_refaire' && p.audit.defauts.length > 1) || c.find((p) => segment(p) === 'site_a_refaire')].filter(Boolean);
-  ex.forEach((p, i) => { fs.writeFileSync(path.join(DATA_DIR, `apercu-${i + 1}.html`), rediger(p).html); });
-  if (ex[0]) fs.writeFileSync(path.join(DATA_DIR, 'apercu-relance.html'), rediger(ex[0], true).html);
+  ex.forEach((p, i) => { fs.writeFileSync(path.join(DATA_DIR, `apercu-${i + 1}.html`), rediger(p).html.split('{{LOGO}}').join(CFG.signature.site + '/img/logo-malty-mark.png')); });
+  if (ex[0]) fs.writeFileSync(path.join(DATA_DIR, 'apercu-relance.html'), rediger(ex[0], true).html.split('{{LOGO}}').join(CFG.signature.site + '/img/logo-malty-mark.png'));
   console.log('Aperçus écrits dans', DATA_DIR);
 }
 
