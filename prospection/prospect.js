@@ -291,6 +291,18 @@ function transport() {
 }
 function envoyesAujourdhui(db) { return db.envois.filter((e) => e.date.startsWith(today())).length; }
 
+// Email en texte brut, comme un message écrit à la main : pas de HTML, pas de pixel
+// de suivi, pas de lien réécrit. C'est ce qui passe le mieux les filtres anti-spam
+// pour un premier contact. En-têtes de désinscription reconnus par Gmail et Outlook.
+function options(m, to) {
+  return {
+    from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`,
+    replyTo: CFG.signature.email,
+    to, subject: m.subject, text: m.text,
+    headers: { 'List-Unsubscribe': `<mailto:${CFG.signature.email}?subject=STOP>` }
+  };
+}
+
 async function envoyerLot(db, liste, relance, o) {
   const plafond = Math.min(+(o.max || CFG.maxParJour), CFG.maxParJour) - envoyesAujourdhui(db);
   liste = liste.slice(0, Math.max(0, plafond));
@@ -303,7 +315,7 @@ async function envoyerLot(db, liste, relance, o) {
   for (const p of liste) {
     const m = rediger(p, relance);
     try {
-      await t.sendMail({ from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`, replyTo: CFG.signature.email, to: m.to, subject: m.subject, text: m.text, html: m.html });
+      await t.sendMail(options(m, m.to));
       p.statut = relance ? 'relance' : 'contacte';
       p[relance ? 'relanceLe' : 'contacteLe'] = new Date().toISOString();
       db.envois.push({ date: new Date().toISOString(), id: p.id, email: p.email, relance: !!relance });
@@ -344,7 +356,7 @@ async function test(o) {
   const db = loadDb(); const p = cibles(db)[0];
   if (!p) throw new Error('Aucun prospect à contacter pour l\'exemple');
   const m = rediger(p);
-  const info = await transport().sendMail({ from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`, to: o.a || CFG.signature.email, subject: '[TEST] ' + m.subject, text: m.text, html: m.html });
+  const info = await transport().sendMail(options(m, o.a || CFG.signature.email));
   console.log('Email de test envoyé à', o.a || CFG.signature.email, '—', info.response);
 }
 
