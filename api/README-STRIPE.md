@@ -35,7 +35,7 @@ STRIPE_PRICE_PREMIUM=price_xxxxx
 ### 4. Configurer le Webhook
 
 1. Dashboard Stripe → Webhooks → Ajouter un endpoint
-2. URL : `https://maltyshop.vercel.app/api/webhook`
+2. URL : `https://www.maltyprod.com/api/webhook`
 3. Événements à écouter :
    - `checkout.session.completed`
    - `invoice.paid`
