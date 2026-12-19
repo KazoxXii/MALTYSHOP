@@ -5,5 +5,6 @@ Disallow: /assets/
 Allow: /assets/google-ads-square.png
 Disallow: /pikbowl/
 Disallow: /admin.html
+Disallow: /ig/
 
 Sitemap: https://www.maltyprod.com/sitemap.xml
