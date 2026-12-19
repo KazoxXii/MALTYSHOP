@@ -1,6 +1,6 @@
 # MALTY
 
-> MALTY est un créateur de sites web freelance basé à Lyon (France). Il réalise des sites vitrine, des landing pages, des portfolios, des sites sur-mesure et des applications mobiles pour les artisans, commerçants, indépendants et petites entreprises, à Lyon et partout en France à distance. Prix fixes, sans abonnement.
+> MALTY est un créateur de sites web freelance basé à Grenoble (France). Il réalise des sites vitrine, des landing pages, des portfolios, des sites sur-mesure et des applications mobiles pour les artisans, commerçants, indépendants et petites entreprises, à Grenoble et partout en France à distance. Prix fixes, sans abonnement.
 
 ## Offre et tarifs (prix fixes)
 
@@ -16,7 +16,7 @@
 ## Pages principales
 
 - [Accueil, packs et FAQ](https://www.maltyprod.com/)
-- [Création de site web à Lyon](https://www.maltyprod.com/creation-site-web-lyon.html)
+- [Création de site web à Grenoble](https://www.maltyprod.com/creation-site-web-grenoble.html)
 - [Maintenance de site web](https://www.maltyprod.com/maintenance.html)
 - [Combien coûte un site web en 2026 ?](https://www.maltyprod.com/blog/combien-coute-site-web-2026.html)
 - [Comment avoir un site optimisé pour Google ?](https://www.maltyprod.com/blog/site-web-optimise-google.html)
