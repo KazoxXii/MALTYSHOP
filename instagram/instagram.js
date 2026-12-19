@@ -71,8 +71,12 @@ async function verifier() {
     const id = env().INSTAGRAM_USER_ID;
     if (id) me = await call('GET', `${API}/${id}`, { fields: 'id,username', access_token: t });
     else {
-      const pages = await call('GET', API + '/me/accounts', { fields: 'instagram_business_account{id,username}', access_token: t }).catch(() => ({ data: [] }));
-      const ig = (pages.data || []).map((x) => x.instagram_business_account).find(Boolean);
+      const a = await call('GET', API + '/me/assigned_instagram_accounts', { fields: 'id,username', access_token: t }).catch(() => ({ data: [] }));
+      let ig = (a.data || [])[0];
+      if (!ig) {
+        const pages = await call('GET', API + '/me/accounts', { fields: 'instagram_business_account{id,username}', access_token: t }).catch(() => ({ data: [] }));
+        ig = (pages.data || []).map((x) => x.instagram_business_account).find(Boolean);
+      }
       if (!ig) throw new Error('Compte Instagram introuvable avec cette clé : ajoute INSTAGRAM_USER_ID=... dans le .env');
       me = ig;
     }
