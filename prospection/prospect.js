@@ -303,7 +303,7 @@ function emailHtml({ relance, p, constat, points, sig, optout, sansSite }) {
   }
   corps += para('Bonne journée,');
   const signature = `<table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid ${BRAND.border};padding-top:18px;margin-top:6px;width:100%"><tr>
-    <td width="52" valign="top" style="padding-top:18px"><img src="${logo}" width="40" height="46" alt="MALTY" style="display:block;border:0"></td>
+    <td width="52" valign="top" style="padding-top:18px"><img src="${logo}" width="40" height="46" alt="M" style="display:block;border:0;${titre}font-size:30px;font-weight:800;color:${BRAND.accent}"></td>
     <td valign="top" style="padding-top:18px;${font}font-size:13px;line-height:1.55;color:${BRAND.muted}"><div style="${titre}font-size:16px;font-weight:700;color:${BRAND.text}">${esc(sig[0])}</div>${esc(sig[1])}<br><a href="${site}" style="color:${BRAND.accent};text-decoration:none">maltyprod.com</a> · <a href="mailto:${CFG.signature.email}" style="color:${BRAND.accent};text-decoration:none">${esc(CFG.signature.email)}</a></td></tr></table>`;
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>MALTY</title></head>
 <body style="margin:0;padding:0;background:${BRAND.bg}">
@@ -312,7 +312,7 @@ function emailHtml({ relance, p, constat, points, sig, optout, sansSite }) {
  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid ${BRAND.border}">
   <tr><td style="background:#ffffff;padding:26px 32px 22px">
    <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-    <td valign="middle"><img src="${logo}" width="49" height="56" alt="MALTY" style="display:block;border:0;width:49px;height:56px"></td>
+    <td valign="middle" width="56" height="56" align="center" style="width:56px;height:56px;background:${BRAND.soft};border:1px solid #d6e0f7;border-radius:12px"><img src="${logo}" width="40" height="46" alt="M" style="display:block;margin:0 auto;border:0;width:40px;height:46px;${titre}font-size:34px;font-weight:800;line-height:46px;color:${BRAND.accent};text-align:center"></td>
     <td valign="middle" style="padding-left:14px"><div style="${titre}font-size:22px;font-weight:700;letter-spacing:.16em;color:${BRAND.ink};line-height:1.1">MALTY</div><div style="${font}font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${BRAND.muted};margin-top:4px">Création de sites web · ${esc(CFG.ville)}</div></td>
    </tr></table></td></tr>
   <tr><td style="height:4px;line-height:4px;font-size:0;background:${BRAND.accent};background-image:linear-gradient(90deg,#0036b4,#2f8bff,#18d4f5)">&nbsp;</td></tr>
