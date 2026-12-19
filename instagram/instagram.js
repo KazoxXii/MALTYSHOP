@@ -149,6 +149,14 @@ async function publier(o) {
 
 const [cmd, ...rest] = process.argv.slice(2);
 const o = {}; for (let i = 0; i < rest.length; i++) if (rest[i].startsWith('--')) o[rest[i].slice(2)] = rest[i + 1] && !rest[i + 1].startsWith('--') ? rest[++i] : true;
-const CMDS = { verifier, etat, publier };
+async function story(o) {
+  const db = load(); const p = db.posts.find((x) => x.id === o.id);
+  if (!p || !p.story) throw new Error('Post ou story introuvable : ' + o.id);
+  const { me, t } = await verifier();
+  await publierMedia(me, t, { media_type: 'STORIES', image_url: await enLigne(p.story) }, 20);
+  p.storyPubliee = new Date().toISOString(); fs.writeFileSync(FILE, JSON.stringify(db, null, 1));
+  log(`Story publiée pour ${p.id}`);
+}
+const CMDS = { verifier, etat, publier, story };
 if (!CMDS[cmd]) { console.log('Commandes : verifier | etat | publier [--id post-03]'); process.exit(1); }
 Promise.resolve(CMDS[cmd](o)).catch((e) => { log('ERREUR ' + cmd + ' : ' + e.message); process.exit(1); });
