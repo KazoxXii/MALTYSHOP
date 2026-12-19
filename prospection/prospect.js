@@ -250,11 +250,13 @@ function de(nom) {
 function rediger(p, relance) {
   const s = segment(p);
   const nom = p.nom;
-  let constat;
+  let constat, points;
   const requete = p.categorieConnue ? `« ${p.categorie} ${p.ville} »` : `votre activité à ${p.ville}`;
   if (s === 'sans_site') constat = `j'ai cherché ${nom} en ligne et je n'ai pas trouvé de site internet. Quand quelqu'un cherche ${requete} sur Google, ce sont donc d'autres adresses qui ressortent.`;
+  if (s === 'sans_site') points = [`Je n'ai pas trouvé de site internet pour ${nom}.`, `Quand quelqu'un cherche ${requete} sur Google, ce sont donc d'autres adresses qui ressortent.`];
   else {
     const d = p.audit.defauts.slice(0, 2).map((k) => k === 'ancien' ? `le bas de page affiche encore « © ${p.audit.annee} », ce qui donne l'impression d'un site qui n'est plus suivi` : PHRASES[k]);
+    points = d.map((t) => t.charAt(0).toUpperCase() + t.slice(1) + '.');
     constat = `j'ai regardé le site ${de(nom)} et j'ai remarqué ${d.length > 1 ? 'deux choses : ' + d.join(' ; et ') : 'que ' + d[0]}.`.replace(/que il /, "qu'il ").replace(/que le bas/, 'que le bas');
   }
   const subject = relance ? `Re: ${nom} — votre site internet` : `${nom} — votre site internet`;
@@ -266,11 +268,57 @@ function rediger(p, relance) {
   const sig = [CFG.signature.prenom, `Créateur de sites web à ${CFG.ville}`, CFG.signature.site, CFG.signature.email];
   const optout = `Vous recevez ce message car votre adresse est publiée pour votre activité professionnelle. Pour ne plus être contacté, répondez simplement « STOP ».`;
   const text = [...corps, '', ...sig, '', optout].join('\n');
-  const html = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222">' +
-    corps.map((l) => l ? `<p style="margin:0 0 4px">${esc(l)}</p>` : '<br>').join('') +
-    `<p style="margin:16px 0 0">${sig.map(esc).join('<br>')}</p>` +
-    `<p style="margin:20px 0 0;font-size:11px;color:#888">${esc(optout)}</p></div>`;
+  const html = emailHtml({ relance, p, constat, points, sig, optout, sansSite: s === 'sans_site' });
   return { to: p.email, subject, text, html };
+}
+
+
+// ---------------------------------------------------------------- modèle HTML aux couleurs du site
+// Tableaux et styles en ligne : c'est la seule mise en page que Gmail, Outlook et Apple Mail
+// affichent tous correctement. Le logo est chargé depuis maltyprod.com.
+const BRAND = { ink: '#062e8f', accent: '#0036b4', bg: '#f4f1ea', text: '#1d1c18', muted: '#6b6558', soft: '#eef2fc', border: '#e4dfd3' };
+function emailHtml({ relance, p, constat, points, sig, optout, sansSite }) {
+  const site = CFG.signature.site;
+  const logo = site + '/img/logo-malty-mark.png';
+  const font = "font-family:'Inter',Helvetica,Arial,sans-serif;";
+  const titre = "font-family:'Sora','Inter',Helvetica,Arial,sans-serif;";
+  const para = (t) => `<p style="margin:0 0 16px;${font}font-size:15px;line-height:1.65;color:${BRAND.text}">${t}</p>`;
+  const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+  let corps;
+  if (relance) {
+    corps = para('Bonjour,') +
+      para(`Je me permets de revenir vers vous au sujet de mon message de la semaine dernière sur le site ${esc(de(p.nom))}.`) +
+      para('Si le sujet vous intéresse, une réponse d\'une ligne suffit : je vous envoie une proposition adaptée, sans engagement.');
+  } else {
+    const prix = (v, l) => `<td align="center" style="padding:14px 6px;border:1px solid ${BRAND.border};border-radius:6px;background:#ffffff"><div style="${titre}font-size:22px;font-weight:700;color:${BRAND.accent};line-height:1">${v}</div><div style="${font}font-size:11px;color:${BRAND.muted};text-transform:uppercase;letter-spacing:.08em;margin-top:6px">${l}</div></td>`;
+    corps = para('Bonjour,') +
+      para(`Je suis ${esc(CFG.signature.prenom)}, créateur de sites web à ${esc(CFG.ville)}. En parcourant les commerces et entreprises de ${esc(p.ville)} sur Google, j'ai étudié ${sansSite ? 'la présence en ligne' : 'le site'} ${esc(de(p.nom))} :`) +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 20px"><tr><td style="background:${BRAND.soft};border-left:4px solid ${BRAND.accent};border-radius:4px;padding:16px 18px">
+        <div style="${font}font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:${BRAND.accent};margin-bottom:6px">Ce que j'ai constaté</div>
+        ${points.map((t) => `<div style="${font}font-size:15px;line-height:1.6;color:${BRAND.text};margin:2px 0">${points.length > 1 && !sansSite ? '&bull;&nbsp; ' : ''}${esc(t)}</div>`).join('')}</td></tr></table>` +
+      para('Je crée des sites rapides, adaptés au mobile et pensés pour Google, à prix fixe et sans abonnement, livrés en quelques jours.') +
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="6" style="margin:0 0 22px"><tr>${prix('150 €', 'Page unique')}${prix('600 €', 'Site vitrine')}${prix('0 €', 'Abonnement')}</tr></table>` +
+      para('Si vous voulez, je vous montre <strong>gratuitement</strong> à quoi pourrait ressembler votre site. Il suffit de répondre à cet email.') +
+      `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:4px 0 22px"><tr><td style="background:${BRAND.accent};border-radius:6px"><a href="${site}/#portfolio" style="display:inline-block;padding:13px 24px;${font}font-size:14px;font-weight:600;color:#ffffff;text-decoration:none">Voir des exemples de sites &rarr;</a></td></tr></table>`;
+  }
+  corps += para('Bonne journée,');
+  const signature = `<table role="presentation" cellpadding="0" cellspacing="0" style="border-top:1px solid ${BRAND.border};padding-top:18px;margin-top:6px;width:100%"><tr>
+    <td width="52" valign="top" style="padding-top:18px"><img src="${logo}" width="40" height="46" alt="MALTY" style="display:block;border:0"></td>
+    <td valign="top" style="padding-top:18px;${font}font-size:13px;line-height:1.55;color:${BRAND.muted}"><div style="${titre}font-size:16px;font-weight:700;color:${BRAND.text}">${esc(sig[0])}</div>${esc(sig[1])}<br><a href="${site}" style="color:${BRAND.accent};text-decoration:none">maltyprod.com</a> · <a href="mailto:${CFG.signature.email}" style="color:${BRAND.accent};text-decoration:none">${esc(CFG.signature.email)}</a></td></tr></table>`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>MALTY</title></head>
+<body style="margin:0;padding:0;background:${BRAND.bg}">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0">${esc(relance ? 'Petit rappel au sujet de votre site internet' : points.join(' ').slice(0, 110))}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${BRAND.bg}"><tr><td align="center" style="padding:28px 12px">
+ <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid ${BRAND.border}">
+  <tr><td style="background:${BRAND.ink};padding:22px 32px">
+   <table role="presentation" cellpadding="0" cellspacing="0"><tr>
+    <td valign="middle"><img src="${logo}" width="36" height="41" alt="MALTY" style="display:block;border:0"></td>
+    <td valign="middle" style="padding-left:12px"><div style="${titre}font-size:18px;font-weight:700;letter-spacing:.14em;color:#ffffff">MALTY</div><div style="${font}font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#aeb9d6">Création de sites web · ${esc(CFG.ville)}</div></td>
+   </tr></table></td></tr>
+  <tr><td style="padding:32px 32px 26px">${corps}${signature}</td></tr>
+ </table>
+ <p style="max-width:560px;margin:18px auto 0;${font}font-size:11px;line-height:1.5;color:${BRAND.muted};text-align:center">${esc(optout)}</p>
+</td></tr></table></body></html>`;
 }
 
 function emails(o) {
@@ -291,14 +339,13 @@ function transport() {
 }
 function envoyesAujourdhui(db) { return db.envois.filter((e) => e.date.startsWith(today())).length; }
 
-// Email en texte brut, comme un message écrit à la main : pas de HTML, pas de pixel
-// de suivi, pas de lien réécrit. C'est ce qui passe le mieux les filtres anti-spam
-// pour un premier contact. En-têtes de désinscription reconnus par Gmail et Outlook.
+// Email aux couleurs de MALTY (HTML) avec sa version texte pour les messageries qui
+// n'affichent pas le HTML. En-tête de désinscription reconnu par Gmail et Outlook.
 function options(m, to) {
   return {
     from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`,
     replyTo: CFG.signature.email,
-    to, subject: m.subject, text: m.text,
+    to, subject: m.subject, text: m.text, html: m.html,
     headers: { 'List-Unsubscribe': `<mailto:${CFG.signature.email}?subject=STOP>` }
   };
 }
@@ -367,7 +414,15 @@ async function auto(o) {
   appels();
 }
 
-const CMDS = { test, chercher, emails, envoyer, relancer, appels, stop, repondu, auto, resume: () => resume(loadDb()) };
+function apercu() {
+  const db = loadDb(); const c = cibles(db);
+  const ex = [c.find((p) => segment(p) === 'sans_site'), c.find((p) => segment(p) === 'site_a_refaire' && p.audit.defauts.length > 1) || c.find((p) => segment(p) === 'site_a_refaire')].filter(Boolean);
+  ex.forEach((p, i) => { fs.writeFileSync(path.join(DATA_DIR, `apercu-${i + 1}.html`), rediger(p).html); });
+  if (ex[0]) fs.writeFileSync(path.join(DATA_DIR, 'apercu-relance.html'), rediger(ex[0], true).html);
+  console.log('Aperçus écrits dans', DATA_DIR);
+}
+
+const CMDS = { apercu, test, chercher, emails, envoyer, relancer, appels, stop, repondu, auto, resume: () => resume(loadDb()) };
 const cmd = process.argv[2];
 if (!CMDS[cmd]) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 17).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(cmd ? 1 : 0); }
 Promise.resolve(CMDS[cmd](args())).catch((e) => { console.error('Erreur :', e.message); process.exit(1); });
