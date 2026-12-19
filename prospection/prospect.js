@@ -339,6 +339,15 @@ function repondu(o) {
   saveDb(db); console.log('Marqués comme ayant répondu (plus de relance) :', (o._ || []).join(', '));
 }
 
+// Envoie à toi-même un exemple réel, pour vérifier la configuration et le rendu.
+async function test(o) {
+  const db = loadDb(); const p = cibles(db)[0];
+  if (!p) throw new Error('Aucun prospect à contacter pour l\'exemple');
+  const m = rediger(p);
+  const info = await transport().sendMail({ from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`, to: o.a || CFG.signature.email, subject: '[TEST] ' + m.subject, text: m.text, html: m.html });
+  console.log('Email de test envoyé à', o.a || CFG.signature.email, '—', info.response);
+}
+
 async function auto(o) {
   await chercher(o);
   await relancer({ ...o, confirmer: true });
@@ -346,7 +355,7 @@ async function auto(o) {
   appels();
 }
 
-const CMDS = { chercher, emails, envoyer, relancer, appels, stop, repondu, auto, resume: () => resume(loadDb()) };
+const CMDS = { test, chercher, emails, envoyer, relancer, appels, stop, repondu, auto, resume: () => resume(loadDb()) };
 const cmd = process.argv[2];
 if (!CMDS[cmd]) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 17).join('\n').replace(/^\/\/ ?/gm, '')); process.exit(cmd ? 1 : 0); }
 Promise.resolve(CMDS[cmd](args())).catch((e) => { console.error('Erreur :', e.message); process.exit(1); });
