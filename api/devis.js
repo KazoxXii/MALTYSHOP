@@ -83,6 +83,22 @@ function devisEmailToMalty(data) {
   </div>`;
 }
 
+
+function confirmationClientHtml(prenom, formule) {
+  const esc = (v) => String(v || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const p = (t) => `<p style="margin:0 0 16px;font-family:Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1d1c18">${t}</p>`;
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;background:#f4f1ea">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f1ea"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background:#fff;border:1px solid #e4dfd3;border-radius:10px">
+<tr><td style="padding:24px 32px 18px;border-bottom:4px solid #0036b4"><div style="font-family:Helvetica,Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:.16em;color:#062e8f">MALTY</div><div style="font-family:Helvetica,Arial,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#6b6558;margin-top:4px">Création de sites web · Grenoble</div></td></tr>
+<tr><td style="padding:30px 32px">
+${p('Bonjour ' + esc(prenom) + ',')}
+${p('Merci pour votre demande' + (formule ? ' (<strong>' + esc(formule) + '</strong>)' : '') + '. Je l\'ai bien reçue et je vous réponds <strong>sous 24 h</strong> (jours ouvrés) avec une proposition adaptée.')}
+${p('Vous pouvez répondre directement à cet email pour ajouter des précisions, des exemples de sites que vous aimez ou votre logo.')}
+${p('À très vite,<br><strong>Malty</strong><br><span style="color:#6b6558">Créateur de sites web à Grenoble · <a href="https://www.maltyprod.com" style="color:#0036b4;text-decoration:none">maltyprod.com</a></span>')}
+</td></tr></table></td></tr></table></body></html>`;
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Méthode non autorisée' });
@@ -128,6 +144,21 @@ module.exports = async function handler(req, res) {
       });
     } catch (e) {
       console.error('Email error:', e.message);
+    }
+
+    // 2 bis. Accusé de réception au client (il sait que sa demande est bien arrivée)
+    try {
+      const prenom = String(data.nom).split(' ')[0];
+      await transporter.sendMail({
+        from: '"MALTY" <contact@maltyprod.com>',
+        to: data.email,
+        replyTo: 'contact@maltyprod.com',
+        subject: 'Votre demande de devis est bien reçue — MALTY',
+        text: `Bonjour ${prenom},\n\nMerci pour votre demande${data.formule ? ' (' + data.formule + ')' : ''}. Je l'ai bien reçue et je vous réponds sous 24 h (jours ouvrés) avec une proposition adaptée.\n\nVous pouvez répondre directement à cet email pour ajouter des précisions, des exemples de sites que vous aimez ou votre logo.\n\nÀ très vite,\nMalty\nCréateur de sites web à Grenoble\nhttps://www.maltyprod.com`,
+        html: confirmationClientHtml(prenom, data.formule)
+      });
+    } catch (e) {
+      console.error('Confirmation client error:', e.message);
     }
 
     // 3. Notification Telegram
