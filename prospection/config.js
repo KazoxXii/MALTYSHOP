@@ -6,11 +6,11 @@ module.exports = {
   amenities: ['restaurant', 'cafe', 'bar', 'fast_food', 'dentist', 'doctors', 'veterinary'],
 
   // Catégories exclues (en plus des enseignes de chaînes, toujours ignorées).
-  exclure: ['supermarket', 'convenience', 'kiosk', 'vacant', 'government', 'charity', 'mobile_phone', 'association', 'ngo', 'religion', 'educational_institution', 'political_party', 'union'],
+  exclure: ['supermarket', 'convenience', 'kiosk', 'vacant', 'government', 'charity', 'mobile_phone', 'association', 'ngo', 'religion', 'educational_institution', 'political_party', 'union', 'employment_agency', 'company', 'insurance', 'bank', 'estate_agent', 'medical_supply'],
 
   // Limites : rester bien en dessous des seuils anti-spam et garder une bonne réputation d'envoi.
   // Domaines d'enseignes, de réseaux ou de salles : jamais contactés.
-  domainesExclus: ['fram.fr', 'la-belle-electrique.com'],
+  domainesExclus: ['fram.fr', 'la-belle-electrique.com', 'spie.com', 'proman-interim.com', 'securitas.fr', 'groupe-helios.com', 'alp-confort.fr'],
 
   maxParJour: 15,
   pauseEntreEnvoisSec: 45,

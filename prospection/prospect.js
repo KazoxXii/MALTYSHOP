@@ -170,7 +170,7 @@ async function chercher(o) {
     if (db.prospects[id]) continue;
     if (CFG.exclure.some((x) => (t.shop === x || t.amenity === x || t.office === x || t.brand))) continue; // chaînes et catégories exclues
     db.prospects[id] = {
-      id, nom: t.name, categorie: categorie(t), categorieConnue: !!CAT_LABELS[t.amenity || t.shop || t.craft || t.office || t.beauty], ville,
+      id, nom: t.name, categorie: categorie(t), categorieConnue: !!CAT_LABELS[t.amenity || t.shop || t.craft || t.office || t.beauty], categorieBrute: t.amenity || t.shop || t.craft || t.office || t.beauty || '', ville,
       adresse: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' '),
       site: t.website || t['contact:website'] || t.url || null,
       email: (t.email || t['contact:email'] || '').split(/[;,]/)[0].trim().toLowerCase() || null,
@@ -214,13 +214,14 @@ function segment(p) {
   if (p.audit.defauts.length) return 'site_a_refaire';
   return null; // site correct : on ne dérange pas
 }
+const EXCLU = new Set(CFG.exclure);
 function cibles(db) {
   const stop = new Set(db.stop);
   const marques = new Set(CFG.domainesExclus || []);
   const dejaPris = new Set(Object.values(db.prospects).filter((p) => p.statut !== 'nouveau').map((p) => p.email));
   const vus = new Set();
   return Object.values(db.prospects).filter((p) => {
-    if (!p.email || !EMAIL_OK.test(p.email) || marques.has(p.email.split('@')[1]) || stop.has(p.email) || dejaPris.has(p.email) || vus.has(p.email) || p.statut !== 'nouveau' || !segment(p)) return false;
+    if (!p.email || !EMAIL_OK.test(p.email) || /^(dpo|rgpd|privacy|protection|delegue|donnees|noreply|no-reply|ne-pas-repondre|recrutement|rh|jobs|compta|factur)/i.test(p.email) || EXCLU.has(p.categorieBrute) || marques.has(p.email.split('@')[1]) || stop.has(p.email) || dejaPris.has(p.email) || vus.has(p.email) || p.statut !== 'nouveau' || !segment(p)) return false;
     vus.add(p.email); return true; // une seule entreprise par adresse email
   });
 }
