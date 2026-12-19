@@ -263,7 +263,7 @@ function rediger(p, relance) {
     : [`Bonjour,`, ``, `Je suis ${CFG.signature.prenom}, créateur de sites web à ${CFG.ville}. En regardant les commerces et entreprises de ${p.ville} sur Google, ${constat}`, ``,
        `Je crée des sites rapides, adaptés au mobile et pensés pour Google, à prix fixe et sans abonnement : à partir de 150 € pour une page, 600 € pour un site vitrine complet, livrés en quelques jours.`, ``,
        `Si vous voulez, je vous montre gratuitement à quoi pourrait ressembler votre site. Il suffit de répondre à cet email.`, ``, `Bonne journée,`];
-  const sig = [CFG.signature.prenom + ' — MALTY', `Créateur de sites web à ${CFG.ville}`, CFG.signature.site, CFG.signature.email];
+  const sig = [CFG.signature.prenom, `Créateur de sites web à ${CFG.ville}`, CFG.signature.site, CFG.signature.email];
   const optout = `Vous recevez ce message car votre adresse est publiée pour votre activité professionnelle. Pour ne plus être contacté, répondez simplement « STOP ».`;
   const text = [...corps, '', ...sig, '', optout].join('\n');
   const html = '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#222">' +
@@ -303,7 +303,7 @@ async function envoyerLot(db, liste, relance, o) {
   for (const p of liste) {
     const m = rediger(p, relance);
     try {
-      await t.sendMail({ from: `"${CFG.signature.prenom} — MALTY" <${CFG.signature.email}>`, replyTo: CFG.signature.email, to: m.to, subject: m.subject, text: m.text, html: m.html });
+      await t.sendMail({ from: `"${CFG.signature.prenom}" <${CFG.signature.email}>`, replyTo: CFG.signature.email, to: m.to, subject: m.subject, text: m.text, html: m.html });
       p.statut = relance ? 'relance' : 'contacte';
       p[relance ? 'relanceLe' : 'contacteLe'] = new Date().toISOString();
       db.envois.push({ date: new Date().toISOString(), id: p.id, email: p.email, relance: !!relance });

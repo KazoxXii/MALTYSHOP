@@ -18,7 +18,7 @@ module.exports = {
   auditParJour: 150,
 
   signature: {
-    prenom: 'Cameron', // à corriger si besoin
+    prenom: 'Malty',
     email: 'maltyz@outlook.fr',
     site: 'https://www.maltyprod.com'
   }
