@@ -62,7 +62,7 @@ async function saveRequest(reqData) {
 
 async function sendEmail(to, subject, html) {
   const info = await transporter.sendMail({
-    from: '"MALTY" <maltyz@outlook.fr>',
+    from: '"MALTY" <contact@maltyprod.com>',
     to: to,
     subject: subject,
     html: html

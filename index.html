@@ -36,7 +36,7 @@
     "url": "https://www.maltyprod.com",
     "logo": "https://www.maltyprod.com/img/logo-malty-mark.png",
     "image": "https://www.maltyprod.com/assets/google-ads-square.png",
-    "email": "maltyz@outlook.fr",
+    "email": "contact@maltyprod.com",
     "priceRange": "€€",
     "address": {
       "@type": "PostalAddress",
@@ -798,7 +798,7 @@
             <p>Commandez en 2 minutes, ou demandez conseil gratuitement. Réponse sous 24h.</p>
             <div class="cta-actions">
               <a href="#" class="btn btn-primary" onclick="nav('devis');return false">Commander mon pack — dès 150€</a>
-              <a href="mailto:maltyz@outlook.fr" class="btn btn-outline">Posez-moi une question</a>
+              <a href="mailto:contact@maltyprod.com" class="btn btn-outline">Posez-moi une question</a>
             </div>
           </div>
         </section>
@@ -850,8 +850,8 @@
             <p>Créateur de sites web à Grenoble. Sites vitrine, landing pages et sites sur-mesure à partir de 150€, sans abonnement mensuel.</p>
           </div>
           <div class="footer-col"><h4>Navigation</h4><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="index.html#portfolio">Réalisations</a></li><li><a href="index.html#tarifs">Tarifs</a></li><li><a href="blog.html">Blog</a></li><li><a href="ou-acheter.html">Guide</a></li><li><a href="maintenance.html">Maintenance</a></li><li><a href="support.html">Support</a></li><li><a href="creation-site-web-grenoble.html">Site web à Grenoble</a></li></ul></div>
-          <div class="footer-col"><h4>Infos</h4><ul class="footer-links"><li><a href="index.html#faq">FAQ</a></li><li><a href="brief.html">Brief projet</a></li><li><a href="mailto:maltyz@outlook.fr">Email</a></li></ul></div>
-          <div class="footer-col"><h4>Contact</h4><p style="font-size:.85rem;margin-bottom:8px">Grenoble — partout en France à distance</p><a href="mailto:maltyz@outlook.fr" class="mail" style="font-weight:600;font-size:.85rem">maltyz@outlook.fr</a><p style="font-size:.75rem;margin-top:8px">Développeur web freelance</p></div>
+          <div class="footer-col"><h4>Infos</h4><ul class="footer-links"><li><a href="index.html#faq">FAQ</a></li><li><a href="brief.html">Brief projet</a></li><li><a href="mailto:contact@maltyprod.com">Email</a></li></ul></div>
+          <div class="footer-col"><h4>Contact</h4><p style="font-size:.85rem;margin-bottom:8px">Grenoble — partout en France à distance</p><a href="mailto:contact@maltyprod.com" class="mail" style="font-weight:600;font-size:.85rem">contact@maltyprod.com</a><p style="font-size:.75rem;margin-top:8px">Développeur web freelance</p></div>
         </div>
         <div class="footer-bottom">
           <p>© 2026 MALTY PRODUCTIONS. Tous droits réservés.</p>
@@ -1145,7 +1145,7 @@
         btn.textContent = 'Envoi...';
         fetch(WEBHOOK, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
           .then(function(r) { if (r.ok) { alert('Message envoyé ! Je vous réponds sous 24h.'); e.target.reset(); } else { alert('Erreur d\'envoi, réessayez ou contactez-moi par email.'); } })
-          .catch(function(){ alert('Erreur réseau. Envoyez-moi un email à maltyz@outlook.fr'); })
+          .catch(function(){ alert('Erreur réseau. Envoyez-moi un email à contact@maltyprod.com'); })
           .finally(function() { btn.disabled = false; btn.textContent = orig; });
       });
     }

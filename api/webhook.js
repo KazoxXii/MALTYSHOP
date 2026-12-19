@@ -26,7 +26,7 @@ async function getRawBody(req) {
 async function sendEmail(to, subject, html) {
   try {
     const info = await transporter.sendMail({
-      from: '"MALTY" <maltyz@outlook.fr>',
+      from: '"MALTY" <contact@maltyprod.com>',
       to: to,
       subject: subject,
       html: html
@@ -138,7 +138,7 @@ function depositEmailHtml(name, packName, amount, solde, total) {
       <p style="font-size:14px;color:#b0c4de;margin:0 0 6px;line-height:1.7;">1. Je lis votre brief et je vous recontacte sous 24h.</p>
       <p style="font-size:14px;color:#b0c4de;margin:0 0 6px;line-height:1.7;">2. Je construis votre site, vous validez la maquette.</p>
       <p style="font-size:14px;color:#b0c4de;margin:0 0 24px;line-height:1.7;">3. Livraison des fichiers, puis le solde de ${solde} € est réglé.</p>
-      <p style="font-size:14px;color:#6a8cba;text-align:center;">Une question ? Répondez à cet email ou écrivez à maltyz@outlook.fr</p>
+      <p style="font-size:14px;color:#6a8cba;text-align:center;">Une question ? Répondez à cet email ou écrivez à contact@maltyprod.com</p>
     </div>
     <div style="background:#0d1525;padding:20px 40px;text-align:center;border-top:1px solid #1a2a4a;">
       <p style="margin:0;font-size:13px;color:#4a6a8a;">— L'équipe MALTY</p>

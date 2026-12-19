@@ -384,7 +384,7 @@
             </div>
           </div>
           <div style="margin:16px 0;padding:14px 16px;background:rgba(0,102,255,.08);border:1px solid rgba(0,102,255,.35);border-radius:10px;font-size:.85rem;line-height:1.7;color:var(--text)">
-            <strong>Paiement sécurisé :</strong> <strong>Stripe</strong> ou <strong>PayPal</strong> · Facture fournie.
+            <strong>Paiement sécurisé :</strong> <strong>Stripe</strong> (carte bancaire) · Facture fournie.
           </div>
           <p style="color:var(--muted);font-size:.85rem">Livraison sous 3 à 5 jours ouvrés.</p>
         </div>
@@ -564,7 +564,7 @@
           document.getElementById('successScreen').classList.add('active');
           showDepositIfPack(data.email, data.businessName || data.ownerName || '');
         } else {
-          alert('Erreur. Réessayez ou contactez maltyz@outlook.fr');
+          alert('Erreur. Réessayez ou contactez contact@maltyprod.com');
         }
       })
       .catch(() => alert('Erreur réseau. Réessayez.'));
@@ -642,7 +642,7 @@
         })
         .then(function(d) { window.location.href = d.url; })
         .catch(function(e) {
-          err.textContent = e.message + ' — ou écrivez à maltyz@outlook.fr';
+          err.textContent = e.message + ' — ou écrivez à contact@maltyprod.com';
           err.style.display = 'block';
           btn.disabled = false;
         });

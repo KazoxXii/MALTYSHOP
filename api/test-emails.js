@@ -223,7 +223,7 @@ async function sendAll() {
   let ok = 0, fail = 0;
   for (const e of emails) {
     try {
-      await t.sendMail({ from: '"MALTY" <maltyz@outlook.fr>', to: TO, subject: e.subject, html: e.html });
+      await t.sendMail({ from: '"MALTY" <contact@maltyprod.com>', to: TO, subject: e.subject, html: e.html });
       console.log(`✓ ${e.name} envoyé`);
       ok++;
     } catch (err) {

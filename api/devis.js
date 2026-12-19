@@ -120,7 +120,7 @@ module.exports = async function handler(req, res) {
     // 2. Email à MALTY via Brevo
     try {
       await transporter.sendMail({
-        from: '"MALTY Site" <maltyz@outlook.fr>',
+        from: '"MALTY Site" <contact@maltyprod.com>',
         to: 'maltyz@outlook.fr',
         replyTo: data.email,
         subject: `[Devis] ${data.nom} — ${data.formule || 'Conseil'}`,

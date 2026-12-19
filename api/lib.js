@@ -348,7 +348,7 @@ async function sendEmail(to, subject, html, text) {
   if (!t || !to) return { ok: false, error: 'Email non configuré' };
   try {
     const info = await t.sendMail({
-      from: '"MALTY" <maltyz@outlook.fr>',
+      from: '"MALTY" <contact@maltyprod.com>',
       to: to,
       subject: subject,
       text: text || undefined,
