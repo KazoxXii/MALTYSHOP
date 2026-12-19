@@ -93,27 +93,58 @@ function etat() {
   for (const p of load().posts) console.log(`${p.publie ? '✓' : p.date <= today() ? '→' : '·'} ${p.date}  ${p.id}  ${p.publie ? 'publié ' + p.publie.slice(0, 10) : ''}`);
 }
 
+async function attendre(id, t, essais) {
+  // Instagram traite l'image ou la vidéo avant de pouvoir la publier.
+  for (let i = 0; i < essais; i++) {
+    const s = await call('GET', `${API}/${id}`, { fields: 'status_code', access_token: t });
+    if (s.status_code === 'FINISHED') return;
+    if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram a refusé le média : ' + s.status_code);
+    await new Promise((r) => setTimeout(r, 5000));
+  }
+  throw new Error('Instagram n\'a pas fini de traiter le média à temps');
+}
+async function enLigne(fichier) {
+  const url = IMAGES_URL + encodeURIComponent(fichier);
+  const head = await fetch(url, { method: 'HEAD' });
+  if (!head.ok) throw new Error(`Fichier introuvable en ligne (${head.status}) : ${url}`);
+  return url;
+}
+async function publierMedia(me, t, params, essais) {
+  const c = await call('POST', `${API}/${me.user_id}/media`, { ...params, access_token: t });
+  await attendre(c.id, t, essais);
+  const pub = await call('POST', `${API}/${me.user_id}/media_publish`, { creation_id: c.id, access_token: t });
+  return pub.id;
+}
+
+// Publie ce qui est dû aujourd'hui : au plus un post (+ sa story) et un Reel par passage.
 async function publier(o) {
   const db = load();
-  const p = o.id ? db.posts.find((x) => x.id === o.id) : db.posts.find((x) => !x.publie && x.date <= today());
-  if (!p) { log('Rien à publier aujourd\'hui.'); return; }
-  if (p.publie) { log(`${p.id} est déjà publié.`); return; }
-  const { me, t } = await verifier();
-  const image = IMAGES_URL + encodeURIComponent(p.image);
-  const head = await fetch(image, { method: 'HEAD' });
-  if (!head.ok) throw new Error(`Image introuvable en ligne (${head.status}) : ${image}`);
-  const c = await call('POST', `${API}/${me.user_id}/media`, { image_url: image, caption: p.legende, access_token: t });
-  // Instagram traite l'image avant de pouvoir la publier.
-  for (let i = 0; i < 20; i++) {
-    const s = await call('GET', `${API}/${c.id}`, { fields: 'status_code', access_token: t });
-    if (s.status_code === 'FINISHED') break;
-    if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') throw new Error('Instagram a refusé l\'image : ' + s.status_code);
-    await new Promise((r) => setTimeout(r, 3000));
+  let lot;
+  if (o.id) lot = db.posts.filter((x) => x.id === o.id && !x.publie);
+  else {
+    const dus = db.posts.filter((x) => !x.publie && x.date <= today());
+    lot = [dus.find((x) => x.type !== 'REELS'), dus.find((x) => x.type === 'REELS')].filter(Boolean);
   }
-  const pub = await call('POST', `${API}/${me.user_id}/media_publish`, { creation_id: c.id, access_token: t });
-  p.publie = new Date().toISOString(); p.mediaId = pub.id;
-  fs.writeFileSync(FILE, JSON.stringify(db, null, 1));
-  log(`Publié ${p.id} sur @${me.username} (media ${pub.id})`);
+  if (!lot.length) { log('Rien à publier aujourd\'hui.'); return; }
+  const { me, t } = await verifier();
+  for (const p of lot) {
+    if (p.type === 'REELS') {
+      p.mediaId = await publierMedia(me, t, { media_type: 'REELS', video_url: await enLigne(p.video), caption: p.legende, share_to_feed: 'true' }, 60);
+    } else {
+      p.mediaId = await publierMedia(me, t, { image_url: await enLigne(p.image), caption: p.legende }, 20);
+    }
+    p.publie = new Date().toISOString();
+    fs.writeFileSync(FILE, JSON.stringify(db, null, 1));
+    log(`Publié ${p.id} sur @${me.username} (media ${p.mediaId})`);
+    if (p.story && !p.storyPubliee) {
+      try {
+        await publierMedia(me, t, { media_type: 'STORIES', image_url: await enLigne(p.story) }, 20);
+        p.storyPubliee = new Date().toISOString();
+        fs.writeFileSync(FILE, JSON.stringify(db, null, 1));
+        log(`Story publiée pour ${p.id}`);
+      } catch (e) { log(`Story ${p.id} non publiée : ${e.message}`); }
+    }
+  }
 }
 
 const [cmd, ...rest] = process.argv.slice(2);
