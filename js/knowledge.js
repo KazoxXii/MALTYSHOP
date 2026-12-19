@@ -143,7 +143,7 @@ window.MALTY_CONFIG = {
         },
         { 
             q: "Comment se déroule le paiement ?", 
-            a: "Par carte bancaire ou PayPal, de façon sécurisée, avec facture. Le paiement se fait à la commande, en une seule fois.",
+            a: "Le prix est fixe et annoncé avant de commencer. Vous réglez un acompte de 50 % par carte bancaire (paiement sécurisé Stripe) une fois le brief envoyé, puis le solde à la livraison. Une facture est fournie. Aucun abonnement.",
             keywords: ['paiement', 'payer', 'stripe', 'paypal', 'carte', 'cb', 'securise']
         },
         { 
@@ -173,7 +173,7 @@ window.MALTY_CONFIG = {
         },
         { 
             q: "Comment se passe la livraison du site ?", 
-            a: "Une fois le paiement reçu, je vous envoie un questionnaire pour cadrer le projet (contenu, couleurs, inspirations). Je construis le site et vous envoie un premier aperçu sous 48h. Vous validez les ajustements au fur et à mesure. À la fin du délai annoncé, je vous livre les fichiers avec un guide pas à pas, et je peux vous accompagner pour la mise en ligne.",
+            a: "Vous remplissez le brief en ligne et réglez l'acompte de 50 %. À partir de vos réponses (contenu, couleurs, inspirations), je construis le site et vous envoie un premier aperçu sous 48h. Vous validez les ajustements au fur et à mesure. À la fin du délai annoncé, je vous livre les fichiers avec un guide pas à pas, et je peux vous accompagner pour la mise en ligne.",
             keywords: ['livraison', 'processus', 'etapes', 'deroule', 'comment ca se passe', 'projet', 'deroulement']
         },
         { 
@@ -213,7 +213,7 @@ window.MALTY_CONFIG = {
             {
                 category: 'business',
                 keywords: ['prix', 'cher', 'budget', 'tarif', 'pourquoi'],
-                response: "Mes tarifs sont forfaitaires et directs. Vous achetez votre site, en une seule fois, sans frais mensuels ni intermédiaire d'agence."
+                response: "Mes tarifs sont forfaitaires et directs : 50 % d'acompte après le brief, le solde à la livraison, sans frais mensuels ni intermédiaire d'agence."
             }
         ],
 
